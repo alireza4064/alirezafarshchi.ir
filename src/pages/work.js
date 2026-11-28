@@ -2,8 +2,8 @@
    Work Archive Page (/en/work and /fa/work) with Category Filtering
    ========================================================================== */
 
-import { PROJECTS } from "../data/projects.js";
-import { renderProjectCard } from "../components/project-card.js";
+import { PROJECTS } from "../data/projects.js?v=20261128-1904";
+import { renderProjectCard } from "../components/project-card.js?v=20261128-1904";
 
 function getCategoryLabel(cat, content) {
   if (content.lang === "fa" && content.workPage.categoryLabels?.[cat]) {

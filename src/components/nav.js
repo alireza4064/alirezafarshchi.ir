@@ -5,7 +5,7 @@
    - "Let's talk" button lives cleanly alongside "Explore my work" in the Hero
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js";
+import { PROFILE } from "../data/content-en.js?v=20261128-1904";
 import {
   ICON_HOME,
   ICON_WORK,
@@ -13,7 +13,7 @@ import {
   ICON_CONTACT,
   ICON_ARROW_UP_RIGHT,
   dirArrow,
-} from "./icons.js";
+} from "./icons.js?v=20261128-1904";
 
 function computeAlternateLangHref(currentLang) {
   const targetLang = currentLang === "fa" ? "en" : "fa";
