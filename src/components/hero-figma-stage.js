@@ -8,6 +8,8 @@
      Comment Tool (C) with edge-aware pins, and interactive Layer selection.
    ========================================================================== */
 
+import { ICON_ARROW_UP, ICON_ARROW_UP_RIGHT, ICON_CHECK, ICON_RESET } from "./icons.js";
+
 const FIGMA_TABS = [
   {
     id: "dashify",
@@ -390,7 +392,7 @@ export function renderHeroFigmaStage(lang = "en") {
                   autocomplete="off"
                   placeholder="${lang === "fa" ? "کامنت خود را بنویسید..." : "Add a comment..."}"
                 />
-                <button type="submit" class="fg-comment-submit" aria-label="Post comment">↑</button>
+                <button type="submit" class="fg-comment-submit" aria-label="Post comment">${ICON_ARROW_UP}</button>
               </form>
 
               <div class="fg-alireza-cursor" id="fg-alireza-cursor" aria-hidden="true">
@@ -463,7 +465,7 @@ export function renderHeroFigmaStage(lang = "en") {
                 <button type="button" class="fg-zoom-opt is-active" data-zoom="1" role="menuitem">Zoom to 100%</button>
                 <button type="button" class="fg-zoom-opt" data-zoom="1.25" role="menuitem">Zoom to 125%</button>
                 <div class="fg-zoom-divider"></div>
-                <button type="button" class="fg-zoom-opt" id="fg-zoom-reset" role="menuitem">Reset view ↺</button>
+                <button type="button" class="fg-zoom-opt" id="fg-zoom-reset" role="menuitem"><span>Reset view</span> ${ICON_RESET}</button>
               </div>
             </div>
           </div>
@@ -494,7 +496,7 @@ export function renderHeroFigmaStage(lang = "en") {
 
             <div class="fg-insp-block" id="fg-project-link-wrap" hidden>
               <a class="fg-open-project-btn" id="fg-open-project-btn" href="/${lang}/work/">
-                ${lang === "fa" ? "مشاهده معرفی پروژه ↗" : "Open project overview ↗"}
+                <span>${lang === "fa" ? "مشاهده معرفی پروژه" : "Open project overview"}</span> ${ICON_ARROW_UP_RIGHT}
               </a>
             </div>
 
@@ -813,7 +815,7 @@ export function initHeroFigmaStage() {
           <div class="fg-pin-card">
             <div class="fg-pin-card__head">
               <strong>${escapeHtml(c.author)}</strong>
-              <button type="button" class="fg-pin-resolve" data-pin-resolve="${c.id}" title="Resolve comment">✓</button>
+              <button type="button" class="fg-pin-resolve" data-pin-resolve="${c.id}" title="Resolve comment">${ICON_CHECK}</button>
             </div>
             <p class="fg-pin-card__text">${escapeHtml(c.text)}</p>
           </div>

@@ -607,7 +607,7 @@ export function renderHomePage(content) {
 
             <button type="submit" class="bliss-submit-btn" id="bf-submit">
               <span>${isFa ? "ارسال مستقیم به تلگرام علیرضا" : "Send message to Alireza"}</span>
-              <span class="bliss-submit-circle" aria-hidden="true">${content.arrow}</span>
+              <span class="bliss-submit-circle" aria-hidden="true">${dirArrow(content.lang)}</span>
             </button>
           </form>
         </div>

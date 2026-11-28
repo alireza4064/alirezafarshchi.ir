@@ -300,6 +300,10 @@
 }
 
 .assistant-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   padding: 8px 10px;
   border-radius: 10px;
   font-size: 0.81rem;
@@ -487,23 +491,23 @@
   }
 
   .scroll-top-btn {
-    bottom: 86px;
+    bottom: 92px;
     inset-inline-start: 14px;
     width: 40px;
     height: 40px;
   }
 
   .assistant-fab {
-    bottom: 86px;
+    bottom: 92px;
     inset-inline-end: 14px;
     padding: 9px 14px;
     font-size: 0.78rem;
   }
 
   .assistant-drawer {
-    bottom: 86px;
+    bottom: 92px;
     inset-inline-end: 12px;
     width: calc(100vw - 24px);
-    height: min(500px, calc(100dvh - 114px));
+    height: min(500px, calc(100dvh - 120px));
   }
 }

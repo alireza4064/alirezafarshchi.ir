@@ -21,15 +21,20 @@ export function renderWorkPage(content) {
     ),
   ].join("");
 
+  const isFa = content.lang === "fa";
+
   return `
-    <section class="section" style="padding-top:clamp(44px,6vw,76px);">
+    <section class="section work-archive-section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header work-archive-header">
           <div class="eyebrow">
             <span class="eyebrow__dot" aria-hidden="true"></span>
             <span>${content.workPage.eyebrow}</span>
           </div>
-          <h1 class="section-title" style="font-size:clamp(2.1rem,4vw,3.4rem);">${content.workPage.heading}</h1>
+          <div class="work-archive-title-row">
+            <h1 class="section-title work-archive-title">${content.workPage.heading}</h1>
+            <span class="work-archive-count" id="work-archive-count">${PROJECTS.length} ${isFa ? "پروژه" : "Projects"}</span>
+          </div>
           <p class="section-desc">${content.workPage.description}</p>
         </div>
 
@@ -48,7 +53,10 @@ export function renderWorkPage(content) {
 export function initWorkPage(content) {
   const buttons = document.querySelectorAll("[data-category]");
   const grid = document.getElementById("work-projects-grid");
+  const countEl = document.getElementById("work-archive-count");
   if (!buttons.length || !grid) return;
+
+  const isFa = content.lang === "fa";
 
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -61,6 +69,10 @@ export function initWorkPage(content) {
         cat === "ALL"
           ? PROJECTS
           : PROJECTS.filter((p) => p.categories.includes(cat));
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} ${isFa ? "پروژه" : filtered.length === 1 ? "Project" : "Projects"}`;
+      }
 
       if (!filtered.length) {
         grid.innerHTML = `<p style="color:var(--ink-muted);">${content.workPage.emptyState}</p>`;

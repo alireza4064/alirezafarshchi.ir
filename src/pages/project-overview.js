@@ -7,6 +7,14 @@
 import { PROJECTS, getProjectBySlug } from "../data/projects.js";
 import { PROFILE } from "../data/content-en.js";
 import { renderAbstractVisualSvg } from "../components/project-card.js";
+import {
+  ICON_LOCK,
+  ICON_ARROW_LEFT,
+  ICON_ARROW_RIGHT,
+  ICON_ARROW_UP_RIGHT,
+  dirArrow,
+  backDirArrow,
+} from "../components/icons.js";
 
 export function renderProjectOverviewPage(content, slug) {
   const project = getProjectBySlug(slug);
@@ -63,7 +71,7 @@ export function renderProjectOverviewPage(content, slug) {
           ${project.liveLinks
             .map(
               (l) =>
-                `<a class="btn btn--secondary btn--sm" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`
+                `<a class="btn btn--secondary btn--sm" href="${l.url}" target="_blank" rel="noopener noreferrer"><span>${l.label}</span>${ICON_ARROW_UP_RIGHT}</a>`
             )
             .join("")}
         </div>
@@ -79,7 +87,7 @@ export function renderProjectOverviewPage(content, slug) {
           <aside class="proj-sidebar" aria-label="On this page">
             <div class="proj-sidebar__sticky">
               <a class="proj-back-pill" href="${prefix}/work/">
-                <span aria-hidden="true">${content.backArrow}</span>
+                <span aria-hidden="true">${backDirArrow(content.lang)}</span>
                 <span>${content.overviewPage.backToWork}</span>
               </a>
 
@@ -105,7 +113,8 @@ export function renderProjectOverviewPage(content, slug) {
 
               <div class="proj-sidebar__cta">
                 <a class="btn btn--primary btn--sm" href="${caseStudyHref}" style="width:100%;justify-content:center;">
-                  <span>🔒 Full Case Study</span>
+                  ${ICON_LOCK}
+                  <span>Full Case Study</span>
                 </a>
               </div>
             </div>
@@ -188,7 +197,7 @@ export function renderProjectOverviewPage(content, slug) {
               <section class="protected-cta-box" id="sec-case-study" aria-labelledby="protected-cta-title">
                 <div style="max-width:520px;">
                   <div class="pill pill--blue" style="margin-bottom:12px;">
-                    <span aria-hidden="true">🔒</span>
+                    ${ICON_LOCK}
                     <span>${content.selectedWork.protectedBadge}</span>
                   </div>
                   <h2 id="protected-cta-title" style="font-size:1.45rem;margin-bottom:8px;">
@@ -198,10 +207,10 @@ export function renderProjectOverviewPage(content, slug) {
                     ${content.overviewPage.protectedDesc}
                   </p>
                 </div>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <div class="protected-cta-box__actions">
                   <a class="btn btn--primary" href="${caseStudyHref}">
                     <span>${content.overviewPage.openCaseStudy}</span>
-                    <span class="btn__arrow" aria-hidden="true">${content.arrow}</span>
+                    <span class="btn__arrow" aria-hidden="true">${dirArrow(content.lang)}</span>
                   </a>
                   <a class="btn btn--secondary" href="mailto:${PROFILE.email}?subject=${emailSubject}">
                     <span>${content.overviewPage.requestAccess}</span>
@@ -212,12 +221,12 @@ export function renderProjectOverviewPage(content, slug) {
               <!-- Prev / Next Project Navigation -->
               <nav class="proj-pager" aria-label="More projects">
                 <a class="proj-pager__card" href="${prefix}/work/${prevProject.slug}/">
-                  <span class="proj-pager__dir">← Previous Project</span>
+                  <span class="proj-pager__dir">${ICON_ARROW_LEFT}<span>Previous Project</span></span>
                   <strong>${prevProject[content.lang].title}</strong>
                   <span class="proj-pager__meta">${prevProject[content.lang].domain}</span>
                 </a>
                 <a class="proj-pager__card proj-pager__card--next" href="${prefix}/work/${nextProject.slug}/">
-                  <span class="proj-pager__dir">Next Project →</span>
+                  <span class="proj-pager__dir"><span>Next Project</span>${ICON_ARROW_RIGHT}</span>
                   <strong>${nextProject[content.lang].title}</strong>
                   <span class="proj-pager__meta">${nextProject[content.lang].domain}</span>
                 </a>

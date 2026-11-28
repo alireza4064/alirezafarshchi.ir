@@ -5,6 +5,7 @@
    ========================================================================== */
 
 import { PROFILE } from "../data/content-en.js";
+import { ICON_ARROW_UP_RIGHT } from "../components/icons.js";
 
 export function renderAboutPage(content) {
   const a = content.aboutPage;
@@ -35,7 +36,7 @@ export function renderAboutPage(content) {
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;">
           <a class="btn btn--primary" href="${PROFILE.resumeUrl}" data-open-resume="true">
             <span>${content.experience.cta}</span>
-            <span aria-hidden="true">↗</span>
+            ${ICON_ARROW_UP_RIGHT}
           </a>
           <button type="button" class="btn btn--secondary" data-open-contact="true">
             <span>${content.nav.cta}</span>
@@ -148,7 +149,7 @@ export function renderAboutPage(content) {
               <h3 style="font-size:1rem;font-weight:600;line-height:1.4;">${cert.title}</h3>
               ${
                 cert.url
-                  ? `<a href="${cert.url}" target="_blank" rel="noopener noreferrer" style="color:var(--primary-text-on-soft);font-size:var(--text-sm);font-weight:600;margin-top:6px;">Verify credential ↗</a>`
+                  ? `<a href="${cert.url}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;color:var(--primary-text-on-soft);font-size:var(--text-sm);font-weight:600;margin-top:6px;"><span>Verify credential</span>${ICON_ARROW_UP_RIGHT}</a>`
                   : ""
               }
               ${

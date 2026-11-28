@@ -7,6 +7,7 @@
 import { getProjectBySlug } from "../data/projects.js";
 import { PROFILE } from "../data/content-en.js";
 import { decryptCaseStudyPayload } from "../lib/crypto-gate.js";
+import { ICON_UNLOCK, backDirArrow } from "../components/icons.js";
 
 function escapeHtml(str) {
   return String(str)
@@ -36,10 +37,10 @@ function renderDecryptedCaseStudy(payload, project, content) {
   return `
     <div class="container container--narrow" style="padding-block:48px 72px;">
       <a class="back-link" href="/${content.lang}/work/${project.slug}/">
-        <span aria-hidden="true">${content.backArrow}</span>
+        <span aria-hidden="true">${backDirArrow(content.lang)}</span>
         <span>${content.caseStudyPage.backToOverview}</span>
       </a>
-      <div class="pill pill--blue" style="margin-bottom:16px;">🔓 Unlocked</div>
+      <div class="pill pill--blue" style="margin-bottom:16px;">${ICON_UNLOCK}<span>Unlocked</span></div>
       <h1 class="section-title">${escapeHtml(payload.title || project[content.lang].title)}</h1>
       ${payload.subtitle ? `<p class="section-desc" style="margin-bottom:32px;">${escapeHtml(payload.subtitle)}</p>` : ""}
       <div class="overview-content">${sectionsHtml}</div>
@@ -69,7 +70,7 @@ export function renderCaseStudyPage(content, slug) {
     <section class="container" id="case-study-root">
       <div class="gate-card">
         <a class="back-link" href="${prefix}/work/${project.slug}/" style="margin-bottom:18px;">
-          <span aria-hidden="true">${content.backArrow}</span>
+          <span aria-hidden="true">${backDirArrow(content.lang)}</span>
           <span>${content.caseStudyPage.backToOverview}</span>
         </a>
 
