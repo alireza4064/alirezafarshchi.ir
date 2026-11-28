@@ -15,6 +15,7 @@ import { SITE_CONFIG } from "../config.js";
 import { renderProjectCard } from "../components/project-card.js";
 import { PRINCIPLE_GLYPHS } from "../components/glyphs.js";
 import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js";
+import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js";
 
 /* Curated Flagship Products & Companies in Strategic Impact Order */
 const MARQUEE_BRANDS = [
@@ -48,7 +49,7 @@ function renderAudiencePanelContent(item, content) {
         ${link.external ? 'target="_blank" rel="noopener noreferrer"' : ""}
       >
         <span>${link.label}</span>
-        <span aria-hidden="true">${link.external ? "↗" : content.arrow}</span>
+        <span aria-hidden="true">${link.external ? ICON_ARROW_UP_RIGHT : dirArrow(content.lang)}</span>
       </a>
     `
     )
@@ -74,7 +75,7 @@ function renderAudiencePanelContent(item, content) {
         <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;">
           <a class="btn btn--primary btn--sm" href="#contact">
             <span>${content.nav.cta}</span>
-            <span class="btn__arrow" aria-hidden="true">${content.arrow}</span>
+            <span class="btn__arrow" aria-hidden="true">${dirArrow(content.lang)}</span>
           </a>
         </div>
       </div>
@@ -147,7 +148,7 @@ function renderExperienceDetail(item, isFreelanceGroup, content) {
         COMPANY_SLUGS[item.company]
           ? `<a class="exp-detail__resume-link" href="/${content.lang}/work/${COMPANY_SLUGS[item.company]}/">
               <span>${content.lang === "fa" ? "صفحه پروژه" : "Company page"}</span>
-              <span aria-hidden="true">${content.arrow}</span>
+              <span aria-hidden="true">${dirArrow(content.lang)}</span>
             </a>`
           : ""
       }
@@ -191,7 +192,7 @@ export function renderHomePage(content) {
               <div class="ss-preview-actions">
                 <a class="ss-preview-pill ss-preview-pill--primary" href="#selected-work">
                   <span>${content.hero.primaryCta}</span>
-                  <span aria-hidden="true">${content.arrow}</span>
+                  <span aria-hidden="true">${dirArrow(content.lang)}</span>
                 </a>
                 <a class="ss-preview-pill" href="#contact">
                   <span>${content.nav.cta}</span>
@@ -204,7 +205,9 @@ export function renderHomePage(content) {
         <div class="container hero-opening-meta">
           <p class="hero-opening-bio">${content.hero.intro[0]}</p>
           <a class="hero-scroll-cue" href="#figma-showcase">
-            <span>${isFa ? "اسکرول کنید تا وارد فضای زنده فیگما و پروژه‌ها شوید ↓" : "Scroll down to explore the live Figma workspace & work ↓"}</span>
+            <span class="hero-scroll-cue__full">${isFa ? "اسکرول کنید تا وارد فضای زنده فیگما و پروژه‌ها شوید" : "Scroll down to explore the live Figma workspace & work"}</span>
+            <span class="hero-scroll-cue__short">${isFa ? "اسکرول برای فضای فیگما و پروژه‌ها" : "Scroll to explore Figma & work"}</span>
+            ${ICON_ARROW_DOWN}
           </a>
         </div>
 
@@ -233,9 +236,9 @@ export function renderHomePage(content) {
       </div>
     </section>
 
-    <!-- Bliss-Style Curated Flagship Marquee (Seamless, No Harsh Divider) -->
-    <div class="brand-marquee-band" dir="ltr" aria-label="${isFa ? "شرکت‌ها و محصولات منتخب" : "Selected companies and flagship products"}">
-      <div class="brand-marquee-track">
+    <!-- Bliss-Style Curated Flagship Marquee (Seamless, Draggable on Desktop & Mobile) -->
+    <div class="brand-marquee-band" id="brand-marquee-band" dir="ltr" aria-label="${isFa ? "شرکت‌ها و محصولات منتخب" : "Selected companies and flagship products"}">
+      <div class="brand-marquee-track" id="brand-marquee-track">
         ${[...MARQUEE_BRANDS, ...MARQUEE_BRANDS, ...MARQUEE_BRANDS]
           .map(
             (b) => `
@@ -336,7 +339,7 @@ export function renderHomePage(content) {
                         <span class="work-stack-card__role">${d.role}</span>
                         <span class="work-stack-card__cta">
                           <span>${content.selectedWork.cardCta}</span>
-                          <span class="work-stack-card__arrow" aria-hidden="true">${content.arrow}</span>
+                          <span class="work-stack-card__arrow" aria-hidden="true">${dirArrow(content.lang)}</span>
                         </span>
                       </div>
                     </div>
@@ -364,7 +367,7 @@ export function renderHomePage(content) {
                   <p class="work-mini-card__desc">${d.shortDesc}</p>
                   <span class="work-mini-card__cta">
                     <span>${content.selectedWork.cardCta}</span>
-                    <span aria-hidden="true">${content.arrow}</span>
+                    <span aria-hidden="true">${dirArrow(content.lang)}</span>
                   </span>
                 </a>
               `;
@@ -375,7 +378,7 @@ export function renderHomePage(content) {
         <div class="section-footer-cta reveal">
           <a class="btn btn--secondary btn--lg" href="${prefix}/work/">
             <span>${content.selectedWork.closingCta}</span>
-            <span class="btn__arrow" aria-hidden="true">${content.arrow}</span>
+            <span class="btn__arrow" aria-hidden="true">${dirArrow(content.lang)}</span>
           </a>
         </div>
       </div>
@@ -487,10 +490,11 @@ export function renderHomePage(content) {
             <div class="about-bento__actions">
               <a class="btn btn--primary" href="${prefix}/about/">
                 <span>${content.about.moreCta}</span>
-                <span class="btn__arrow" aria-hidden="true">${content.arrow}</span>
+                <span class="btn__arrow" aria-hidden="true">${dirArrow(content.lang)}</span>
               </a>
               <a class="btn btn--secondary" href="${PROFILE.resumeUrl}" target="_blank" rel="noopener noreferrer">
-                <span>${content.nav.resume} ↗</span>
+                <span>${content.nav.resume}</span>
+                ${ICON_ARROW_UP_RIGHT}
               </a>
             </div>
           </div>
@@ -561,8 +565,14 @@ export function renderHomePage(content) {
               <button type="button" class="btn btn--secondary btn--sm" id="copy-email-btn" data-email="${PROFILE.email}">
                 <span id="copy-email-label">${PROFILE.email}</span>
               </button>
-              <a class="btn btn--secondary btn--sm" href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              <a class="btn btn--secondary btn--sm" href="${PROFILE.resumeUrl}" target="_blank" rel="noopener noreferrer">${content.nav.resume} ↗</a>
+              <a class="btn btn--secondary btn--sm" href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn</span>
+                ${ICON_ARROW_UP_RIGHT}
+              </a>
+              <a class="btn btn--secondary btn--sm" href="${PROFILE.resumeUrl}" target="_blank" rel="noopener noreferrer">
+                <span>${content.nav.resume}</span>
+                ${ICON_ARROW_UP_RIGHT}
+              </a>
             </div>
           </div>
 
@@ -827,10 +837,15 @@ function initHeroBlissCanvas() {
 
   let lightMix = document.documentElement.getAttribute("data-theme") === "dark" ? 0 : 1;
 
-  let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const isMobileViewport = () => window.innerWidth <= 768;
+  let dpr = Math.min(window.devicePixelRatio || 1, isMobileViewport() ? 1 : 1.5);
+  let lastCssW = 0;
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const rect = wrapper.getBoundingClientRect();
+    const cssW = Math.floor(rect.width);
+    if (isMobileViewport() && lastCssW > 0 && Math.abs(cssW - lastCssW) <= 2) return;
+    lastCssW = cssW;
+    dpr = Math.min(window.devicePixelRatio || 1, isMobileViewport() ? 1 : 1.5);
     const w = Math.max(1, Math.floor(rect.width * dpr));
     const h = Math.max(1, Math.floor(rect.height * dpr));
     if (canvas.width !== w || canvas.height !== h) {
@@ -844,19 +859,22 @@ function initHeroBlissCanvas() {
   window.addEventListener("resize", resize, { passive: true });
 
   let isVisible = true;
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-      },
-      { rootMargin: "120px" }
-    );
-    io.observe(wrapper);
+  let rafId = 0;
+  let lastDraw = 0;
+  const start = performance.now();
+
+  function schedule() {
+    if (!prefersReduced && isVisible && !document.hidden && !rafId) {
+      rafId = requestAnimationFrame(draw);
+    }
   }
 
-  const start = performance.now();
   function draw(now) {
-    if (isVisible && !document.hidden) {
+    rafId = 0;
+    if (!isVisible || document.hidden) return;
+    const minInterval = isMobileViewport() ? 33 : 0;
+    if (!minInterval || now - lastDraw >= minInterval || lastDraw === 0) {
+      lastDraw = now;
       const targetLight = document.documentElement.getAttribute("data-theme") === "dark" ? 0 : 1;
       lightMix += (targetLight - lightMix) * 0.12;
       const elapsed = prefersReduced ? 4.2 : (now - start) * 0.001 + 4.2;
@@ -866,10 +884,22 @@ function initHeroBlissCanvas() {
       gl.uniform1f(uLight, lightMix);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
-    if (!prefersReduced) {
-      requestAnimationFrame(draw);
-    }
+    schedule();
   }
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) schedule();
+      },
+      { rootMargin: "120px" }
+    );
+    io.observe(wrapper);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && isVisible) schedule();
+  });
 
   // Render first frame immediately & trigger smooth Bliss fade-in
   draw(start);
@@ -1039,18 +1069,25 @@ function initContactStarfieldCanvas() {
   const uMouse = gl.getUniformLocation(prog, "u_mouse");
   const uHover = gl.getUniformLocation(prog, "u_hover");
 
-  let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const isMobileViewport = () => window.innerWidth <= 768;
+  let dpr = Math.min(window.devicePixelRatio || 1, isMobileViewport() ? 1 : 1.5);
   let targetMX = 0;
   let targetMY = 0;
   let curMX = 0;
   let curMY = 0;
   let hoverTarget = 0;
   let hoverCur = 0;
-  let isVisible = true;
+  let isVisible = false;
+  let rafId = 0;
+  let lastDraw = 0;
+  let lastCssW = 0;
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const rect = box.getBoundingClientRect();
+    const cssW = Math.floor(rect.width);
+    if (isMobileViewport() && lastCssW > 0 && Math.abs(cssW - lastCssW) <= 2) return;
+    lastCssW = cssW;
+    dpr = Math.min(window.devicePixelRatio || 1, isMobileViewport() ? 1 : 1.5);
     const w = Math.max(1, Math.floor(rect.width * dpr));
     const h = Math.max(1, Math.floor(rect.height * dpr));
     if (canvas.width !== w || canvas.height !== h) {
@@ -1065,6 +1102,7 @@ function initContactStarfieldCanvas() {
   }
 
   box.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
     const rect = box.getBoundingClientRect();
     targetMX = (e.clientX - rect.left) * dpr;
     targetMY = (rect.height - (e.clientY - rect.top)) * dpr;
@@ -1075,22 +1113,19 @@ function initContactStarfieldCanvas() {
     hoverTarget = 0;
   });
 
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-      },
-      { rootMargin: "120px" }
-    );
-    io.observe(box);
+  const start = performance.now();
+  function schedule() {
+    if (!prefersReduced && isVisible && !document.hidden && !rafId) {
+      rafId = requestAnimationFrame(render);
+    }
   }
 
-  resize();
-  window.addEventListener("resize", resize, { passive: true });
-
-  const start = performance.now();
   function render(now) {
-    if (isVisible && !document.hidden) {
+    rafId = 0;
+    if (!isVisible || document.hidden) return;
+    const minInterval = isMobileViewport() ? 33 : 0;
+    if (!minInterval || now - lastDraw >= minInterval || lastDraw === 0) {
+      lastDraw = now;
       curMX += (targetMX - curMX) * 0.08;
       curMY += (targetMY - curMY) * 0.08;
       hoverCur += (hoverTarget - hoverCur) * 0.07;
@@ -1102,9 +1137,28 @@ function initContactStarfieldCanvas() {
       gl.uniform1f(uHover, hoverCur);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
-    if (!prefersReduced) requestAnimationFrame(render);
+    schedule();
   }
 
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? false;
+        if (isVisible) schedule();
+      },
+      { rootMargin: "160px" }
+    );
+    io.observe(box);
+  } else {
+    isVisible = true;
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && isVisible) schedule();
+  });
+
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
   render(start);
 }
 
@@ -1251,13 +1305,226 @@ export function initHomePage(content) {
     });
   }
 
-  // 5. Initialize Bliss Fluid Hero Canvas, Figma UI3 Workspace, Conceptzilla Timeline, Selected Work Stack, Interactive Dot Portrait & Contact Starfield
+  // 5. Initialize Bliss Fluid Hero Canvas, Figma UI3 Workspace, Draggable Marquee, Conceptzilla Timeline, Selected Work Stack, Interactive Dot Portrait & Contact Starfield
   initHeroBlissCanvas();
   initHeroFigmaStage();
+  initBrandMarqueeDrag();
   initConceptzillaTimeline();
   initSelectedWorkScrollMotion();
   initAboutDotPortrait();
   initContactStarfieldCanvas();
+}
+
+function initBrandMarqueeDrag() {
+  const band = document.getElementById("brand-marquee-band");
+  const track = document.getElementById("brand-marquee-track");
+  if (!band || !track) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const LOOP_SECONDS = 54;
+
+  let loopWidth = 0;
+  let offset = 0;
+  let velocity = 0;
+  let speedFactor = 1;
+  let isHovered = false;
+  let isVisible = true;
+  let rafId = 0;
+  let lastTs = 0;
+
+  let pointerActive = false;
+  let isDragging = false;
+  let isTouchPointer = false;
+  let activePointerId = null;
+  let startX = 0;
+  let startY = 0;
+  let lastX = 0;
+  let lastMoveTime = 0;
+  let totalDragDist = 0;
+  let suppressNextClick = false;
+
+  const measure = () => {
+    const w = track.scrollWidth / 3;
+    if (w > 10) {
+      loopWidth = w;
+      wrapOffset();
+    }
+  };
+
+  const wrapOffset = () => {
+    if (loopWidth <= 0) return;
+    while (offset <= -loopWidth) offset += loopWidth;
+    while (offset > 0) offset -= loopWidth;
+  };
+
+  const applyTransform = () => {
+    track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
+  };
+
+  const schedule = () => {
+    if (!rafId && isVisible && !document.hidden) {
+      lastTs = 0;
+      rafId = requestAnimationFrame(step);
+    }
+  };
+
+  const step = (ts) => {
+    rafId = 0;
+    if (!isVisible || document.hidden) return;
+    if (!loopWidth) measure();
+
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+
+    if (!isDragging) {
+      // Smoothly pause auto-scroll on mouse hover while preserving manual inertia
+      const targetFactor = prefersReduced || isHovered ? 0 : 1;
+      speedFactor += (targetFactor - speedFactor) * Math.min(1, dt * 9);
+
+      if (Math.abs(velocity) > 0.08) {
+        offset += velocity * (dt * 60);
+        velocity *= Math.pow(0.93, dt * 60);
+      } else {
+        velocity = 0;
+      }
+
+      if (loopWidth > 0 && speedFactor > 0.002) {
+        const autoPxPerSec = loopWidth / LOOP_SECONDS;
+        offset -= autoPxPerSec * speedFactor * dt;
+      }
+
+      wrapOffset();
+      applyTransform();
+    }
+
+    const stillMoving = !prefersReduced || isDragging || Math.abs(velocity) > 0.08;
+    if (stillMoving) schedule();
+  };
+
+  band.addEventListener("dragstart", (e) => e.preventDefault());
+
+  band.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") isHovered = true;
+  });
+
+  band.addEventListener("pointerleave", (e) => {
+    if (e.pointerType === "mouse") isHovered = false;
+  });
+
+  band.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (!loopWidth) measure();
+    pointerActive = true;
+    isTouchPointer = e.pointerType === "touch";
+    activePointerId = e.pointerId;
+    startX = lastX = e.clientX;
+    startY = e.clientY;
+    lastMoveTime = performance.now();
+    totalDragDist = 0;
+    velocity = 0;
+    suppressNextClick = false;
+
+    if (!isTouchPointer) {
+      isDragging = true;
+      band.classList.add("is-dragging");
+      band.setPointerCapture?.(e.pointerId);
+    }
+  });
+
+  band.addEventListener("pointermove", (e) => {
+    if (!pointerActive || e.pointerId !== activePointerId) return;
+    const dxFromStart = e.clientX - startX;
+    const dyFromStart = e.clientY - startY;
+
+    if (!isDragging) {
+      // On touch: keep vertical scrolling completely native; lock horizontal drag only when horizontal intent is clear
+      if (Math.abs(dyFromStart) > 8 && Math.abs(dyFromStart) > Math.abs(dxFromStart)) {
+        pointerActive = false;
+        activePointerId = null;
+        return;
+      }
+      if (Math.abs(dxFromStart) > 5 && Math.abs(dxFromStart) > Math.abs(dyFromStart)) {
+        isDragging = true;
+        band.classList.add("is-dragging");
+        band.setPointerCapture?.(e.pointerId);
+        lastX = e.clientX;
+        lastMoveTime = performance.now();
+      } else {
+        return;
+      }
+    }
+
+    const now = performance.now();
+    const dx = e.clientX - lastX;
+    const dtMs = Math.max(4, now - lastMoveTime);
+    lastX = e.clientX;
+    lastMoveTime = now;
+    totalDragDist += Math.abs(dx);
+
+    offset += dx;
+    wrapOffset();
+    applyTransform();
+
+    // Smooth instantaneous velocity normalized to 60fps frame units
+    const instVel = (dx / dtMs) * 16.67;
+    velocity = velocity * 0.45 + Math.max(-28, Math.min(28, instVel)) * 0.55;
+  });
+
+  const endDrag = (e) => {
+    if (!pointerActive || (e.pointerId != null && e.pointerId !== activePointerId)) return;
+    if (totalDragDist > 6) {
+      suppressNextClick = true;
+      window.setTimeout(() => {
+        suppressNextClick = false;
+      }, 120);
+    }
+    if (isDragging) {
+      band.releasePointerCapture?.(activePointerId);
+    }
+    pointerActive = false;
+    isDragging = false;
+    activePointerId = null;
+    band.classList.remove("is-dragging");
+    schedule();
+  };
+
+  band.addEventListener("pointerup", endDrag);
+  band.addEventListener("pointercancel", endDrag);
+
+  band.addEventListener(
+    "click",
+    (e) => {
+      if (suppressNextClick) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    true
+  );
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) schedule();
+      },
+      { rootMargin: "120px" }
+    );
+    io.observe(band);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && isVisible) schedule();
+  });
+
+  window.addEventListener("resize", measure, { passive: true });
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(measure);
+  }
+
+  measure();
+  applyTransform();
+  schedule();
 }
 
 function initSelectedWorkScrollMotion() {
@@ -1270,32 +1537,36 @@ function initSelectedWorkScrollMotion() {
   const update = () => {
     ticking = false;
     const vh = window.innerHeight || 800;
+    const isMobile = window.innerWidth <= 860;
 
     cards.forEach((card, idx) => {
       const rect = card.getBoundingClientRect();
       const nextCard = cards[idx + 1];
 
-      // Subtle inner cover parallax
+      // Subtle inner cover parallax while card is near viewport
       const img = card.querySelector(".work-stack-card__media img");
       if (img && rect.bottom > -80 && rect.top < vh + 80) {
         const p = Math.max(-1, Math.min(1, (rect.top + rect.height * 0.5 - vh * 0.5) / (vh * 0.85)));
-        img.style.transform = `translate3d(0, ${(p * -14).toFixed(1)}px, 0) scale(1.07)`;
+        const shift = isMobile ? -8 : -14;
+        const imgScale = isMobile ? 1.045 : 1.07;
+        img.style.transform = `translate3d(0, ${(p * shift).toFixed(1)}px, 0) scale(${imgScale})`;
       }
 
-      // Depth scale-down as the NEXT card glides up over this sticky card
-      if (nextCard && window.innerWidth > 860) {
+      // Depth scale-down & soft GPU scrim as the NEXT card glides up over this sticky card (Desktop + Mobile!)
+      if (nextCard) {
         const nextRect = nextCard.getBoundingClientRect();
-        const overlapStart = vh * 0.78;
-        const overlapEnd = 120;
+        const overlapStart = vh * (isMobile ? 0.82 : 0.78);
+        const overlapEnd = isMobile ? 48 : 120;
         const raw = (overlapStart - nextRect.top) / Math.max(1, overlapStart - overlapEnd);
         const progress = Math.max(0, Math.min(1, raw));
-        const scale = 1 - progress * 0.045;
-        const brightness = 1 - progress * 0.16;
-        card.style.transform = `scale(${scale.toFixed(4)})`;
-        card.style.filter = `brightness(${brightness.toFixed(3)})`;
+        const scale = 1 - progress * (isMobile ? 0.055 : 0.045);
+        const liftY = isMobile ? -progress * 6 : 0;
+        const dim = progress * (isMobile ? 0.16 : 0.14);
+        card.style.transform = `translate3d(0, ${liftY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        card.style.setProperty("--stack-dim", dim.toFixed(3));
       } else {
         card.style.transform = "";
-        card.style.filter = "";
+        card.style.setProperty("--stack-dim", "0");
       }
     });
   };
@@ -1316,14 +1587,19 @@ export function initAboutDotPortrait() {
   const stage = document.getElementById("about-portrait-stage");
   const canvas = document.getElementById("about-portrait-canvas");
   if (!stage || !canvas) return;
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { alpha: false });
   if (!ctx) return;
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  const isMobileMode = () => window.innerWidth <= 768 || isCoarsePointer;
+
   const img = new Image();
   img.src = "/assets/alireza-portrait-cutout.jpg";
 
   const CODE_CHARS = "0123456789ABCDEF<>/{}[]=+-";
+  const FG_BUCKETS = 16;
+  const BG_BUCKETS = 8;
 
   let width = 0;
   let height = 0;
@@ -1337,31 +1613,123 @@ export function initAboutDotPortrait() {
   let vxGrid = null;
   let vyGrid = null;
   let streams = [];
-  let isVisible = true;
+  let isVisible = false;
+  let rafId = 0;
+  let lastFrameTime = 0;
+  let hasDisplacement = false;
   let speedScale = 1;
   let scrollBoost = 0;
   let lastScrollY = window.scrollY || 0;
   let tick = 0;
   let colorMode = "blue"; // "blue" | "green" | "mono"
+  let lutKey = "";
+  let fgLut = [];
+  let bgLut = [];
+  let headColor = "#ffffff";
+  let dispColor = "#ffffff";
+  let bgFillColor = "#eef2f8";
   const mouse = { x: -9999, y: -9999, vx: 0, vy: 0, active: false, dragging: false };
+
+  function ensureColorLut(isDark) {
+    const key = `${colorMode}:${isDark ? 1 : 0}`;
+    if (key === lutKey) return;
+    lutKey = key;
+
+    bgFillColor = isDark ? "#060910" : "#eef2f8";
+    headColor = isDark ? "#ffffff" : "#165ef6";
+    dispColor = isDark ? "rgba(215, 240, 255, 0.96)" : "#165ef6";
+
+    fgLut = new Array(FG_BUCKETS);
+    for (let i = 0; i < FG_BUCKETS; i++) {
+      const lum = (i + 0.5) / FG_BUCKETS;
+      if (isDark) {
+        const alpha = Math.min(1, 0.28 + Math.pow(lum, 0.9) * 0.72);
+        if (colorMode === "green") {
+          const g = Math.min(255, Math.round(115 + lum * 140));
+          const rC = Math.round(lum > 0.72 ? (lum - 0.72) * 380 : 10);
+          fgLut[i] = `rgba(${rC},${g},${Math.round(g * 0.55)},${alpha.toFixed(2)})`;
+        } else if (colorMode === "mono") {
+          const v = Math.min(255, Math.round(95 + lum * 160));
+          fgLut[i] = `rgba(${v},${v},${v},${alpha.toFixed(2)})`;
+        } else {
+          const b = Math.min(255, Math.round(150 + lum * 105));
+          const g = Math.min(255, Math.round(88 + lum * 152));
+          const rC = Math.min(255, Math.round(32 + lum * 148));
+          fgLut[i] = `rgba(${rC},${g},${b},${alpha.toFixed(2)})`;
+        }
+      } else {
+        const ink = Math.pow(Math.max(0, 1 - lum), 0.85);
+        const alpha = Math.min(0.96, 0.26 + ink * 0.72);
+        if (colorMode === "green") {
+          const g = Math.round(52 + (1 - ink) * 95);
+          fgLut[i] = `rgba(6,${g},42,${alpha.toFixed(2)})`;
+        } else if (colorMode === "mono") {
+          const v = Math.round(14 + (1 - ink) * 120);
+          fgLut[i] = `rgba(${v},${v},${v},${alpha.toFixed(2)})`;
+        } else {
+          const rC = Math.round(10 + (1 - ink) * 58);
+          const gC = Math.round(30 + (1 - ink) * 92);
+          const bC = Math.round(92 + (1 - ink) * 142);
+          fgLut[i] = `rgba(${rC},${gC},${bC},${alpha.toFixed(2)})`;
+        }
+      }
+    }
+
+    bgLut = new Array(BG_BUCKETS);
+    for (let i = 0; i < BG_BUCKETS; i++) {
+      const trail = i / (BG_BUCKETS - 1);
+      const alpha = (isDark ? 0.055 : 0.045) + trail * (isDark ? 0.24 : 0.15);
+      if (colorMode === "green") {
+        bgLut[i] = isDark
+          ? `rgba(0, 230, 118, ${alpha.toFixed(3)})`
+          : `rgba(12, 128, 72, ${alpha.toFixed(3)})`;
+      } else if (colorMode === "mono") {
+        bgLut[i] = isDark
+          ? `rgba(170, 182, 204, ${alpha.toFixed(3)})`
+          : `rgba(55, 64, 82, ${alpha.toFixed(3)})`;
+      } else {
+        bgLut[i] = isDark
+          ? `rgba(87, 193, 255, ${alpha.toFixed(3)})`
+          : `rgba(22, 94, 246, ${alpha.toFixed(3)})`;
+      }
+    }
+  }
+
+  function schedule() {
+    if (!prefersReduced && isVisible && !document.hidden && lumGrid && !rafId) {
+      rafId = requestAnimationFrame(renderFrame);
+    }
+  }
 
   stage.querySelectorAll("[data-matrix-color]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       colorMode = btn.getAttribute("data-matrix-color") || "blue";
+      lutKey = "";
       stage.querySelectorAll("[data-matrix-color]").forEach((b) =>
         b.classList.toggle("is-active", b === btn)
       );
+      if (prefersReduced && lumGrid) {
+        renderFrame(performance.now());
+      }
     });
   });
 
-  function buildPortraitMatrix() {
+  function buildPortraitMatrix(force = false) {
     const rect = stage.getBoundingClientRect();
     if (rect.width < 20 || rect.height < 20 || !img.naturalWidth) return;
 
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = Math.floor(rect.width);
-    height = Math.floor(rect.height);
+    const nextW = Math.floor(rect.width);
+    const nextH = Math.floor(rect.height);
+    // Avoid expensive rebuilds caused by mobile browser address-bar height changes while scrolling
+    if (!force && width > 0 && Math.abs(nextW - width) <= 2 && Math.abs(nextH - height) <= 48) {
+      return;
+    }
+
+    const mobile = isMobileMode();
+    dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 2);
+    width = nextW;
+    height = nextH;
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1394,8 +1762,12 @@ export function initAboutDotPortrait() {
     octx.drawImage(img, dx, dy, dw, dh);
     const pixels = octx.getImageData(0, 0, width, height).data;
 
-    // Adaptive cell pitch keeps 60fps silky smooth even on 1440px+ full-width banners!
-    cell = width > 960 ? 8.6 : width > 640 ? 7.2 : width < 340 ? 5.2 : 5.6;
+    // Mobile uses a lighter, crisp ~8.4px grid (~800 drawn glyphs @ 28fps) instead of 4,700+ glyphs @ 120fps!
+    if (mobile) {
+      cell = width < 380 ? 8.2 : 8.8;
+    } else {
+      cell = width > 960 ? 8.6 : width > 640 ? 7.2 : 6.2;
+    }
     cols = Math.ceil(width / cell);
     rows = Math.ceil(height / cell);
     const total = cols * rows;
@@ -1404,6 +1776,7 @@ export function initAboutDotPortrait() {
     dyGrid = new Float32Array(total);
     vxGrid = new Float32Array(total);
     vyGrid = new Float32Array(total);
+    hasDisplacement = false;
 
     for (let r = 0; r < rows; r++) {
       const py = Math.min(height - 1, Math.floor(r * cell + cell * 0.5));
@@ -1428,176 +1801,159 @@ export function initAboutDotPortrait() {
         offset: Math.random() * rows,
         offset2: Math.random() * rows,
         speed: baseSpeed,
-        trailLen: 16 + Math.floor(Math.random() * 14),
+        trailLen: 14 + Math.floor(Math.random() * 12),
         seed: (c * 19 + Math.floor(Math.random() * 60)) % CODE_CHARS.length,
       };
     });
   }
 
-  function renderFrame() {
-    if (isVisible && lumGrid) {
-      tick++;
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  function renderFrame(now = performance.now()) {
+    rafId = 0;
+    if (!lumGrid) return;
+    if (!prefersReduced && (!isVisible || document.hidden)) return;
 
-      // Smoothly slow falling speed on hover/drag; calm silky glide otherwise
-      const targetSpeed = mouse.dragging ? 0.06 : mouse.active ? 0.22 : 1.0;
-      speedScale += (targetSpeed - speedScale) * 0.06;
-      scrollBoost *= 0.9;
-      mouse.vx *= 0.82;
-      mouse.vy *= 0.82;
+    const mobile = isMobileMode();
+    const minInterval = mobile ? 34 : 0; // ~29fps on mobile, full refresh on desktop
+    if (minInterval && lastFrameTime && now - lastFrameTime < minInterval) {
+      schedule();
+      return;
+    }
 
-      ctx.fillStyle = isDark ? "#060910" : "#eef2f8";
-      ctx.fillRect(0, 0, width, height);
+    const dtMs = lastFrameTime ? Math.min(64, now - lastFrameTime) : 16.67;
+    const dtScale = dtMs / 16.67;
+    lastFrameTime = now;
 
-      ctx.font = `600 ${Math.round(cell + 0.8)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
+    tick++;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    ensureColorLut(isDark);
 
-      const rad = mouse.dragging ? 132 : 92;
-      const radSq = rad * rad;
+    // Smoothly slow falling speed on hover/drag; calm silky glide otherwise
+    const targetSpeed = mouse.dragging ? 0.06 : mouse.active ? 0.22 : 1.0;
+    speedScale += (targetSpeed - speedScale) * Math.min(1, 0.06 * dtScale);
+    scrollBoost *= Math.pow(0.9, dtScale);
+    mouse.vx *= Math.pow(0.82, dtScale);
+    mouse.vy *= Math.pow(0.82, dtScale);
 
-      for (let c = 0; c < cols; c++) {
-        const st = streams[c];
-        if (!prefersReduced) {
-          const step = st.speed * speedScale + scrollBoost * 0.04;
-          st.offset = (st.offset + step) % rows;
-          st.offset2 = (st.offset2 + step * 0.58) % rows;
-        }
-        const baseX = c * cell + cell * 0.5;
+    ctx.fillStyle = bgFillColor;
+    ctx.fillRect(0, 0, width, height);
 
-        for (let r = 0; r < rows; r++) {
-          const idx = r * cols + c;
-          const lum = lumGrid[idx];
+    ctx.font = `600 ${Math.round(cell + 0.8)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
 
-          // Continuous fractional trail distance -> ultra-smooth silky motion!
-          const d1 = (st.offset - r + rows) % rows;
-          const d2 = (st.offset2 - r + rows) % rows;
-          const t1 = d1 < st.trailLen ? 1 - d1 / st.trailLen : 0;
-          const t2 = d2 < st.trailLen * 0.75 ? 1 - d2 / (st.trailLen * 0.75) : 0;
-          const trail = Math.max(t1, t2 * 0.72);
-          const isHead = d1 < 1.15 || d2 < 1.05;
+    const runPhysics = !prefersReduced && (mouse.active || hasDisplacement);
+    const rad = mouse.dragging ? (mobile ? 96 : 132) : mobile ? 72 : 92;
+    const radSq = rad * rad;
+    const bgSkipThreshold = mobile ? 0.12 : 0.06;
+    let nextHasDisp = false;
+    let lastFill = bgFillColor;
 
-          // Skip near-empty background cells on wide banners to keep 60fps silky smooth
-          if (lum === 0 && trail < 0.06 && width > 640) continue;
+    for (let c = 0; c < cols; c++) {
+      const st = streams[c];
+      if (!prefersReduced) {
+        const step = (st.speed * speedScale + scrollBoost * 0.04) * dtScale;
+        st.offset = (st.offset + step) % rows;
+        st.offset2 = (st.offset2 + step * 0.58) % rows;
+      }
+      const baseX = c * cell + cell * 0.5;
 
-          const baseY = r * cell + cell * 0.5;
+      for (let r = 0; r < rows; r++) {
+        const idx = r * cols + c;
+        const lum = lumGrid[idx];
 
-          // Velocity-driven Gravity + Elastic Spring Physics on hover & drag!
-          if (!prefersReduced) {
-            let vx = vxGrid[idx];
-            let vy = vyGrid[idx];
-            let ox = dxGrid[idx];
-            let oy = dyGrid[idx];
+        // Continuous fractional trail distance -> ultra-smooth silky motion!
+        const d1 = (st.offset - r + rows) % rows;
+        const d2 = (st.offset2 - r + rows) % rows;
+        const t1 = d1 < st.trailLen ? 1 - d1 / st.trailLen : 0;
+        const t2 = d2 < st.trailLen * 0.75 ? 1 - d2 / (st.trailLen * 0.75) : 0;
+        const trail = t1 > t2 * 0.72 ? t1 : t2 * 0.72;
+        const isHead = d1 < 1.15 || d2 < 1.05;
 
-            if (mouse.active) {
-              const ex = baseX + ox - mouse.x;
-              const ey = baseY + oy - mouse.y;
-              const distSq = ex * ex + ey * ey;
-              if (distSq < radSq && distSq > 0.25) {
-                const dist = Math.sqrt(distSq);
-                const f = 1 - dist / rad;
-                if (mouse.dragging) {
-                  // Dragging throws digits off-balance along swipe velocity + subtle downward gravity
-                  vx += (mouse.vx * 0.52 + (ex / dist) * 2.4) * f;
-                  vy += (mouse.vy * 0.52 + (ey / dist) * 2.4 + 1.35) * f;
-                } else {
-                  // Gentle hover swirl & subtle velocity wake
-                  vx += (mouse.vx * 0.16 + (ex / dist) * 0.85) * f;
-                  vy += (mouse.vy * 0.16 + (ey / dist) * 0.85 + 0.25) * f;
-                }
+        // Skip near-empty background cells on BOTH mobile and desktop!
+        if (lum === 0 && trail < bgSkipThreshold) continue;
+
+        const baseY = r * cell + cell * 0.5;
+        let ox = 0;
+        let oy = 0;
+
+        if (runPhysics) {
+          let vx = vxGrid[idx];
+          let vy = vyGrid[idx];
+          ox = dxGrid[idx];
+          oy = dyGrid[idx];
+
+          if (mouse.active) {
+            const ex = baseX + ox - mouse.x;
+            const ey = baseY + oy - mouse.y;
+            const distSq = ex * ex + ey * ey;
+            if (distSq < radSq && distSq > 0.25) {
+              const dist = Math.sqrt(distSq);
+              const f = 1 - dist / rad;
+              if (mouse.dragging) {
+                vx += (mouse.vx * 0.52 + (ex / dist) * 2.4) * f;
+                vy += (mouse.vy * 0.52 + (ey / dist) * 2.4 + 1.35) * f;
+              } else {
+                vx += (mouse.vx * 0.16 + (ex / dist) * 0.85) * f;
+                vy += (mouse.vy * 0.16 + (ey / dist) * 0.85 + 0.25) * f;
               }
             }
-
-            // Spring back cleanly to exact portrait alignment after brief gravity drift
-            vx += -ox * 0.088;
-            vy += -oy * 0.088;
-            vx *= 0.83;
-            vy *= 0.83;
-            ox += vx;
-            oy += vy;
-
-            vxGrid[idx] = vx;
-            vyGrid[idx] = vy;
-            dxGrid[idx] = ox;
-            dyGrid[idx] = oy;
           }
 
-          const ox = dxGrid[idx];
-          const oy = dyGrid[idx];
-          const disp = Math.abs(ox) + Math.abs(oy);
-          const drawX = baseX + ox;
-          const drawY = baseY + oy;
+          vx += -ox * 0.088;
+          vy += -oy * 0.088;
+          vx *= 0.83;
+          vy *= 0.83;
+          ox += vx;
+          oy += vy;
 
-          // Slow, calm character evolution
-          const charIdx = Math.abs(Math.floor(r - st.offset * 0.75) + st.seed + (disp > 6 ? Math.floor(tick / 4) : 0)) % CODE_CHARS.length;
-          const ch = CODE_CHARS[charIdx];
-
-          if (lum > 0) {
-            if (isDark) {
-              // Dark Mode: bright skin/highlights glow brightest; eyes/beard stay deep for natural relief
-              const alpha = Math.min(1, 0.28 + Math.pow(lum, 0.9) * 0.72 + trail * 0.18);
-              if ((isHead && lum > 0.42) || disp > 9) {
-                ctx.fillStyle = "#ffffff";
-              } else if (colorMode === "green") {
-                const g = Math.min(255, Math.round(115 + lum * 140 + trail * 30));
-                const rC = Math.round(lum > 0.72 ? (lum - 0.72) * 380 : 10);
-                ctx.fillStyle = `rgba(${rC},${g},${Math.round(g * 0.55)},${alpha.toFixed(2)})`;
-              } else if (colorMode === "mono") {
-                const v = Math.min(255, Math.round(95 + lum * 160 + trail * 28));
-                ctx.fillStyle = `rgba(${v},${v},${v},${alpha.toFixed(2)})`;
-              } else if (disp > 3.5 || (lum > 0.78 && trail > 0.45)) {
-                ctx.fillStyle = `rgba(215, 240, 255, ${alpha.toFixed(2)})`;
-              } else {
-                const b = Math.min(255, Math.round(150 + lum * 105));
-                const g = Math.min(255, Math.round(88 + lum * 152));
-                const rC = Math.min(255, Math.round(32 + lum * 148));
-                ctx.fillStyle = `rgba(${rC},${g},${b},${alpha.toFixed(2)})`;
-              }
-            } else {
-              // Light Mode: natural ink shading (dark eyes, eyebrows, hair & beard = bold deep ink; bright skin = delicate light ink!)
-              const ink = Math.pow(Math.max(0, 1 - lum), 0.85);
-              const alpha = Math.min(0.96, 0.24 + ink * 0.74 + trail * 0.10);
-              if (disp > 9) {
-                ctx.fillStyle = "#165ef6";
-              } else if (colorMode === "green") {
-                const g = Math.round(52 + (1 - ink) * 95);
-                ctx.fillStyle = `rgba(6,${g},42,${alpha.toFixed(2)})`;
-              } else if (colorMode === "mono") {
-                const v = Math.round(14 + (1 - ink) * 120);
-                ctx.fillStyle = `rgba(${v},${v},${v},${alpha.toFixed(2)})`;
-              } else {
-                const rC = Math.round(10 + (1 - ink) * 58);
-                const gC = Math.round(30 + (1 - ink) * 92);
-                const bC = Math.round(92 + (1 - ink) * 142);
-                ctx.fillStyle = `rgba(${rC},${gC},${bC},${alpha.toFixed(2)})`;
-              }
-            }
+          if (Math.abs(ox) < 0.04 && Math.abs(oy) < 0.04 && Math.abs(vx) < 0.04 && Math.abs(vy) < 0.04) {
+            ox = oy = vx = vy = 0;
           } else {
-            const bgAlpha = (isDark ? 0.055 : 0.045) + trail * (isDark ? 0.22 : 0.14);
-            const finalBg = bgAlpha * (isHead ? 1.3 : 1);
-            if (colorMode === "green") {
-              ctx.fillStyle = isDark
-                ? `rgba(0, 230, 118, ${finalBg.toFixed(3)})`
-                : `rgba(12, 128, 72, ${finalBg.toFixed(3)})`;
-            } else if (colorMode === "mono") {
-              ctx.fillStyle = isDark
-                ? `rgba(170, 182, 204, ${finalBg.toFixed(3)})`
-                : `rgba(55, 64, 82, ${finalBg.toFixed(3)})`;
-            } else {
-              ctx.fillStyle = isDark
-                ? `rgba(87, 193, 255, ${finalBg.toFixed(3)})`
-                : `rgba(22, 94, 246, ${finalBg.toFixed(3)})`;
-            }
+            nextHasDisp = true;
           }
 
-          ctx.fillText(ch, drawX, drawY);
+          vxGrid[idx] = vx;
+          vyGrid[idx] = vy;
+          dxGrid[idx] = ox;
+          dyGrid[idx] = oy;
         }
+
+        const disp = Math.abs(ox) + Math.abs(oy);
+        const drawX = baseX + ox;
+        const drawY = baseY + oy;
+
+        const charIdx = Math.abs(Math.floor(r - st.offset * 0.75) + st.seed + (disp > 6 ? Math.floor(tick / 4) : 0)) % CODE_CHARS.length;
+        const ch = CODE_CHARS[charIdx];
+
+        let fill;
+        if (lum > 0) {
+          if (isDark && ((isHead && lum > 0.42) || disp > 9)) {
+            fill = headColor;
+          } else if (!isDark && disp > 9) {
+            fill = headColor;
+          } else if (isDark && colorMode === "blue" && (disp > 3.5 || (lum > 0.78 && trail > 0.45))) {
+            fill = dispColor;
+          } else {
+            const boosted = Math.min(0.999, Math.max(0, lum + (isDark ? trail * 0.12 : -trail * 0.08)));
+            const bucket = Math.min(FG_BUCKETS - 1, Math.floor(boosted * FG_BUCKETS));
+            fill = fgLut[bucket];
+          }
+        } else {
+          const bIdx = Math.min(BG_BUCKETS - 1, Math.floor(trail * (isHead ? 1.25 : 1) * (BG_BUCKETS - 1)));
+          fill = bgLut[bIdx];
+        }
+
+        if (fill !== lastFill) {
+          ctx.fillStyle = fill;
+          lastFill = fill;
+        }
+
+        ctx.fillText(ch, drawX, drawY);
       }
     }
 
-    if (!prefersReduced) {
-      requestAnimationFrame(renderFrame);
-    }
+    hasDisplacement = nextHasDisp;
+    schedule();
   }
 
   stage.addEventListener("pointerdown", (e) => {
@@ -1607,7 +1963,10 @@ export function initAboutDotPortrait() {
     mouse.y = e.clientY - rect.top;
     mouse.active = true;
     mouse.dragging = true;
-    stage.setPointerCapture?.(e.pointerId);
+    // Keep touch scrolling smooth on mobile instead of capturing pointer
+    if (e.pointerType !== "touch") {
+      stage.setPointerCapture?.(e.pointerId);
+    }
   });
 
   stage.addEventListener("pointermove", (e) => {
@@ -1623,9 +1982,13 @@ export function initAboutDotPortrait() {
     mouse.active = true;
   });
 
-  stage.addEventListener("pointerup", () => {
+  const endInteraction = () => {
     mouse.dragging = false;
-  });
+    if (isMobileMode()) mouse.active = false;
+  };
+
+  stage.addEventListener("pointerup", endInteraction);
+  stage.addEventListener("pointercancel", endInteraction);
 
   stage.addEventListener("pointerleave", () => {
     mouse.active = false;
@@ -1646,27 +2009,47 @@ export function initAboutDotPortrait() {
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
+        isVisible = entries[0]?.isIntersecting ?? false;
+        if (isVisible) {
+          lastFrameTime = 0;
+          schedule();
+        }
       },
-      { rootMargin: "120px" }
+      { rootMargin: "140px" }
     );
     io.observe(stage);
+  } else {
+    isVisible = true;
   }
 
-  img.onload = () => {
-    buildPortraitMatrix();
-    renderFrame();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && isVisible) {
+      lastFrameTime = 0;
+      schedule();
+    }
+  });
+
+  const startPortrait = () => {
+    buildPortraitMatrix(true);
+    renderFrame(performance.now());
   };
 
+  img.onload = startPortrait;
   if (img.complete && img.naturalWidth) {
-    buildPortraitMatrix();
-    renderFrame();
+    startPortrait();
   }
 
+  let resizeTimer = 0;
   window.addEventListener(
     "resize",
     () => {
-      if (img.naturalWidth) buildPortraitMatrix();
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (img.naturalWidth) {
+          buildPortraitMatrix(false);
+          if (prefersReduced && lumGrid) renderFrame(performance.now());
+        }
+      }, 150);
     },
     { passive: true }
   );

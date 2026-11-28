@@ -2,6 +2,8 @@
    Uniform Clean Project Card Component (4:3 Ratio, Consistent Grid)
    ========================================================================== */
 
+import { dirArrow } from "./icons.js";
+
 export function renderAbstractVisualSvg(seedIndex = 0) {
   const variants = [
     `<svg width="160" height="120" viewBox="0 0 160 120" fill="none" aria-hidden="true">
@@ -49,7 +51,7 @@ export function renderProjectCard(project, content, index = 0) {
           <p class="project-card__desc">${data.shortDesc}</p>
           <span class="project-card__cta">
             <span>${content.selectedWork.cardCta}</span>
-            <span class="project-card__cta-arrow" aria-hidden="true">${content.arrow}</span>
+            <span class="project-card__cta-arrow" aria-hidden="true">${dirArrow(content.lang)}</span>
           </span>
         </div>
       </a>

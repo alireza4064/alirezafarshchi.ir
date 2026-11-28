@@ -8,6 +8,7 @@
 
 import { PROFILE } from "../data/content-en.js";
 import { SITE_CONFIG } from "../config.js";
+import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js";
 
 const SESSION_KEY = "af-live-chat-session-v1";
 const HISTORY_KEY = "af-live-chat-history-v1";
@@ -165,11 +166,11 @@ export function renderAssistantAndChat(content) {
     <!-- Hostinger-Pattern Floating Bottom-Center Prompt Bar (Desktop, appears on scroll) -->
     <div class="assistant-bar" id="assistant-bar" aria-hidden="true">
       <button type="button" class="assistant-bar__pill" id="assistant-bar-open" aria-controls="assistant-drawer">
-        <span class="assistant-bar__sparkle" aria-hidden="true">✦</span>
+        <span class="assistant-bar__sparkle" aria-hidden="true">${ICON_SPARKLE}</span>
         <span class="assistant-bar__prompt" id="assistant-bar-prompt">
           ${isFa ? "درباره تجربه علیرضا در DeltaFX و ایران‌سرور بپرسید..." : "Ask about Alireza's work at DeltaFX & IranServer..."}
         </span>
-        <span class="assistant-bar__send" aria-hidden="true">↑</span>
+        <span class="assistant-bar__send" aria-hidden="true">${ICON_ARROW_UP}</span>
       </button>
       <button
         type="button"
@@ -178,7 +179,7 @@ export function renderAssistantAndChat(content) {
         aria-label="${isFa ? "مخفی کردن نوار دستیار" : "Hide assistant bar"}"
         title="${isFa ? "مخفی کردن" : "Hide for this visit"}"
       >
-        ✕
+        ${ICON_CLOSE}
       </button>
     </div>
 
@@ -211,16 +212,18 @@ export function renderAssistantAndChat(content) {
           </div>
         </div>
         <button type="button" class="icon-btn" id="assistant-close" aria-label="${isFa ? "بستن" : "Close"}">
-          ✕
+          ${ICON_CLOSE}
         </button>
       </div>
 
       <div class="assistant-tabs" role="tablist">
         <button type="button" class="assistant-tab" role="tab" data-tab="ai" aria-selected="true">
-          ✦ ${isFa ? "دستیار هوشمند رزومه" : "AI Resume Assistant"}
+          ${ICON_SPARKLE}
+          <span>${isFa ? "دستیار هوشمند رزومه" : "AI Resume Assistant"}</span>
         </button>
         <button type="button" class="assistant-tab" role="tab" data-tab="chat" aria-selected="false">
-          ✈ ${isFa ? "چت مستقیم (تلگرام)" : "Live Chat (Telegram)"}
+          ${ICON_SEND}
+          <span>${isFa ? "چت مستقیم (تلگرام)" : "Live Chat (Telegram)"}</span>
         </button>
       </div>
 

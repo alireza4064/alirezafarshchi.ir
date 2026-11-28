@@ -8,6 +8,7 @@
 
 import { PROFILE } from "../data/content-en.js";
 import { SITE_CONFIG } from "../config.js";
+import { ICON_CLOSE, ICON_ARROW_UP_RIGHT, dirArrow } from "./icons.js";
 
 export function renderContactPopup(content) {
   const isFa = content.lang === "fa";
@@ -26,7 +27,7 @@ export function renderContactPopup(content) {
           <h2 class="contact-popup__title" id="contact-popup-title">${content.contact.heading}</h2>
         </div>
         <button type="button" class="icon-btn" id="contact-popup-close" aria-label="${isFa ? "بستن" : "Close"}">
-          ✕
+          ${ICON_CLOSE}
         </button>
       </div>
 
@@ -61,14 +62,14 @@ export function renderContactPopup(content) {
 
         <button type="submit" class="bliss-submit-btn">
           <span>${isFa ? "ارسال مستقیم به تلگرام علیرضا" : "Send message to Alireza"}</span>
-          <span class="bliss-submit-circle" aria-hidden="true">${content.arrow}</span>
+          <span class="bliss-submit-circle" aria-hidden="true">${dirArrow(content.lang)}</span>
         </button>
       </form>
 
       <div class="contact-popup__links">
         <a href="mailto:${PROFILE.email}">${PROFILE.email}</a>
-        <a href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="${PROFILE.resumeUrl}" data-open-resume="true">${content.nav.resume} ↗</a>
+        <a href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ${ICON_ARROW_UP_RIGHT}</a>
+        <a href="${PROFILE.resumeUrl}" data-open-resume="true">${content.nav.resume} ${ICON_ARROW_UP_RIGHT}</a>
       </div>
     </aside>
   `;

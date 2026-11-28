@@ -6,6 +6,7 @@
    ========================================================================== */
 
 import { PROFILE } from "../data/content-en.js";
+import { ICON_CLOSE, ICON_ARROW_UP_RIGHT } from "./icons.js";
 
 export function renderResumeModal(content) {
   const isFa = content.lang === "fa";
@@ -29,10 +30,11 @@ export function renderResumeModal(content) {
               <span>${isFa ? "چاپ / ذخیره PDF" : "Print / Save PDF"}</span>
             </button>
             <a class="btn btn--primary btn--sm" href="${PROFILE.resumeUrl}" target="_blank" rel="noopener noreferrer" data-resume-external="true">
-              <span>${isFa ? "نسخه PDF اصلی ↗" : "Open PDF ↗"}</span>
+              <span>${isFa ? "نسخه PDF اصلی" : "Open PDF"}</span>
+              ${ICON_ARROW_UP_RIGHT}
             </a>
             <button type="button" class="icon-btn" id="resume-modal-close" aria-label="${isFa ? "بستن" : "Close"}">
-              ✕
+              ${ICON_CLOSE}
             </button>
           </div>
         </header>
@@ -42,7 +44,7 @@ export function renderResumeModal(content) {
           <div class="resume-sheet__meta">
             <a href="mailto:${PROFILE.email}">${PROFILE.email}</a>
             <span>·</span>
-            <a href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ${ICON_ARROW_UP_RIGHT}</a>
             <span>·</span>
             <a href="https://alirezafarshchi.ir" target="_blank" rel="noopener noreferrer">alirezafarshchi.ir</a>
             <span>·</span>

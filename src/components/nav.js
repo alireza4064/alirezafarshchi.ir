@@ -6,6 +6,14 @@
    ========================================================================== */
 
 import { PROFILE } from "../data/content-en.js";
+import {
+  ICON_HOME,
+  ICON_WORK,
+  ICON_ABOUT,
+  ICON_CONTACT,
+  ICON_ARROW_UP_RIGHT,
+  dirArrow,
+} from "./icons.js";
 
 function computeAlternateLangHref(currentLang) {
   const targetLang = currentLang === "fa" ? "en" : "fa";
@@ -54,11 +62,26 @@ export function renderNavigation(content, activePage) {
   const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
 
   const navLinksHtml = `
-    <a class="ss-link" href="${prefix}/" ${activePage === "home" ? 'aria-current="page"' : ""}>${content.nav.home}</a>
-    <a class="ss-link" href="${prefix}/work/" ${activePage === "work" || activePage === "overview" || activePage === "case-study" ? 'aria-current="page"' : ""}>${content.nav.work}</a>
-    <a class="ss-link" href="${prefix}/about/" ${activePage === "about" ? 'aria-current="page"' : ""}>${content.nav.about}</a>
-    <a class="ss-link" href="${contactHref}">${content.nav.contact}</a>
-    <a class="ss-link" href="${PROFILE.resumeUrl}" target="_blank" rel="noopener noreferrer">${content.nav.resume} ↗</a>
+    <a class="ss-link" href="${prefix}/" ${activePage === "home" ? 'aria-current="page"' : ""}>
+      <span class="ss-link__icon" aria-hidden="true">${ICON_HOME}</span>
+      <span class="ss-link__label">${content.nav.home}</span>
+    </a>
+    <a class="ss-link" href="${prefix}/work/" ${activePage === "work" || activePage === "overview" || activePage === "case-study" ? 'aria-current="page"' : ""}>
+      <span class="ss-link__icon" aria-hidden="true">${ICON_WORK}</span>
+      <span class="ss-link__label">${content.nav.work}</span>
+    </a>
+    <a class="ss-link" href="${prefix}/about/" ${activePage === "about" ? 'aria-current="page"' : ""}>
+      <span class="ss-link__icon" aria-hidden="true">${ICON_ABOUT}</span>
+      <span class="ss-link__label">${content.nav.about}</span>
+    </a>
+    <a class="ss-link" href="${contactHref}">
+      <span class="ss-link__icon" aria-hidden="true">${ICON_CONTACT}</span>
+      <span class="ss-link__label">${content.nav.contact}</span>
+    </a>
+    <a class="ss-link ss-link--resume" href="${PROFILE.resumeUrl}" target="_blank" rel="noopener noreferrer">
+      <span class="ss-link__label">${content.nav.resume}</span>
+      ${ICON_ARROW_UP_RIGHT}
+    </a>
   `;
 
   return `
@@ -117,7 +140,7 @@ export function renderNavigation(content, activePage) {
                 <div class="ss-preview-actions">
                   <a class="ss-preview-pill ss-preview-pill--primary" href="#selected-work">
                     <span>${content.hero.primaryCta}</span>
-                    <span aria-hidden="true">${content.arrow}</span>
+                    <span aria-hidden="true">${dirArrow(content.lang)}</span>
                   </a>
                   <a class="ss-preview-pill" href="#contact">
                     <span>${content.nav.cta}</span>
@@ -221,12 +244,43 @@ export function initNavigation(content) {
   });
 
   const isHome = root.classList.contains("ss-nav-root--home");
+  const morphBar = nav.querySelector(".ss-morph-bar");
+  const linksEl = nav.querySelector(".ss-links");
+  const controlsEl = nav.querySelector(".ss-controls");
+
+  const syncCompactWidth = () => {
+    if (window.innerWidth <= 960 || !morphBar || !linksEl || !controlsEl) {
+      nav.style.removeProperty("--nav-compact-width");
+      return;
+    }
+    const linksW = Math.ceil(linksEl.scrollWidth);
+    const controlsW = Math.ceil(controlsEl.scrollWidth);
+    // Compact bar padding (10 + 6 = 16px) + gap (14px) + 2px border + breathing room
+    const targetW = Math.min(520, Math.max(320, linksW + controlsW + 38));
+    nav.style.setProperty("--nav-compact-width", `${targetW}px`);
+  };
+
+  syncCompactWidth();
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(syncCompactWidth);
+  }
+
+  let isCompactState = !isHome || window.innerWidth <= 960 || (window.scrollY || 0) > 160;
+  if (isHome) {
+    root.classList.toggle("is-compact", isCompactState);
+  }
 
   const onScroll = () => {
     const scrollY = window.scrollY || 0;
     if (isHome) {
-      const shouldCompact = scrollY > 150 || window.innerWidth <= 960;
-      root.classList.toggle("is-compact", shouldCompact);
+      if (window.innerWidth <= 960) {
+        isCompactState = true;
+      } else if (!isCompactState && scrollY > 160) {
+        isCompactState = true;
+      } else if (isCompactState && scrollY < 105) {
+        isCompactState = false;
+      }
+      root.classList.toggle("is-compact", isCompactState);
     }
 
     if (progressBar) {
@@ -237,6 +291,13 @@ export function initNavigation(content) {
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
+  window.addEventListener(
+    "resize",
+    () => {
+      syncCompactWidth();
+      onScroll();
+    },
+    { passive: true }
+  );
   onScroll();
 }
