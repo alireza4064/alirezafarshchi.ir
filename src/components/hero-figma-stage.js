@@ -8,7 +8,7 @@
      Comment Tool (C) with edge-aware pins, and interactive Layer selection.
    ========================================================================== */
 
-import { ICON_ARROW_UP, ICON_ARROW_UP_RIGHT, ICON_CHECK, ICON_CLOSE, ICON_RESET } from "./icons.js?v=20261129-2204";
+import { ICON_ARROW_UP, ICON_ARROW_UP_RIGHT, ICON_CHECK, ICON_CLOSE, ICON_RESET } from "./icons.js?v=20261129-2219";
 
 const FIGMA_TABS = [
   {
@@ -297,44 +297,33 @@ export function renderHeroFigmaStage(lang = "en") {
 
   return `
     <div class="figma-ui3" id="figma-stage" data-lang="${lang}" dir="ltr" aria-label="Interactive Figma UI3 workspace showing Alireza's live design files">
-      <!-- Authentic Figma Mobile App Top Header (Hidden on Desktop, Shown on <= 960px) -->
+      <!-- Authentic Minimal Figma Mobile App Header (Hidden on Desktop, Shown on <= 960px) -->
       <div class="fg-mob-header">
-        <button type="button" class="fg-mob-icon-btn" id="fg-mob-files-trigger" aria-label="Files and layers" aria-expanded="false">
+        <button type="button" class="fg-mob-icon-btn" id="fg-mob-to-recents" aria-label="Back to Recents">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
 
-        <button type="button" class="fg-mob-title-btn" id="fg-mob-title-trigger" aria-label="Switch Figma file or layer">
-          <span class="fg-mob-title" id="fg-mob-title">${initialTab.fileName}</span>
-          <span class="fg-mob-sub" id="fg-mob-sub">Final Design · 1 / ${FIGMA_TABS.length}</span>
+        <button type="button" class="fg-mob-title-btn" id="fg-mob-title-trigger" aria-label="Open Recents">
+          <span class="fg-mob-title" id="fg-mob-title">${initialTab.tabLabel}</span>
+          <span class="fg-mob-sub" id="fg-mob-sub">${initialTab.fileSub}</span>
         </button>
 
         <div class="fg-mob-header-right">
-          <button type="button" class="fg-mob-zoom-pill" id="fg-mob-zoom-pill" aria-label="Cycle zoom">100%</button>
-          <span class="fg-mob-owner-av" title="Alireza Farshchi">
-            <span>AF</span>
-            <i class="fg-mob-online-dot" aria-hidden="true"></i>
-          </span>
-        </div>
-      </div>
-
-      <!-- Authentic Figma Mobile App Recent Files Strip (Hidden on Desktop, Shown on <= 960px) -->
-      <div class="fg-mob-recents" role="tablist" aria-label="Figma Mobile Project Files">
-        ${FIGMA_TABS.map(
-          (tab, i) => `
-          <button
-            type="button"
-            role="tab"
-            class="fg-mob-file-pill ${i === 0 ? "is-active" : ""}"
-            data-figma-tab="${tab.id}"
-            aria-selected="${i === 0 ? "true" : "false"}"
-          >
-            <i class="fg-tab-dot" aria-hidden="true"></i>
-            <span>${tab.tabLabel}</span>
+          <button type="button" class="fg-mob-icon-btn" id="fg-mob-btn-comment" aria-label="Toggle comments" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4.5C16.14 4.5 19.5 7.63 19.5 11.5C19.5 15.37 16.14 18.5 12 18.5H5.5L7.3 15.1C5.55 13.95 4.5 12.8 4.5 11.5C4.5 7.63 7.86 4.5 12 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
           </button>
-        `
-        ).join("")}
+          <button type="button" class="fg-mob-icon-btn" id="fg-mob-btn-more" aria-label="File info and inspect" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="6" cy="12" r="1.6" fill="currentColor"/>
+              <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+              <circle cx="18" cy="12" r="1.6" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
       </div>
 
       <!-- Authentic Figma Desktop / Web File Tab Bar -->
@@ -383,7 +372,10 @@ export function renderHeroFigmaStage(lang = "en") {
 
           <!-- Artboard Container (Pan & Zoom Target) -->
           <div class="fg-artboard-block" id="fg-artboard-block">
-            <div class="fg-artboard-label" id="fg-artboard-label">${initialTab.frameLabel}</div>
+            <div class="fg-artboard-label-row">
+              <div class="fg-artboard-label" id="fg-artboard-label">${initialTab.frameLabel}</div>
+              <span class="fg-mob-zoom-readout" id="fg-mob-zoom-readout">100%</span>
+            </div>
 
             <div class="fg-artboard" id="fg-artboard" style="aspect-ratio:${initialTab.aspect};">
               <img
@@ -606,88 +598,96 @@ export function renderHeroFigmaStage(lang = "en") {
             <span class="fg-dev-switch__opt fg-dev-switch__opt--code" aria-hidden="true">&lt;/&gt;</span>
           </button>
         </div>
-      </div>
-
-      <!-- Authentic Figma Mobile App Bottom Action Bar (Hidden on Desktop, Shown on <= 960px) -->
-      <div class="fg-mob-tabbar" role="toolbar" aria-label="Figma Mobile App Controls">
-        <button type="button" class="fg-mob-bar-btn" id="fg-mob-btn-files" aria-expanded="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 3.5L3.5 8L12 12.5L20.5 8L12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M3.5 12.5L12 17L20.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M3.5 16.5L12 21L20.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Layers</span>
-        </button>
-
-        <button type="button" class="fg-mob-bar-btn" id="fg-mob-btn-pan" aria-pressed="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M8.5 12.5V6.5C8.5 5.67 9.17 5 10 5C10.83 5 11.5 5.67 11.5 6.5V10.5M11.5 10V5.25C11.5 4.42 12.17 3.75 13 3.75C13.83 3.75 14.5 4.42 14.5 5.25V10.5M14.5 10V6.5C14.5 5.67 15.17 5 16 5C16.83 5 17.5 5.67 17.5 6.5V13.2C17.5 17.1 15 20 11.5 20C8.7 20 6.8 18.1 5.5 15.5L4.5 13.4C4.1 12.6 4.4 11.6 5.2 11.2C6 10.8 7 11.2 7.4 12L8.5 13.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Pan</span>
-        </button>
-
-        <button type="button" class="fg-mob-bar-btn" id="fg-mob-btn-comment" aria-pressed="false">
-          <span class="fg-mob-bar-icon-wrap">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 4.5C16.14 4.5 19.5 7.63 19.5 11.5C19.5 15.37 16.14 18.5 12 18.5H5.5L7.3 15.1C5.55 13.95 4.5 12.8 4.5 11.5C4.5 7.63 7.86 4.5 12 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- Quiet Floating Bottom Pill (Authentic Figma Mobile App, Hidden on Desktop) -->
+        <div class="fg-mob-pill" role="toolbar" aria-label="Figma Mobile Quick Controls">
+          <button type="button" class="fg-mob-pill-nav" id="fg-mob-prev" aria-label="Previous file">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <em class="fg-mob-badge" id="fg-mob-comment-count">1</em>
+          </button>
+          <span class="fg-mob-pill-count" id="fg-mob-counter">1 / ${FIGMA_TABS.length}</span>
+          <button type="button" class="fg-mob-pill-nav" id="fg-mob-next" aria-label="Next file">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <span class="fg-mob-pill-sep" aria-hidden="true"></span>
+          <button type="button" class="fg-mob-pill-inspect" id="fg-mob-btn-inspect" aria-expanded="false">Inspect</button>
+        </div>
+      </div>
+
+      <!-- Authentic Figma Mobile "Recents" File Browser Screen (Hidden on Desktop, Slides in on <= 960px) -->
+      <div class="fg-mob-recents-screen" id="fg-mob-recents-screen" aria-hidden="true">
+        <div class="fg-mob-recents-head">
+          <div class="fg-mob-recents-brand">
+            <svg width="11" height="15" viewBox="0 0 38 57" fill="none" aria-hidden="true">
+              <path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" fill="#1ABCFE"/>
+              <path d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" fill="#0ACF83"/>
+              <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262"/>
+              <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" fill="#F24E1E"/>
+              <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" fill="#A259FF"/>
+            </svg>
+            <span>Recents</span>
+          </div>
+          <button type="button" class="fg-mob-recents-av" id="fg-mob-recents-close" aria-label="Return to canvas">AF</button>
+        </div>
+
+        <div class="fg-mob-recents-grid" id="fg-mob-recents-grid">
+          ${FIGMA_TABS.map(
+            (tab, i) => `
+            <button type="button" class="fg-mob-recent-card ${i === 0 ? "is-active" : ""}" data-mob-recent-tab="${tab.id}">
+              <div class="fg-mob-recent-thumb">
+                <img src="${tab.image}" alt="${tab.fileName}" loading="lazy" draggable="false" />
+              </div>
+              <div class="fg-mob-recent-meta">
+                <strong>${tab.tabLabel}</strong>
+                <span>${tab.fileSub}</span>
+              </div>
+            </button>
+          `
+          ).join("")}
+        </div>
+
+        <div class="fg-mob-recents-nav" aria-hidden="true">
+          <span class="is-active">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.9"/><path d="M12 8V12L15 14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <em>Recents</em>
           </span>
-          <span>Comment</span>
-        </button>
-
-        <button type="button" class="fg-mob-bar-btn" id="fg-mob-btn-inspect" aria-pressed="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M8.5 8L4.5 12L8.5 16M15.5 8L19.5 12L15.5 16M13.5 6L10.5 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Inspect</span>
-        </button>
-      </div>
-
-      <!-- Figma Mobile App Layers & Files Bottom Sheet (Hidden on Desktop) -->
-      <div class="fg-mobile-sheet fg-mob-files-sheet" id="fg-mob-files-sheet" hidden>
-        <div class="fg-mobile-sheet__handle" aria-hidden="true"></div>
-        <div class="fg-mobile-sheet__head">
-          <div>
-            <div class="fg-mob-sheet-kicker">FIGMA MOBILE · LAYERS</div>
-            <div class="fg-insp-title" id="fg-mob-layers-title" style="margin-bottom:0;">${initialTab.fileName}</div>
-          </div>
-          <button type="button" class="fg-mob-sheet-close" id="fg-mob-files-close" aria-label="Close layers sheet">${ICON_CLOSE}</button>
-        </div>
-        <div class="fg-mob-layers-list" id="fg-mob-layers-list">
-          ${initialTab.layers
-            .map(
-              (l, i) =>
-                `<button type="button" class="fg-mob-layer-row ${i === 0 ? "is-selected" : ""}" data-mob-layer-idx="${i}"><span>${l.label}</span><em class="fg-mob-layer-tag">Component</em></button>`
-            )
-            .join("")}
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <em>Search</em>
+          </span>
+          <button type="button" class="fg-mob-recents-mirror" id="fg-mob-mirror-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M9 12H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <em>Mirror</em>
+          </button>
         </div>
       </div>
 
-      <!-- Figma Mobile App Bottom Inspect Sheet (Visible on <= 960px when Inspect / Dev Mode is ON) -->
-      <div class="fg-mobile-sheet" id="fg-mobile-sheet" hidden>
+      <!-- Native iOS-Style Slide-Up Minimal Inspect Sheet (Closed by default, Hidden on Desktop) -->
+      <div class="fg-mob-backdrop" id="fg-mob-backdrop"></div>
+      <div class="fg-mobile-sheet" id="fg-mobile-sheet" aria-hidden="true">
         <div class="fg-mobile-sheet__handle" aria-hidden="true"></div>
         <div class="fg-mobile-sheet__head">
-          <div>
-            <span class="fg-dev-badge" style="margin-bottom:4px;"><span class="fg-dev-dot"></span>INSPECT · DEV MODE</span>
-            <div class="fg-insp-title" id="dev-mobile-name" style="margin-bottom:0;">${initData.name}</div>
+          <div class="min-w-0">
+            <div class="fg-insp-title" id="dev-mobile-name" style="margin-bottom:2px;">${initData.name}</div>
+            <div class="fg-mob-sheet-sub" id="fg-mob-sheet-sub">${initialTab.fileSub} · ${initData.w} × ${initData.h}</div>
           </div>
-          <div class="fg-mob-sheet-actions">
-            <button type="button" class="fg-copy-css-btn" id="fg-mobile-copy-btn">Copy CSS</button>
-            <button type="button" class="fg-mob-sheet-close" id="fg-mob-inspect-close" aria-label="Close inspect sheet">${ICON_CLOSE}</button>
-          </div>
+          <button type="button" class="fg-mob-sheet-close" id="fg-mob-inspect-close" aria-label="Close inspect sheet">${ICON_CLOSE}</button>
         </div>
+
         <div class="fg-mob-props-row">
           <span class="fg-mob-prop-chip" id="fg-mob-prop-size">${initData.w} × ${initData.h}</span>
-          <span class="fg-mob-prop-chip" id="fg-mob-prop-radius">R ${initData.r}px</span>
+          <span class="fg-mob-prop-chip" id="fg-mob-prop-radius">R ${initData.r}</span>
           <span class="fg-mob-prop-chip fg-mob-prop-fill">
             <i class="fg-swatch" id="fg-mob-prop-swatch" style="background:${initData.fillHex};"></i>
             <em id="fg-mob-prop-hex">${initData.fillHex}</em>
           </span>
+          <button type="button" class="fg-mob-copy-chip" id="fg-mobile-copy-btn">Copy CSS</button>
         </div>
-        <pre class="fg-dev-code"><code id="dev-mobile-code">${buildCssHtml(initData)}</code></pre>
-        <a class="fg-open-project-btn fg-mob-open-project" id="fg-mobile-project-btn" href="/${lang}/work/" hidden>
-          <span>${lang === "fa" ? "مشاهده معرفی پروژه" : "Open project overview"}</span> ${ICON_ARROW_UP_RIGHT}
+
+        <a class="fg-open-project-btn fg-mob-open-project" id="fg-mobile-project-btn" href="/${lang}/work/">
+          <span id="fg-mobile-project-label">${lang === "fa" ? "مشاهده همه پروژه‌ها" : "Explore All Projects"}</span> ${ICON_ARROW_UP_RIGHT}
         </a>
       </div>
     </div>
@@ -724,30 +724,32 @@ export function initHeroFigmaStage() {
   const devCssCode = document.getElementById("dev-css-code");
   const copyCssBtn = document.getElementById("fg-copy-css-btn");
   const mobileSheet = document.getElementById("fg-mobile-sheet");
+  const mobileBackdrop = document.getElementById("fg-mob-backdrop");
   const mobileDevName = document.getElementById("dev-mobile-name");
-  const mobileDevCode = document.getElementById("dev-mobile-code");
+  const mobileSheetSub = document.getElementById("fg-mob-sheet-sub");
   const mobileCopyBtn = document.getElementById("fg-mobile-copy-btn");
   const mobilePropSize = document.getElementById("fg-mob-prop-size");
   const mobilePropRadius = document.getElementById("fg-mob-prop-radius");
   const mobilePropSwatch = document.getElementById("fg-mob-prop-swatch");
   const mobilePropHex = document.getElementById("fg-mob-prop-hex");
   const mobileProjectBtn = document.getElementById("fg-mobile-project-btn");
+  const mobileProjectLabel = document.getElementById("fg-mobile-project-label");
   const mobileInspectClose = document.getElementById("fg-mob-inspect-close");
 
   const mobTitleEl = document.getElementById("fg-mob-title");
   const mobSubEl = document.getElementById("fg-mob-sub");
-  const mobZoomPill = document.getElementById("fg-mob-zoom-pill");
-  const mobFilesTrigger = document.getElementById("fg-mob-files-trigger");
+  const mobZoomReadout = document.getElementById("fg-mob-zoom-readout");
+  const mobToRecentsBtn = document.getElementById("fg-mob-to-recents");
   const mobTitleTrigger = document.getElementById("fg-mob-title-trigger");
-  const mobFilesBtn = document.getElementById("fg-mob-btn-files");
-  const mobPanBtn = document.getElementById("fg-mob-btn-pan");
   const mobCommentBtn = document.getElementById("fg-mob-btn-comment");
+  const mobMoreBtn = document.getElementById("fg-mob-btn-more");
   const mobInspectBtn = document.getElementById("fg-mob-btn-inspect");
-  const mobCommentCount = document.getElementById("fg-mob-comment-count");
-  const mobFilesSheet = document.getElementById("fg-mob-files-sheet");
-  const mobFilesClose = document.getElementById("fg-mob-files-close");
-  const mobLayersTitle = document.getElementById("fg-mob-layers-title");
-  const mobLayersList = document.getElementById("fg-mob-layers-list");
+  const mobPrevBtn = document.getElementById("fg-mob-prev");
+  const mobNextBtn = document.getElementById("fg-mob-next");
+  const mobCounterEl = document.getElementById("fg-mob-counter");
+  const mobRecentsScreen = document.getElementById("fg-mob-recents-screen");
+  const mobRecentsClose = document.getElementById("fg-mob-recents-close");
+  const mobMirrorBtn = document.getElementById("fg-mob-mirror-btn");
 
   const zoomTrigger = document.getElementById("fg-zoom-trigger");
   const zoomMenu = document.getElementById("fg-zoom-menu");
@@ -824,11 +826,11 @@ export function initHeroFigmaStage() {
 
   function applyTransform(animate = false) {
     if (!artboardBlock) return;
-    artboardBlock.style.transition = animate ? "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+    artboardBlock.style.transition = animate ? "transform 240ms cubic-bezier(0.22, 1, 0.36, 1)" : "none";
     artboardBlock.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${zoom})`;
     const pctLabel = `${Math.round(zoom * 100)}%`;
     if (zoomReadout) zoomReadout.textContent = pctLabel;
-    if (mobZoomPill) mobZoomPill.textContent = pctLabel;
+    if (mobZoomReadout) mobZoomReadout.textContent = pctLabel;
 
     stage.querySelectorAll("[data-zoom]").forEach((btn) => {
       const z = parseFloat(btn.getAttribute("data-zoom"));
@@ -871,9 +873,10 @@ export function initHeroFigmaStage() {
     if (devNodeName) devNodeName.textContent = data.name;
     if (devCssCode) devCssCode.innerHTML = buildCssHtml(data);
     if (mobileDevName) mobileDevName.textContent = data.name;
-    if (mobileDevCode) mobileDevCode.innerHTML = buildCssHtml(data);
+    const activeTabObj = FIGMA_TABS.find((t) => t.id === activeTabId);
+    if (mobileSheetSub) mobileSheetSub.textContent = `${activeTabObj?.fileSub || "Design"} · ${data.w} × ${data.h}`;
     if (mobilePropSize) mobilePropSize.textContent = `${data.w} × ${data.h}`;
-    if (mobilePropRadius) mobilePropRadius.textContent = `R ${data.r}px`;
+    if (mobilePropRadius) mobilePropRadius.textContent = `R ${data.r}`;
     if (mobilePropSwatch) mobilePropSwatch.style.background = data.fillHex;
     if (mobilePropHex) mobilePropHex.textContent = data.fillHex;
     if (devTokenChips) {
@@ -885,15 +888,23 @@ export function initHeroFigmaStage() {
     }
   }
 
-  function setMobFilesOpen(open) {
-    if (!mobFilesSheet) return;
-    mobFilesSheet.hidden = !open;
-    mobFilesBtn?.classList.toggle("is-active", open);
-    mobFilesBtn?.setAttribute("aria-expanded", String(open));
-    mobFilesTrigger?.setAttribute("aria-expanded", String(open));
-    if (open && isDevMode) {
-      setDevMode(false);
-    }
+  let isMobSheetOpen = false;
+  function setMobSheetOpen(open) {
+    isMobSheetOpen = open;
+    mobileSheet?.classList.toggle("is-open", open);
+    mobileSheet?.setAttribute("aria-hidden", String(!open));
+    mobileBackdrop?.classList.toggle("is-open", open);
+    mobMoreBtn?.setAttribute("aria-expanded", String(open));
+    mobInspectBtn?.setAttribute("aria-expanded", String(open));
+    mobInspectBtn?.classList.toggle("is-active", open);
+  }
+
+  function setMobRecentsOpen(open) {
+    if (!mobRecentsScreen) return;
+    if (open) setMobSheetOpen(false);
+    mobRecentsScreen.classList.toggle("is-open", open);
+    mobRecentsScreen.setAttribute("aria-hidden", String(!open));
+    stage.classList.toggle("is-mob-recents", open);
   }
 
   function setDevMode(enabled) {
@@ -903,22 +914,12 @@ export function initHeroFigmaStage() {
       devToggleBtn.classList.toggle("is-active", isDevMode);
       devToggleBtn.setAttribute("aria-pressed", String(isDevMode));
     }
-    if (mobInspectBtn) {
-      mobInspectBtn.classList.toggle("is-active-dev", isDevMode);
-      mobInspectBtn.setAttribute("aria-pressed", String(isDevMode));
-    }
-    if (isDevMode && mobFilesSheet && !mobFilesSheet.hidden) {
-      mobFilesSheet.hidden = true;
-      mobFilesBtn?.classList.remove("is-active");
-      mobFilesBtn?.setAttribute("aria-expanded", "false");
-    }
     if (designPanel) designPanel.hidden = isDevMode;
     if (devPanel) devPanel.hidden = !isDevMode;
-    if (mobileSheet) mobileSheet.hidden = !isDevMode;
     designTabBtn?.classList.toggle("is-active", !isDevMode);
     inspectTabBtn?.classList.toggle("is-active", isDevMode);
-    if (isDevMode) {
-      showToast(lang === "fa" ? "حالت Dev Mode فعال شد — توکن‌های CSS" : "Inspect Mode ON — CSS Tokens");
+    if (isDevMode && window.innerWidth > 960) {
+      showToast(lang === "fa" ? "حالت Dev Mode فعال شد — توکن‌های CSS" : "Dev Mode ON — Inspecting CSS Tokens");
     }
   }
 
@@ -926,6 +927,7 @@ export function initHeroFigmaStage() {
     activeTool = tool;
     canvas.classList.toggle("is-hand-tool", tool === "hand");
     canvas.classList.toggle("is-comment-tool", tool === "comment");
+    stage.classList.toggle("is-mob-comments-open", tool === "comment");
     if (hotspotsLayer) {
       hotspotsLayer.style.pointerEvents = tool === "move" ? "auto" : "none";
     }
@@ -938,11 +940,6 @@ export function initHeroFigmaStage() {
       btn.setAttribute("aria-pressed", String(isActive));
     });
 
-    if (mobPanBtn) {
-      const isPan = tool === "hand";
-      mobPanBtn.classList.toggle("is-active", isPan);
-      mobPanBtn.setAttribute("aria-pressed", String(isPan));
-    }
     if (mobCommentBtn) {
       const isComm = tool === "comment";
       mobCommentBtn.classList.toggle("is-active", isComm);
@@ -950,9 +947,9 @@ export function initHeroFigmaStage() {
     }
 
     if (tool === "hand") {
-      showToast(lang === "fa" ? "ابزار دست (H): بوم را بکشید و جابه‌جا کنید" : "Pan Mode: Drag canvas to move");
+      showToast(lang === "fa" ? "ابزار دست (H): بوم را بکشید و جابه‌جا کنید" : "Hand Tool (H): Drag canvas to pan");
     } else if (tool === "comment") {
-      showToast(lang === "fa" ? "ابزار کامنت (C): روی هر جای طرح کلیک کنید" : "Comment Mode: Tap anywhere to drop a pin");
+      showToast(lang === "fa" ? "ابزار کامنت: روی هر جای طرح بزنید" : "Comments ON — Tap design to drop a pin");
     }
   }
 
@@ -968,10 +965,6 @@ export function initHeroFigmaStage() {
   function renderComments() {
     if (!commentsLayer) return;
     const list = commentsByTab[activeTabId] || [];
-    if (mobCommentCount) {
-      mobCommentCount.textContent = String(list.length);
-      mobCommentCount.hidden = list.length === 0;
-    }
     commentsLayer.innerHTML = list
       .map((c, idx) => {
         const flipX = c.x > 58 ? "flip-x" : "";
@@ -1080,10 +1073,6 @@ export function initHeroFigmaStage() {
     layersListEl?.querySelectorAll(".fg-layer--comp").forEach((el) => {
       el.classList.toggle("is-selected", el.id === target.layerId);
     });
-    mobLayersList?.querySelectorAll("[data-mob-layer-idx]").forEach((el, i) => {
-      const tab = FIGMA_TABS[0];
-      el.classList.toggle("is-selected", tab.layers[i]?.targetId === target.id);
-    });
 
     updateInspector({ name: target.name, ...target.inspector });
   }
@@ -1104,9 +1093,6 @@ export function initHeroFigmaStage() {
     layersListEl?.querySelectorAll(".fg-layer--comp").forEach((el, i) => {
       el.classList.toggle("is-selected", i === idx);
     });
-    mobLayersList?.querySelectorAll("[data-mob-layer-idx]").forEach((el, i) => {
-      el.classList.toggle("is-selected", i === idx);
-    });
 
     if (layer.inspector) {
       updateInspector(layer.inspector);
@@ -1123,13 +1109,6 @@ export function initHeroFigmaStage() {
     selectLayerByIndex(parseInt(btn.getAttribute("data-layer-idx"), 10));
   });
 
-  mobLayersList?.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-mob-layer-idx]");
-    if (!btn) return;
-    selectLayerByIndex(parseInt(btn.getAttribute("data-mob-layer-idx"), 10));
-    setMobFilesOpen(false);
-  });
-
   // Switch between interactive Figma project tabs!
   function switchTab(tabId) {
     const tabIdx = FIGMA_TABS.findIndex((t) => t.id === tabId);
@@ -1141,16 +1120,19 @@ export function initHeroFigmaStage() {
 
     stage.querySelectorAll("[data-figma-tab]").forEach((btn) => {
       const isActive = btn.getAttribute("data-figma-tab") === tabId;
-      btn.classList.toggle("fg-tab--active", isActive && btn.classList.contains("fg-tab"));
-      btn.classList.toggle("is-active", isActive && btn.classList.contains("fg-mob-file-pill"));
+      btn.classList.toggle("fg-tab--active", isActive);
       btn.setAttribute("aria-selected", String(isActive));
+    });
+
+    stage.querySelectorAll("[data-mob-recent-tab]").forEach((card) => {
+      card.classList.toggle("is-active", card.getAttribute("data-mob-recent-tab") === tabId);
     });
 
     if (fileNameEl) fileNameEl.textContent = `${tab.fileName} ▾`;
     if (fileSubEl) fileSubEl.textContent = tab.fileSub;
-    if (mobTitleEl) mobTitleEl.textContent = tab.fileName;
-    if (mobSubEl) mobSubEl.textContent = `Final Design · ${tabIdx + 1} / ${FIGMA_TABS.length}`;
-    if (mobLayersTitle) mobLayersTitle.textContent = tab.fileName;
+    if (mobTitleEl) mobTitleEl.textContent = tab.tabLabel;
+    if (mobSubEl) mobSubEl.textContent = tab.fileSub;
+    if (mobCounterEl) mobCounterEl.textContent = `${tabIdx + 1} / ${FIGMA_TABS.length}`;
     if (artboardLabel) artboardLabel.textContent = tab.frameLabel;
     if (artboardImg) {
       artboardImg.src = tab.image;
@@ -1167,15 +1149,6 @@ export function initHeroFigmaStage() {
         .join("");
     }
 
-    if (mobLayersList) {
-      mobLayersList.innerHTML = tab.layers
-        .map(
-          (l, i) =>
-            `<button type="button" class="fg-mob-layer-row ${i === 0 ? "is-selected" : ""}" data-mob-layer-idx="${i}"><span>${l.label}</span><em class="fg-mob-layer-tag">Component</em></button>`
-        )
-        .join("");
-    }
-
     if (projectLinkWrap && projectLinkBtn) {
       if (tab.projectSlug) {
         projectLinkWrap.hidden = false;
@@ -1185,12 +1158,13 @@ export function initHeroFigmaStage() {
       }
     }
 
-    if (mobileProjectBtn) {
+    if (mobileProjectBtn && mobileProjectLabel) {
       if (tab.projectSlug) {
-        mobileProjectBtn.hidden = false;
         mobileProjectBtn.href = `/${lang}/work/${tab.projectSlug}/`;
+        mobileProjectLabel.textContent = lang === "fa" ? "مشاهده معرفی پروژه" : "Open Project Overview";
       } else {
-        mobileProjectBtn.hidden = true;
+        mobileProjectBtn.href = `/${lang}/work/`;
+        mobileProjectLabel.textContent = lang === "fa" ? "مشاهده همه پروژه‌ها" : "Explore All Projects";
       }
     }
 
@@ -1258,36 +1232,46 @@ export function initHeroFigmaStage() {
   copyCssBtn?.addEventListener("click", () => handleCopyCss(copyCssBtn));
   mobileCopyBtn?.addEventListener("click", () => handleCopyCss(mobileCopyBtn));
 
-  // Figma Mobile App Controls (<= 960px)
-  const toggleMobFiles = () => setMobFilesOpen(mobFilesSheet ? mobFilesSheet.hidden : false);
-  mobFilesBtn?.addEventListener("click", toggleMobFiles);
-  mobFilesTrigger?.addEventListener("click", toggleMobFiles);
-  mobTitleTrigger?.addEventListener("click", toggleMobFiles);
-  mobFilesClose?.addEventListener("click", () => setMobFilesOpen(false));
-  mobileInspectClose?.addEventListener("click", () => setDevMode(false));
+  // Authentic Minimal Figma Mobile App Controls (<= 960px)
+  mobToRecentsBtn?.addEventListener("click", () => setMobRecentsOpen(true));
+  mobTitleTrigger?.addEventListener("click", () => setMobRecentsOpen(true));
+  mobRecentsClose?.addEventListener("click", () => setMobRecentsOpen(false));
+  mobMirrorBtn?.addEventListener("click", () => setMobRecentsOpen(false));
 
-  mobPanBtn?.addEventListener("click", () => {
-    setMobFilesOpen(false);
-    setTool(activeTool === "hand" ? "move" : "hand");
+  stage.querySelectorAll("[data-mob-recent-tab]").forEach((card) => {
+    card.addEventListener("click", () => {
+      switchTab(card.getAttribute("data-mob-recent-tab"));
+      setMobRecentsOpen(false);
+    });
   });
 
+  const cycleMobFile = (dir) => {
+    const curIdx = FIGMA_TABS.findIndex((t) => t.id === activeTabId);
+    const nextIdx = (curIdx + dir + FIGMA_TABS.length) % FIGMA_TABS.length;
+    switchTab(FIGMA_TABS[nextIdx].id);
+  };
+  mobPrevBtn?.addEventListener("click", () => cycleMobFile(-1));
+  mobNextBtn?.addEventListener("click", () => cycleMobFile(1));
+
+  mobMoreBtn?.addEventListener("click", () => setMobSheetOpen(!isMobSheetOpen));
+  mobInspectBtn?.addEventListener("click", () => setMobSheetOpen(!isMobSheetOpen));
+  mobileInspectClose?.addEventListener("click", () => setMobSheetOpen(false));
+  mobileBackdrop?.addEventListener("click", () => setMobSheetOpen(false));
+
   mobCommentBtn?.addEventListener("click", () => {
-    setMobFilesOpen(false);
+    setMobSheetOpen(false);
     setTool(activeTool === "comment" ? "move" : "comment");
   });
 
-  mobInspectBtn?.addEventListener("click", () => {
-    setDevMode(!isDevMode);
-  });
-
-  mobZoomPill?.addEventListener("click", () => {
-    const next = zoom < 1 ? 1 : zoom < 1.2 ? 1.25 : 0.75;
-    if (next === 1) {
+  // Mobile tap on artboard toggles clean 100% <-> 120% zoom (when not in comment mode)
+  artboard.addEventListener("click", (e) => {
+    if (window.innerWidth > 960 || activeTool === "comment") return;
+    if (e.target.closest(".fg-comment-pin, .fg-comment-composer")) return;
+    if (zoom > 1.05) {
       resetView();
     } else {
-      setZoom(next);
+      setZoom(1.2);
     }
-    showToast(`Zoom ${Math.round(next * 100)}%`);
   });
 
   // Keyboard shortcuts when stage is hovered
