@@ -2,18 +2,20 @@
    Application Entry Point — Bootstraps Nav, Page View, Assistant & Footer
    ========================================================================== */
 
-import { CONTENT_EN } from "./data/content-en.js?v=20261129-2219";
-import { CONTENT_FA } from "./data/content-fa.js?v=20261129-2219";
-import { renderNavigation, initNavigation } from "./components/nav.js?v=20261129-2219";
-import { renderFooter } from "./components/footer.js?v=20261129-2219";
-import { renderAssistantAndChat, initAssistantAndChat } from "./components/assistant.js?v=20261129-2219";
-import { renderResumeModal, initResumeModal } from "./components/resume-modal.js?v=20261129-2219";
-import { renderContactPopup, initContactPopup } from "./components/contact-popup.js?v=20261129-2219";
-import { renderHomePage, initHomePage, initAboutDotPortrait } from "./pages/home.js?v=20261129-2219";
-import { renderWorkPage, initWorkPage } from "./pages/work.js?v=20261129-2219";
-import { renderProjectOverviewPage, initProjectOverviewPage } from "./pages/project-overview.js?v=20261129-2219";
-import { renderCaseStudyPage, initCaseStudyPage } from "./pages/case-study.js?v=20261129-2219";
-import { renderAboutPage } from "./pages/about.js?v=20261129-2219";
+import { CONTENT_EN } from "./data/content-en.js?v=20261129-2319";
+import { CONTENT_FA } from "./data/content-fa.js?v=20261129-2319";
+import { renderNavigation, initNavigation } from "./components/nav.js?v=20261129-2319";
+import { renderFooter } from "./components/footer.js?v=20261129-2319";
+import { renderAssistantAndChat, initAssistantAndChat } from "./components/assistant.js?v=20261129-2319";
+import { renderResumeModal, initResumeModal } from "./components/resume-modal.js?v=20261129-2319";
+import { renderContactPopup, initContactPopup } from "./components/contact-popup.js?v=20261129-2319";
+import { renderHomePage, initHomePage, initAboutDotPortrait } from "./pages/home.js?v=20261129-2319";
+import { renderWorkPage, initWorkPage } from "./pages/work.js?v=20261129-2319";
+import { renderProjectOverviewPage, initProjectOverviewPage } from "./pages/project-overview.js?v=20261129-2319";
+import { renderCaseStudyPage, initCaseStudyPage } from "./pages/case-study.js?v=20261129-2319";
+import { renderAboutPage } from "./pages/about.js?v=20261129-2319";
+import { renderResearchHubPage, initResearchHubPage } from "./pages/research-hub.js?v=20261129-2319";
+import { renderResearchReportPage, initResearchReportPage } from "./pages/research-report.js?v=20261129-2319";
 
 function initRevealObserver() {
   const els = document.querySelectorAll(".reveal");
@@ -66,6 +68,10 @@ function bootstrap() {
     mainHtml = renderCaseStudyPage(content, slug);
   } else if (page === "about") {
     mainHtml = renderAboutPage(content);
+  } else if (page === "research-hub") {
+    mainHtml = renderResearchHubPage(content);
+  } else if (page === "research-report") {
+    mainHtml = renderResearchReportPage(slug);
   }
 
   app.innerHTML = `
@@ -87,6 +93,8 @@ function bootstrap() {
   if (page === "overview") initProjectOverviewPage();
   if (page === "case-study") initCaseStudyPage(content, slug);
   if (page === "about") initAboutDotPortrait();
+  if (page === "research-hub") initResearchHubPage();
+  if (page === "research-report") initResearchReportPage(slug);
 
   initRevealObserver();
 }

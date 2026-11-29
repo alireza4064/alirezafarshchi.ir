@@ -5,7 +5,7 @@
    - "Let's talk" button lives cleanly alongside "Explore my work" in the Hero
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261129-2219";
+import { PROFILE } from "../data/content-en.js?v=20261129-2319";
 import {
   ICON_HOME,
   ICON_WORK,
@@ -13,7 +13,7 @@ import {
   ICON_CONTACT,
   ICON_ARROW_UP_RIGHT,
   dirArrow,
-} from "./icons.js?v=20261129-2219";
+} from "./icons.js?v=20261129-2319";
 
 function computeAlternateLangHref(currentLang) {
   const targetLang = currentLang === "fa" ? "en" : "fa";
@@ -66,7 +66,7 @@ export function renderNavigation(content, activePage) {
       <span class="ss-link__icon" aria-hidden="true">${ICON_HOME}</span>
       <span class="ss-link__label">${content.nav.home}</span>
     </a>
-    <a class="ss-link" href="${prefix}/work/" ${activePage === "work" || activePage === "overview" || activePage === "case-study" ? 'aria-current="page"' : ""}>
+    <a class="ss-link" href="${prefix}/work/" ${activePage === "work" || activePage === "overview" || activePage === "case-study" || activePage === "research-hub" || activePage === "research-report" ? 'aria-current="page"' : ""}>
       <span class="ss-link__icon" aria-hidden="true">${ICON_WORK}</span>
       <span class="ss-link__label">${content.nav.work}</span>
     </a>

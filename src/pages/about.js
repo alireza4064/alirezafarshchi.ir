@@ -4,8 +4,8 @@
    engagements, skills matrix, education, and real certifications.
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261129-2219";
-import { ICON_ARROW_UP_RIGHT } from "../components/icons.js?v=20261129-2219";
+import { PROFILE } from "../data/content-en.js?v=20261129-2319";
+import { ICON_ARROW_UP_RIGHT } from "../components/icons.js?v=20261129-2319";
 
 export function renderAboutPage(content) {
   const a = content.aboutPage;

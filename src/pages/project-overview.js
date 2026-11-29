@@ -4,9 +4,10 @@
    Active Section Scroll-Spy, Metadata Strip, and Prev/Next Project Navigation.
    ========================================================================== */
 
-import { PROJECTS, getProjectBySlug } from "../data/projects.js?v=20261129-2219";
-import { PROFILE } from "../data/content-en.js?v=20261129-2219";
-import { renderAbstractVisualSvg } from "../components/project-card.js?v=20261129-2219";
+import { PROJECTS, getProjectBySlug } from "../data/projects.js?v=20261129-2319";
+import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261129-2319";
+import { PROFILE } from "../data/content-en.js?v=20261129-2319";
+import { renderAbstractVisualSvg } from "../components/project-card.js?v=20261129-2319";
 import {
   ICON_LOCK,
   ICON_ARROW_LEFT,
@@ -14,7 +15,7 @@ import {
   ICON_ARROW_UP_RIGHT,
   dirArrow,
   backDirArrow,
-} from "../components/icons.js?v=20261129-2219";
+} from "../components/icons.js?v=20261129-2319";
 
 export function renderProjectOverviewPage(content, slug) {
   const project = getProjectBySlug(slug);
@@ -43,29 +44,82 @@ export function renderProjectOverviewPage(content, slug) {
     ? `<img src="${project.cover}" alt="${data.title} — ${data.domain}" />`
     : `<div class="project-card__visual-fallback">${renderAbstractVisualSvg(0)}</div>`;
 
+  const hasResearchArchive = project.slug === "iranserver";
+  const isFa = content.lang === "fa";
+
   const tocItems = [
-    { id: "sec-overview", num: "01", label: "Overview" },
+    { id: "sec-overview", num: "01", label: isFa ? "معرفی" : "Overview" },
     { id: "sec-problem", num: "02", label: content.overviewPage.problemTitle },
     { id: "sec-contributions", num: "03", label: content.overviewPage.contributionTitle },
     { id: "sec-outcomes", num: "04", label: content.overviewPage.outcomesTitle },
-    { id: "sec-visuals", num: "05", label: content.overviewPage.visualNoteTitle },
   ];
 
+  let nextSecNum = 5;
+  if (hasResearchArchive) {
+    tocItems.push({
+      id: "sec-research",
+      num: String(nextSecNum).padStart(2, "0"),
+      label: isFa ? "گزارش‌های تحقیق UX" : "UX Research Reports",
+    });
+    nextSecNum++;
+  }
+
+  const visualSecNum = String(nextSecNum).padStart(2, "0");
+  tocItems.push({ id: "sec-visuals", num: visualSecNum, label: content.overviewPage.visualNoteTitle });
+  nextSecNum++;
+
+  let linksSecNum = null;
   if (project.liveLinks?.length) {
-    tocItems.push({ id: "sec-links", num: "06", label: content.overviewPage.liveLinksTitle });
+    linksSecNum = String(nextSecNum).padStart(2, "0");
+    tocItems.push({ id: "sec-links", num: linksSecNum, label: content.overviewPage.liveLinksTitle });
+    nextSecNum++;
   }
   tocItems.push({
     id: "sec-case-study",
-    num: project.liveLinks?.length ? "07" : "06",
-    label: "Full Case Study",
+    num: String(nextSecNum).padStart(2, "0"),
+    label: isFa ? "مطالعه موردی کامل" : "Full Case Study",
   });
+
+  const researchSectionHtml = hasResearchArchive
+    ? `
+      <section class="proj-section" id="sec-research">
+        <div class="proj-section__num">05</div>
+        <h2>${isFa ? "گزارش‌های تحقیق و تحلیل UX ایران‌سرور" : "Interactive UX Research Reports (FA)"}</h2>
+        <p>${
+          isFa
+            ? "چهار پژوهش مستند انجام‌شده روی صفحه اصلی، قیف سبد خرید، فلو سرورهای ابری و فرآیند خرید دامنه ایران‌سرور در صفحات اختصاصی و تعاملی قابل بررسی هستند."
+            : "Four documented UX research reports conducted at IranServer — covering Homepage quarterly analytics, Cart & Checkout funnel, Cloud Services discovery, and a 16-brand Domain purchase benchmark — available in interactive dedicated report pages (authored in Persian)."
+        }</p>
+        <div class="proj-research-grid">
+          ${IRANSERVER_REPORTS.map(
+            (rep) => `
+            <a class="proj-research-card" href="/fa/work/iranserver/research/${rep.slug}/">
+              <div class="proj-research-card__top">
+                <span>${rep.dateFa}</span>
+                <span>${rep.categoryTag}</span>
+              </div>
+              <h3>${rep.title}</h3>
+              <p>${rep.hubKpis.map((k) => `${k.value} ${k.label}`).join(" · ")}</p>
+              <span class="proj-research-card__cta">${isFa ? "مشاهده گزارش اختصاصی ←" : "Open Interactive Report →"}</span>
+            </a>`
+          ).join("")}
+        </div>
+        <div style="margin-top:16px;">
+          <a class="btn btn--primary btn--sm" href="/fa/work/iranserver/research/">
+            <span>${isFa ? "مشاهده آرشیو کامل گزارش‌های ایران‌سرور" : "Open Full IranServer Research Hub"}</span>
+            <span class="btn__arrow" aria-hidden="true">${dirArrow(content.lang)}</span>
+          </a>
+        </div>
+      </section>
+    `
+    : "";
 
   const focusTags = (project.tags || []).slice(0, 5);
 
   const liveLinksHtml = project.liveLinks?.length
     ? `
       <section class="proj-section" id="sec-links">
-        <div class="proj-section__num">06</div>
+        <div class="proj-section__num">${linksSecNum}</div>
         <h2>${content.overviewPage.liveLinksTitle}</h2>
         <div class="proj-live-links">
           ${project.liveLinks
@@ -184,8 +238,10 @@ export function renderProjectOverviewPage(content, slug) {
                 </div>
               </section>
 
+              ${researchSectionHtml}
+
               <section class="proj-section" id="sec-visuals">
-                <div class="proj-section__num">05</div>
+                <div class="proj-section__num">${visualSecNum}</div>
                 <h2>${content.overviewPage.visualNoteTitle}</h2>
                 <blockquote class="proj-quote">
                   ${content.overviewPage.visualNoteBody}
