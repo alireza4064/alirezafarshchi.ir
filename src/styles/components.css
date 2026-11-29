@@ -943,25 +943,18 @@ html[dir="rtl"] .project-card:hover .project-card__cta-arrow {
 @keyframes mobileDockUnfold {
   0% {
     opacity: 0;
-    transform: translate3d(0, 34px, 0) scale(0.86);
-    clip-path: inset(0 36% 0 36% round 999px);
-  }
-  44% {
-    opacity: 1;
-    transform: translate3d(0, -3px, 0) scale(1.014);
-    clip-path: inset(0 16% 0 16% round 999px);
+    transform: translate3d(0, 26px, 0) scaleX(0.62) scaleY(0.86);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    clip-path: inset(0 0% 0 0% round 999px);
+    transform: translate3d(0, 0, 0) scaleX(1) scaleY(1);
   }
 }
 
 @keyframes mobileDockItemIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 7px, 0) scale(0.92);
+    transform: translate3d(0, 5px, 0) scale(0.94);
   }
   100% {
     opacity: 1;
@@ -972,17 +965,17 @@ html[dir="rtl"] .project-card:hover .project-card__cta-arrow {
 @keyframes mobileDockSheen {
   0% {
     opacity: 0;
-    transform: translate3d(-120%, 0, 0);
+    transform: translate3d(-130%, 0, 0);
   }
-  25% {
-    opacity: 1;
+  28% {
+    opacity: 0.9;
   }
-  75% {
-    opacity: 0.75;
+  72% {
+    opacity: 0.55;
   }
   100% {
     opacity: 0;
-    transform: translate3d(135%, 0, 0);
+    transform: translate3d(145%, 0, 0);
   }
 }
 
@@ -1006,26 +999,28 @@ html[dir="rtl"] .project-card:hover .project-card__cta-arrow {
     backdrop-filter: blur(22px) saturate(1.4);
     -webkit-backdrop-filter: blur(22px) saturate(1.4);
     color: #f4f6fb;
-    will-change: transform, opacity, clip-path;
-    animation: mobileDockUnfold 760ms cubic-bezier(0.22, 1, 0.36, 1) 140ms backwards;
+    transform-origin: center bottom;
+    will-change: transform, opacity;
+    animation: mobileDockUnfold 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms backwards;
   }
 
   .ss-nav-root .ss-morph-card::after {
     content: "";
     position: absolute;
     inset: 0;
-    width: 64%;
+    width: 58%;
     background: linear-gradient(
       108deg,
       transparent 16%,
-      rgba(255, 255, 255, 0.16) 46%,
-      rgba(87, 193, 255, 0.24) 54%,
-      transparent 82%
+      rgba(255, 255, 255, 0.13) 46%,
+      rgba(87, 193, 255, 0.2) 54%,
+      transparent 84%
     );
     pointer-events: none;
     z-index: 2;
     opacity: 0;
-    animation: mobileDockSheen 840ms cubic-bezier(0.25, 0.9, 0.3, 1) 520ms both;
+    will-change: transform, opacity;
+    animation: mobileDockSheen 1050ms cubic-bezier(0.22, 1, 0.36, 1) 620ms both;
   }
 
   [data-theme="dark"] .ss-nav-root .ss-morph-card {
@@ -1064,13 +1059,14 @@ html[dir="rtl"] .project-card:hover .project-card__cta-arrow {
     letter-spacing: 0.01em;
     color: rgba(228, 234, 248, 0.72);
     position: relative;
-    animation: mobileDockItemIn 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    will-change: transform, opacity;
+    animation: mobileDockItemIn 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
-  .ss-links .ss-link:nth-child(1) { animation-delay: 340ms; }
-  .ss-links .ss-link:nth-child(2) { animation-delay: 385ms; }
-  .ss-links .ss-link:nth-child(3) { animation-delay: 430ms; }
-  .ss-links .ss-link:nth-child(4) { animation-delay: 475ms; }
+  .ss-links .ss-link:nth-child(1) { animation-delay: 360ms; }
+  .ss-links .ss-link:nth-child(2) { animation-delay: 400ms; }
+  .ss-links .ss-link:nth-child(3) { animation-delay: 440ms; }
+  .ss-links .ss-link:nth-child(4) { animation-delay: 480ms; }
 
   .ss-link:active {
     transform: scale(0.93);

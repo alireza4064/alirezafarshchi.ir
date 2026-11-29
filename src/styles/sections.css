@@ -3291,18 +3291,35 @@ html[dir="rtl"] .about-portrait-chip {
 @keyframes mobileHeroCardIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.965);
+    transform: perspective(900px) rotateX(6deg) translate3d(0, 22px, 0) scale(0.955);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: perspective(900px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mobileHeroGlassSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-135%, 0, 0);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(150%, 0, 0);
   }
 }
 
 @keyframes mobileHeroItemIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 11px, 0);
   }
   100% {
     opacity: 1;
@@ -3310,10 +3327,21 @@ html[dir="rtl"] .about-portrait-chip {
   }
 }
 
+@keyframes mobileHeroFrameIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 @keyframes mobileHeroMediaIn {
   0% {
     opacity: 0;
-    transform: scale(1.045);
+    transform: scale(1.09);
   }
   100% {
     opacity: 1;
@@ -3324,11 +3352,11 @@ html[dir="rtl"] .about-portrait-chip {
 @keyframes mobileHeroActionsIn {
   0% {
     opacity: 0;
-    transform: translate3d(-50%, 10px, 0);
+    transform: translate3d(-50%, 10px, 0) scale(0.95);
   }
   100% {
     opacity: 1;
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-50%, 0, 0) scale(1);
   }
 }
 
@@ -3338,32 +3366,87 @@ html[dir="rtl"] .about-portrait-chip {
   }
 
   .hero-mobile-card {
+    position: relative;
+    overflow: hidden;
     padding: 22px 18px 18px;
     gap: 14px;
-    animation: mobileHeroCardIn 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: center top;
+    will-change: transform, opacity;
+    animation: mobileHeroCardIn 920ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .hero-mobile-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 62%;
+    background: linear-gradient(
+      110deg,
+      transparent 16%,
+      rgba(255, 255, 255, 0.34) 48%,
+      rgba(87, 193, 255, 0.2) 56%,
+      transparent 84%
+    );
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: mobileHeroGlassSweep 1100ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
+  }
+
+  [data-theme="dark"] .hero-mobile-card::before {
+    background: linear-gradient(
+      110deg,
+      transparent 16%,
+      rgba(255, 255, 255, 0.14) 48%,
+      rgba(87, 193, 255, 0.22) 56%,
+      transparent 84%
+    );
   }
 
   .hero-mobile-card .ss-expanded-eyebrow {
-    animation: mobileHeroItemIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+    will-change: transform, opacity;
+    animation: mobileHeroItemIn 620ms cubic-bezier(0.16, 1, 0.3, 1) 120ms backwards;
   }
 
   .hero-mobile-card__title {
-    animation: mobileHeroItemIn 560ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+    will-change: transform, opacity;
+    animation: mobileHeroItemIn 680ms cubic-bezier(0.16, 1, 0.3, 1) 185ms backwards;
   }
 
   .hero-mobile-card .ss-expanded-preview {
     height: 184px;
     margin-top: 4px;
-    animation: mobileHeroItemIn 580ms cubic-bezier(0.22, 1, 0.36, 1) 210ms both;
+    will-change: transform, opacity;
+    animation: mobileHeroFrameIn 760ms cubic-bezier(0.16, 1, 0.3, 1) 250ms backwards;
   }
 
   .hero-mobile-card .ss-expanded-preview img {
-    animation: mobileHeroMediaIn 860ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+    will-change: transform, opacity;
+    animation: mobileHeroMediaIn 1080ms cubic-bezier(0.16, 1, 0.3, 1) 230ms backwards;
   }
 
   .hero-mobile-card .ss-preview-actions {
     z-index: 2;
-    animation: mobileHeroActionsIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+    will-change: transform, opacity;
+    animation: mobileHeroActionsIn 640ms cubic-bezier(0.16, 1, 0.3, 1) 360ms backwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-mobile-card,
+    .hero-mobile-card .ss-expanded-eyebrow,
+    .hero-mobile-card__title,
+    .hero-mobile-card .ss-expanded-preview,
+    .hero-mobile-card .ss-expanded-preview img,
+    .hero-mobile-card .ss-preview-actions,
+    .hero-opening-meta {
+      animation: none !important;
+      opacity: 1 !important;
+    }
+
+    .hero-mobile-card::before {
+      display: none;
+    }
   }
 
   .hero--bliss {

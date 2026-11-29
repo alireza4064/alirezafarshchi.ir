@@ -2,18 +2,18 @@
    Application Entry Point — Bootstraps Nav, Page View, Assistant & Footer
    ========================================================================== */
 
-import { CONTENT_EN } from "./data/content-en.js?v=20261129-1926";
-import { CONTENT_FA } from "./data/content-fa.js?v=20261129-1926";
-import { renderNavigation, initNavigation } from "./components/nav.js?v=20261129-1926";
-import { renderFooter } from "./components/footer.js?v=20261129-1926";
-import { renderAssistantAndChat, initAssistantAndChat } from "./components/assistant.js?v=20261129-1926";
-import { renderResumeModal, initResumeModal } from "./components/resume-modal.js?v=20261129-1926";
-import { renderContactPopup, initContactPopup } from "./components/contact-popup.js?v=20261129-1926";
-import { renderHomePage, initHomePage, initAboutDotPortrait } from "./pages/home.js?v=20261129-1926";
-import { renderWorkPage, initWorkPage } from "./pages/work.js?v=20261129-1926";
-import { renderProjectOverviewPage, initProjectOverviewPage } from "./pages/project-overview.js?v=20261129-1926";
-import { renderCaseStudyPage, initCaseStudyPage } from "./pages/case-study.js?v=20261129-1926";
-import { renderAboutPage } from "./pages/about.js?v=20261129-1926";
+import { CONTENT_EN } from "./data/content-en.js?v=20261129-2204";
+import { CONTENT_FA } from "./data/content-fa.js?v=20261129-2204";
+import { renderNavigation, initNavigation } from "./components/nav.js?v=20261129-2204";
+import { renderFooter } from "./components/footer.js?v=20261129-2204";
+import { renderAssistantAndChat, initAssistantAndChat } from "./components/assistant.js?v=20261129-2204";
+import { renderResumeModal, initResumeModal } from "./components/resume-modal.js?v=20261129-2204";
+import { renderContactPopup, initContactPopup } from "./components/contact-popup.js?v=20261129-2204";
+import { renderHomePage, initHomePage, initAboutDotPortrait } from "./pages/home.js?v=20261129-2204";
+import { renderWorkPage, initWorkPage } from "./pages/work.js?v=20261129-2204";
+import { renderProjectOverviewPage, initProjectOverviewPage } from "./pages/project-overview.js?v=20261129-2204";
+import { renderCaseStudyPage, initCaseStudyPage } from "./pages/case-study.js?v=20261129-2204";
+import { renderAboutPage } from "./pages/about.js?v=20261129-2204";
 
 function initRevealObserver() {
   const els = document.querySelectorAll(".reveal");

@@ -1134,19 +1134,27 @@
   box-shadow: 0 0 12px rgba(20, 174, 92, 0.45);
 }
 
+/* Authentic Figma Mobile App Chrome (Strictly hidden on Desktop > 960px!) */
+.fg-mob-header,
+.fg-mob-recents,
+.fg-mob-tabbar,
+.fg-mob-files-sheet {
+  display: none;
+}
+
 /* Mobile App Dev Mode Bottom Sheet (Hidden on Desktop) */
 .fg-mobile-sheet {
   display: none;
-  background: #25262b;
+  background: #24252a;
   border-top: 1px solid #3c3e47;
   padding: 10px 14px 14px;
 }
 
 .fg-mobile-sheet__handle {
-  width: 34px;
+  width: 36px;
   height: 4px;
   border-radius: 999px;
-  background: #4d505c;
+  background: #545764;
   margin: 0 auto 10px;
 }
 
@@ -1158,7 +1166,107 @@
   margin-bottom: 10px;
 }
 
-/* --- Responsive: Authentic Figma Mobile App UI --- */
+.fg-mob-sheet-kicker {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #7cc4fa;
+  margin-bottom: 2px;
+}
+
+.fg-mob-sheet-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fg-mob-sheet-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d4d7e0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.fg-mob-props-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.fg-mob-prop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: #30323a;
+  border: 1px solid #40434e;
+  color: #e6e9f2;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.fg-mob-prop-fill em {
+  font-style: normal;
+}
+
+.fg-mob-open-project {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+.fg-mob-layers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fg-mob-layer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #2d2f36;
+  border: 1px solid #3c3f49;
+  color: #d7c7ff;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fg-mob-layer-row.is-selected {
+  background: rgba(13, 153, 255, 0.22);
+  border-color: rgba(13, 153, 255, 0.6);
+  color: #ffffff;
+}
+
+.fg-mob-layer-tag {
+  font-style: normal;
+  font-size: 9px;
+  color: #9ba1b2;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+/* Tablet Transition (961px–1080px keeps desktop chrome cleanly) */
 @media (max-width: 1080px) {
   .fg-island {
     display: none;
@@ -1177,40 +1285,184 @@
   }
 }
 
-@media (max-width: 640px) {
+/* --- Authentic Figma Mobile App Experience (Strictly Mobile <= 960px!) --- */
+@media (max-width: 960px) {
   .figma-ui3 {
-    border-radius: 22px;
-    border-color: #3a3d47;
+    border-radius: 26px;
+    background: #18181b;
+    border: 1px solid #353741;
+    box-shadow: 0 24px 60px rgba(8, 12, 24, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.06);
   }
 
-  .fg-tabbar {
-    height: 44px;
-    padding: 0 10px;
-    background: #242529;
+  /* Hide Desktop Chrome on Mobile */
+  .fg-tabbar,
+  .fg-bottom-dock,
+  .fg-alireza-cursor {
+    display: none !important;
   }
 
-  .fg-tab {
-    height: 30px;
+  /* Show Authentic Figma Mobile App Top Bar */
+  .fg-mob-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 52px;
     padding: 0 10px;
-    font-size: 11px;
+    background: #222327;
+    border-bottom: 1px solid #32343c;
+  }
+
+  .fg-mob-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #e6e8f0;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .fg-mob-title-btn {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .fg-mob-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.2;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .fg-mob-sub {
+    font-size: 10px;
+    color: #989dae;
+    line-height: 1.2;
+    margin-top: 1px;
+  }
+
+  .fg-mob-header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .fg-mob-zoom-pill {
+    padding: 4px 8px;
     border-radius: 999px;
+    background: #30323a;
+    border: 1px solid #414450;
+    color: #e5e8f2;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    cursor: pointer;
   }
 
+  .fg-mob-owner-av {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #0d99ff;
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+
+  .fg-mob-online-dot {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0acf83;
+    border: 1.5px solid #222327;
+  }
+
+  /* Compact Figma Mobile Recent Files Switcher Strip */
+  .fg-mob-recents {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    background: #1d1e22;
+    border-bottom: 1px solid #2d2f37;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .fg-mob-recents::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fg-mob-file-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: #292b31;
+    border: 1px solid #373943;
+    color: #b4b9c8;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .fg-mob-file-pill.is-active {
+    background: #0d99ff;
+    border-color: #38adff;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .fg-mob-file-pill.is-active .fg-tab-dot {
+    background: #ffffff;
+  }
+
+  /* Clean Full-Bleed Mobile Canvas */
   .fg-workspace {
-    height: 320px;
+    height: 310px;
+    background: #18181b;
   }
 
   .fg-canvas {
-    padding: 14px 12px 62px;
+    background: #18181b;
+    padding: 16px 14px 18px;
+    touch-action: pan-y;
+  }
+
+  .fg-canvas.is-hand-tool {
+    touch-action: none;
   }
 
   .fg-artboard-label {
     font-size: 9.5px;
-    margin-bottom: 5px;
-  }
-
-  .fg-alireza-cursor {
-    display: none;
+    margin-bottom: 6px;
   }
 
   .fg-dim-pill {
@@ -1218,20 +1470,71 @@
     bottom: -17px;
   }
 
-  .fg-bottom-dock {
-    bottom: 10px;
-    padding: 4px 6px;
+  /* Authentic Figma Mobile App Bottom Action Bar */
+  .fg-mob-tabbar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 4px;
+    padding: 7px 8px 9px;
+    background: #222327;
+    border-top: 1px solid #32343c;
+  }
+
+  .fg-mob-bar-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 3px;
-    max-width: calc(100% - 16px);
+    padding: 6px 4px;
+    border-radius: 11px;
+    color: #b5bac9;
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, transform 140ms ease;
   }
 
-  .fg-dock-btn {
-    width: 30px;
-    height: 30px;
+  .fg-mob-bar-btn:active {
+    transform: scale(0.94);
   }
 
-  .fg-dz-btn {
-    padding: 3px 5px;
-    font-size: 9px;
+  .fg-mob-bar-btn.is-active {
+    background: rgba(13, 153, 255, 0.18);
+    color: #62beff;
+    font-weight: 600;
+  }
+
+  .fg-mob-bar-btn.is-active-dev {
+    background: rgba(20, 174, 92, 0.2);
+    color: #5be89d;
+    font-weight: 600;
+  }
+
+  .fg-mob-bar-icon-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .fg-mob-badge {
+    position: absolute;
+    top: -4px;
+    right: -7px;
+    min-width: 14px;
+    height: 14px;
+    padding: 0 3px;
+    border-radius: 999px;
+    background: #0d99ff;
+    color: #ffffff;
+    font-style: normal;
+    font-size: 8.5px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+
+  .fg-mob-files-sheet {
+    display: block;
   }
 }
