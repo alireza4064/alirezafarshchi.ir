@@ -2,7 +2,7 @@
    Persian (Farsi) Content Module — Editorial RTL Copy (Resume + Brief Verified)
    ========================================================================== */
 
-import { PROFILE } from "./content-en.js?v=20261128-1904";
+import { PROFILE } from "./content-en.js?v=20261129-1926";
 
 export const CONTENT_FA = {
   lang: "fa",

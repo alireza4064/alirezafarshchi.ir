@@ -4,9 +4,9 @@
    Active Section Scroll-Spy, Metadata Strip, and Prev/Next Project Navigation.
    ========================================================================== */
 
-import { PROJECTS, getProjectBySlug } from "../data/projects.js?v=20261128-1904";
-import { PROFILE } from "../data/content-en.js?v=20261128-1904";
-import { renderAbstractVisualSvg } from "../components/project-card.js?v=20261128-1904";
+import { PROJECTS, getProjectBySlug } from "../data/projects.js?v=20261129-1926";
+import { PROFILE } from "../data/content-en.js?v=20261129-1926";
+import { renderAbstractVisualSvg } from "../components/project-card.js?v=20261129-1926";
 import {
   ICON_LOCK,
   ICON_ARROW_LEFT,
@@ -14,7 +14,7 @@ import {
   ICON_ARROW_UP_RIGHT,
   dirArrow,
   backDirArrow,
-} from "../components/icons.js?v=20261128-1904";
+} from "../components/icons.js?v=20261129-1926";
 
 export function renderProjectOverviewPage(content, slug) {
   const project = getProjectBySlug(slug);
