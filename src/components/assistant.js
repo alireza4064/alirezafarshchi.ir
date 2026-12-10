@@ -6,9 +6,10 @@
             with graceful email/Telegram fallback before Worker setup)
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261129-2319";
-import { SITE_CONFIG } from "../config.js?v=20261129-2319";
-import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261129-2319";
+import { PROFILE } from "../data/content-en.js?v=20261210-1338";
+import { SITE_CONFIG } from "../config.js?v=20261210-1338";
+import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261210-1338";
+import { trackEvent } from "../lib/analytics.js?v=20261210-1338";
 
 const SESSION_KEY = "af-live-chat-session-v1";
 const HISTORY_KEY = "af-live-chat-history-v1";
@@ -367,6 +368,7 @@ export function initAssistantAndChat(content) {
     drawer.classList.toggle("is-open", isOpen);
     drawer.setAttribute("aria-hidden", String(!isOpen));
     fab.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) trackEvent("assistant_opened", { tab: tabToFocus || "ai" });
     if (tabToFocus) activateTab(tabToFocus);
     if (isOpen && prefillText) {
       const inputEl = document.getElementById("ai-input");
@@ -462,8 +464,9 @@ export function initAssistantAndChat(content) {
     aiFeed.scrollTop = aiFeed.scrollHeight;
   };
 
-  const handleAiQuestion = async (question) => {
+  const handleAiQuestion = async (question, source = "input") => {
     if (!question.trim()) return;
+    trackEvent("ai_question_asked", { source, question_length: question.trim().length });
     appendAiMsg(question, "user");
 
     // If Worker AI endpoint is configured, try live LLM first
@@ -500,7 +503,7 @@ export function initAssistantAndChat(content) {
   });
 
   document.querySelectorAll(".quick-prompt-chip").forEach((chip) => {
-    chip.addEventListener("click", () => handleAiQuestion(chip.textContent || ""));
+    chip.addEventListener("click", () => handleAiQuestion(chip.textContent || "", "quick_prompt"));
   });
 
   // --- Two-Way Live Telegram Chat Logic ---
@@ -573,6 +576,7 @@ export function initAssistantAndChat(content) {
           body: JSON.stringify({ sessionId, sender, text, page: window.location.pathname }),
         });
         if (res.ok) {
+          trackEvent("live_chat_message_sent", { delivery: "telegram_worker" });
           messages.push({
             who: "system",
             text: isFa

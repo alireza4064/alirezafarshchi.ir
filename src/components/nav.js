@@ -5,7 +5,8 @@
    - "Let's talk" button lives cleanly alongside "Explore my work" in the Hero
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261129-2319";
+import { PROFILE } from "../data/content-en.js?v=20261210-1338";
+import { trackEvent } from "../lib/analytics.js?v=20261210-1338";
 import {
   ICON_HOME,
   ICON_WORK,
@@ -13,7 +14,7 @@ import {
   ICON_CONTACT,
   ICON_ARROW_UP_RIGHT,
   dirArrow,
-} from "./icons.js?v=20261129-2319";
+} from "./icons.js?v=20261210-1338";
 
 function computeAlternateLangHref(currentLang) {
   const targetLang = currentLang === "fa" ? "en" : "fa";
@@ -183,6 +184,8 @@ export function initNavigation(content) {
           // ignore
         }
         themeButtons.forEach((b) => b.setAttribute("aria-pressed", String(next === "dark")));
+        trackEvent("theme_toggled", { theme: next });
+        if (window.posthog?.register) window.posthog.register({ theme: next });
       };
 
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

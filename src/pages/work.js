@@ -2,8 +2,9 @@
    Work Archive Page (/en/work and /fa/work) with Category Filtering
    ========================================================================== */
 
-import { PROJECTS } from "../data/projects.js?v=20261129-2319";
-import { renderProjectCard } from "../components/project-card.js?v=20261129-2319";
+import { PROJECTS } from "../data/projects.js?v=20261210-1338";
+import { renderProjectCard } from "../components/project-card.js?v=20261210-1338";
+import { trackEvent } from "../lib/analytics.js?v=20261210-1338";
 
 function getCategoryLabel(cat, content) {
   if (content.lang === "fa" && content.workPage.categoryLabels?.[cat]) {
@@ -69,6 +70,8 @@ export function initWorkPage(content) {
         cat === "ALL"
           ? PROJECTS
           : PROJECTS.filter((p) => p.categories.includes(cat));
+
+      trackEvent("work_category_filtered", { category: cat, result_count: filtered.length });
 
       if (countEl) {
         countEl.textContent = `${filtered.length} ${isFa ? "پروژه" : filtered.length === 1 ? "Project" : "Projects"}`;

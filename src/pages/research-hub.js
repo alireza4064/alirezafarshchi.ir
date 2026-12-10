@@ -3,7 +3,7 @@
    Pattern inspired by sji-design.vercel.app Hub · Styled with alirezafarshchi.ir tokens
    ========================================================================== */
 
-import { IRANSERVER_REPORTS, IRANSERVER_HUB_META } from "../data/iranserver-research/index.js?v=20261129-2319";
+import { IRANSERVER_REPORTS, IRANSERVER_HUB_META } from "../data/iranserver-research/index.js?v=20261210-1338";
 
 const FA_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
 const toFa = (v) => String(v).replace(/\d/g, (d) => FA_DIGITS[d]);

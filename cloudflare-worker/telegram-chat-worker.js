@@ -9,15 +9,53 @@ const ALLOWED_ORIGINS = new Set([
   "https://www.alirezafarshchi.ir",
 ]);
 
+const POSTHOG_API_HOST = "eu.i.posthog.com";
+const POSTHOG_ASSETS_HOST = "eu-assets.i.posthog.com";
+const POSTHOG_PROXY_PREFIX = "/m";
+
 function getCorsHeaders(request) {
   const origin = request.headers.get("Origin") || "";
   const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : "https://alirezafarshchi.ir";
   return {
     "Access-Control-Allow-Origin": allowOrigin,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Cache-Control": "no-store, no-cache, must-revalidate",
   };
+}
+
+async function handlePostHogProxy(request, url) {
+  const subPath = url.pathname.slice(POSTHOG_PROXY_PREFIX.length) || "/";
+  const isAsset = subPath.startsWith("/static/") || subPath.startsWith("/array/");
+  const targetHost = isAsset ? POSTHOG_ASSETS_HOST : POSTHOG_API_HOST;
+  const targetUrl = `https://${targetHost}${subPath}${url.search}`;
+
+  const headers = new Headers(request.headers);
+  headers.set("Host", targetHost);
+  headers.delete("cookie");
+  const clientIp = request.headers.get("CF-Connecting-IP");
+  if (clientIp && !headers.has("X-Forwarded-For")) {
+    headers.set("X-Forwarded-For", clientIp);
+  }
+
+  const upstreamRes = await fetch(targetUrl, {
+    method: request.method,
+    headers,
+    body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body,
+  });
+
+  const resHeaders = new Headers(upstreamRes.headers);
+  const origin = request.headers.get("Origin") || "";
+  if (ALLOWED_ORIGINS.has(origin)) {
+    resHeaders.set("Access-Control-Allow-Origin", origin);
+    resHeaders.set("Access-Control-Allow-Credentials", "true");
+  }
+
+  return new Response(upstreamRes.body, {
+    status: upstreamRes.status,
+    statusText: upstreamRes.statusText,
+    headers: resHeaders,
+  });
 }
 
 function json(request, data, status = 200) {
@@ -48,6 +86,11 @@ export default {
     }
 
     const url = new URL(request.url);
+
+    // 0. PostHog EU Reverse Proxy (/m/* -> eu.i.posthog.com & eu-assets.i.posthog.com)
+    if (url.pathname === POSTHOG_PROXY_PREFIX || url.pathname.startsWith(`${POSTHOG_PROXY_PREFIX}/`)) {
+      return handlePostHogProxy(request, url);
+    }
 
     // 1. Visitor sends message -> Forward to Alireza's Telegram
     if (url.pathname === "/api/send" && request.method === "POST") {

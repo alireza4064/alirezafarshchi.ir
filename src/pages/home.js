@@ -9,13 +9,14 @@
    - Practical Contact with Subtle Mouse-Reactive Dot Field Canvas
    ========================================================================== */
 
-import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261129-2319";
-import { PROFILE } from "../data/content-en.js?v=20261129-2319";
-import { SITE_CONFIG } from "../config.js?v=20261129-2319";
-import { renderProjectCard } from "../components/project-card.js?v=20261129-2319";
-import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261129-2319";
-import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261129-2319";
-import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261129-2319";
+import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261210-1338";
+import { PROFILE } from "../data/content-en.js?v=20261210-1338";
+import { SITE_CONFIG } from "../config.js?v=20261210-1338";
+import { renderProjectCard } from "../components/project-card.js?v=20261210-1338";
+import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261210-1338";
+import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261210-1338";
+import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261210-1338";
+import { trackEvent } from "../lib/analytics.js?v=20261210-1338";
 
 /* Curated Flagship Products & Companies in Strategic Impact Order */
 const MARQUEE_BRANDS = [
@@ -1194,6 +1195,7 @@ export function initHomePage(content) {
     audienceTabs.forEach((tab, idx) => {
       tab.addEventListener("click", () => {
         if (idx === activeIdx) return;
+        trackEvent("audience_tab_selected", { audience_id: tab.getAttribute("data-audience-id") || String(idx) });
         applyDeckState(idx);
       });
     });
@@ -1220,6 +1222,8 @@ export function initHomePage(content) {
         );
 
         expPanel.classList.add("is-switching");
+        const expCompany = key === "freelance" ? "freelance" : content.experience.entries[Number(key)]?.company || key;
+        trackEvent("experience_tab_selected", { company: expCompany });
         window.setTimeout(() => {
           if (key === "freelance") {
             expPanel.innerHTML = renderExperienceDetail(null, true, content);
@@ -1242,6 +1246,7 @@ export function initHomePage(content) {
       const orig = copyLabel.textContent;
       try {
         await navigator.clipboard.writeText(email);
+        trackEvent("email_copied");
         copyLabel.textContent = content.lang === "fa" ? "کپی شد ✓" : "Copied ✓";
         window.setTimeout(() => {
           copyLabel.textContent = orig;
@@ -1289,6 +1294,7 @@ export function initHomePage(content) {
             }),
           });
           if (res.ok) {
+            trackEvent("contact_form_submitted", { source: "home", role, delivery: "telegram_worker" });
             blissForm.reset();
             bfStatus.textContent = isFa
               ? "✓ پیام مستقیماً به تلگرام علیرضا ارسال شد! می‌توانید گفت‌وگو را در چت زنده هم ادامه دهید."
@@ -1301,6 +1307,7 @@ export function initHomePage(content) {
         }
       }
 
+      trackEvent("contact_form_submitted", { source: "home", role, delivery: "mailto_fallback" });
       window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(`${role} — ${name}`)}&body=${encodeURIComponent(`${msg}\n\nContact: ${contact}`)}`;
     });
   }

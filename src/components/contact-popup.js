@@ -6,9 +6,10 @@
      corner popup with direct Telegram delivery!
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261129-2319";
-import { SITE_CONFIG } from "../config.js?v=20261129-2319";
-import { ICON_CLOSE, ICON_ARROW_UP_RIGHT, dirArrow } from "./icons.js?v=20261129-2319";
+import { PROFILE } from "../data/content-en.js?v=20261210-1338";
+import { SITE_CONFIG } from "../config.js?v=20261210-1338";
+import { ICON_CLOSE, ICON_ARROW_UP_RIGHT, dirArrow } from "./icons.js?v=20261210-1338";
+import { trackEvent } from "../lib/analytics.js?v=20261210-1338";
 
 export function renderContactPopup(content) {
   const isFa = content.lang === "fa";
@@ -87,6 +88,7 @@ export function initContactPopup(content) {
     isOpen = next;
     popup.classList.toggle("is-open", isOpen);
     popup.setAttribute("aria-hidden", String(!isOpen));
+    if (isOpen) trackEvent("contact_popup_opened");
   };
 
   window.openContactPopup = () => setOpen(true);
@@ -171,6 +173,7 @@ export function initContactPopup(content) {
             }),
           });
           if (res.ok) {
+            trackEvent("contact_form_submitted", { source: "popup", role, delivery: "telegram_worker" });
             form.reset();
             statusEl.textContent = isFa
               ? "✓ پیام مستقیماً به تلگرام علیرضا ارسال شد!"
@@ -183,6 +186,7 @@ export function initContactPopup(content) {
         }
       }
 
+      trackEvent("contact_form_submitted", { source: "popup", role, delivery: "mailto_fallback" });
       window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(`${role} — ${name}`)}&body=${encodeURIComponent(`${msg}\n\nContact: ${contact}`)}`;
     });
   }

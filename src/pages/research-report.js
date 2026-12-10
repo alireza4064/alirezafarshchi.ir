@@ -4,7 +4,7 @@
    100% styled in alirezafarshchi.ir design tokens (Light + Dark Theme)
    ========================================================================== */
 
-import { IRANSERVER_REPORTS, getResearchReportBySlug } from "../data/iranserver-research/index.js?v=20261129-2319";
+import { IRANSERVER_REPORTS, getResearchReportBySlug } from "../data/iranserver-research/index.js?v=20261210-1338";
 
 const FA_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
 const toFa = (n) => String(n).replace(/\d/g, (d) => FA_DIGITS[d]);

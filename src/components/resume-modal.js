@@ -5,8 +5,9 @@
    - Includes Direct PDF Download (Google Drive) + Browser Print/Save PDF
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261129-2319";
-import { ICON_CLOSE, ICON_ARROW_UP_RIGHT } from "./icons.js?v=20261129-2319";
+import { PROFILE } from "../data/content-en.js?v=20261210-1338";
+import { ICON_CLOSE, ICON_ARROW_UP_RIGHT } from "./icons.js?v=20261210-1338";
+import { trackEvent } from "../lib/analytics.js?v=20261210-1338";
 
 export function renderResumeModal(content) {
   const isFa = content.lang === "fa";
@@ -140,6 +141,7 @@ export function initResumeModal() {
     modal.classList.toggle("is-open", isOpen);
     modal.setAttribute("aria-hidden", String(!isOpen));
     document.body.style.overflow = isOpen ? "hidden" : "";
+    if (isOpen) trackEvent("resume_modal_opened");
   };
 
   window.openResumeModal = () => setOpen(true);
@@ -161,7 +163,13 @@ export function initResumeModal() {
   });
 
   closeBtn?.addEventListener("click", () => setOpen(false));
-  printBtn?.addEventListener("click", () => window.print());
+  printBtn?.addEventListener("click", () => {
+    trackEvent("resume_printed");
+    window.print();
+  });
+  modal.querySelector("[data-resume-external]")?.addEventListener("click", () => {
+    trackEvent("resume_pdf_opened");
+  });
 
   modal.addEventListener("pointerdown", (e) => {
     if (e.target === modal) setOpen(false);
