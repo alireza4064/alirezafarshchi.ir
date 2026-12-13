@@ -5,9 +5,9 @@
    - Includes Direct PDF Download (Google Drive) + Browser Print/Save PDF
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261213-0527";
-import { ICON_CLOSE, ICON_ARROW_UP_RIGHT } from "./icons.js?v=20261213-0527";
-import { trackEvent } from "../lib/analytics.js?v=20261213-0527";
+import { PROFILE } from "../data/content-en.js?v=20261213-0727";
+import { ICON_CLOSE, ICON_ARROW_UP_RIGHT } from "./icons.js?v=20261213-0727";
+import { trackEvent } from "../lib/analytics.js?v=20261213-0727";
 
 export function renderResumeModal(content) {
   const isFa = content.lang === "fa";
@@ -43,13 +43,13 @@ export function renderResumeModal(content) {
         <div class="resume-modal__body">
           <!-- Contact & Links Strip -->
           <div class="resume-sheet__meta">
-            <a href="mailto:${PROFILE.email}">${PROFILE.email}</a>
+            <a href="mailto:${PROFILE.email}" dir="ltr">${PROFILE.email}</a>
             <span>·</span>
-            <a href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ${ICON_ARROW_UP_RIGHT}</a>
+            <a href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">${isFa ? "لینکدین" : "LinkedIn"} ${ICON_ARROW_UP_RIGHT}</a>
             <span>·</span>
-            <a href="https://alirezafarshchi.ir" target="_blank" rel="noopener noreferrer">alirezafarshchi.ir</a>
+            <a href="https://alirezafarshchi.ir" target="_blank" rel="noopener noreferrer" dir="ltr">alirezafarshchi.ir</a>
             <span>·</span>
-            <span>${isFa ? "ایران / ریموت" : "Iran / Remote"}</span>
+            <span>${isFa ? "ایران / دورکاری" : "Iran / Remote"}</span>
           </div>
 
           <!-- Summary -->

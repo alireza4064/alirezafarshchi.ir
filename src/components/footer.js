@@ -2,9 +2,10 @@
    Site Footer Component
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261213-0527";
+import { PROFILE } from "../data/content-en.js?v=20261213-0727";
 
 export function renderFooter(content) {
+  const isFa = content.lang === "fa";
   return `
     <footer class="site-footer">
       <div class="container site-footer__inner">
@@ -15,7 +16,7 @@ export function renderFooter(content) {
           </p>
         </div>
         <div class="site-footer__links">
-          <a href="mailto:${PROFILE.email}">Email</a>
+          <a href="mailto:${PROFILE.email}">${isFa ? "ایمیل" : "Email"}</a>
           <a href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="${PROFILE.bento}" target="_blank" rel="noopener noreferrer">Bento</a>
           <a href="${PROFILE.dribbble}" target="_blank" rel="noopener noreferrer">Dribbble</a>

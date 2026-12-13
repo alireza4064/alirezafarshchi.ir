@@ -4,10 +4,10 @@
    Active Section Scroll-Spy, Metadata Strip, and Prev/Next Project Navigation.
    ========================================================================== */
 
-import { PROJECTS, getProjectBySlug } from "../data/projects.js?v=20261213-0527";
-import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261213-0527";
-import { PROFILE } from "../data/content-en.js?v=20261213-0527";
-import { renderAbstractVisualSvg } from "../components/project-card.js?v=20261213-0527";
+import { PROJECTS, getProjectBySlug } from "../data/projects.js?v=20261213-0727";
+import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261213-0727";
+import { PROFILE } from "../data/content-en.js?v=20261213-0727";
+import { renderAbstractVisualSvg } from "../components/project-card.js?v=20261213-0727";
 import {
   ICON_LOCK,
   ICON_ARROW_LEFT,
@@ -15,7 +15,7 @@ import {
   ICON_ARROW_UP_RIGHT,
   dirArrow,
   backDirArrow,
-} from "../components/icons.js?v=20261213-0527";
+} from "../components/icons.js?v=20261213-0727";
 
 export function renderProjectOverviewPage(content, slug) {
   const project = getProjectBySlug(slug);
@@ -25,7 +25,7 @@ export function renderProjectOverviewPage(content, slug) {
     return `
       <section class="section">
         <div class="container container--narrow">
-          <h1 class="section-title">Project not found</h1>
+          <h1 class="section-title">${content.lang === "fa" ? "پروژه پیدا نشد" : "Project not found"}</h1>
           <a class="btn btn--secondary" href="${prefix}/work/">${content.overviewPage.backToWork}</a>
         </div>
       </section>
@@ -77,7 +77,7 @@ export function renderProjectOverviewPage(content, slug) {
   tocItems.push({
     id: "sec-case-study",
     num: String(nextSecNum).padStart(2, "0"),
-    label: isFa ? "مطالعه موردی کامل" : "Full Case Study",
+    label: isFa ? "کیس‌استادی کامل" : "Full Case Study",
   });
 
   const researchSectionHtml = hasResearchArchive
@@ -151,7 +151,7 @@ export function renderProjectOverviewPage(content, slug) {
                 <span>${data.timeline}</span>
               </div>
 
-              <div class="proj-toc-label">ON THIS PAGE</div>
+              <div class="proj-toc-label">${isFa ? "در این صفحه" : "ON THIS PAGE"}</div>
               <nav class="proj-toc" id="proj-toc">
                 ${tocItems
                   .map(
@@ -168,7 +168,7 @@ export function renderProjectOverviewPage(content, slug) {
               <div class="proj-sidebar__cta">
                 <a class="btn btn--primary btn--sm" href="${caseStudyHref}" style="width:100%;justify-content:center;">
                   ${ICON_LOCK}
-                  <span>Full Case Study</span>
+                  <span>${isFa ? "کیس‌استادی کامل" : "Full Case Study"}</span>
                 </a>
               </div>
             </div>
@@ -185,7 +185,7 @@ export function renderProjectOverviewPage(content, slug) {
                 focusTags.length
                   ? `
                 <div class="proj-focus-tags">
-                  ${focusTags.map((t) => `<span class="proj-tag">${t}</span>`).join("")}
+                  ${focusTags.map((t) => `<span class="proj-tag">${isFa && content.workPage?.categoryLabels?.[t] ? content.workPage.categoryLabels[t] : t}</span>`).join("")}
                 </div>
               `
                   : ""
@@ -275,14 +275,14 @@ export function renderProjectOverviewPage(content, slug) {
               </section>
 
               <!-- Prev / Next Project Navigation -->
-              <nav class="proj-pager" aria-label="More projects">
+              <nav class="proj-pager" aria-label="${isFa ? "پروژه‌های دیگر" : "More projects"}">
                 <a class="proj-pager__card" href="${prefix}/work/${prevProject.slug}/">
-                  <span class="proj-pager__dir">${ICON_ARROW_LEFT}<span>Previous Project</span></span>
+                  <span class="proj-pager__dir">${isFa ? ICON_ARROW_RIGHT : ICON_ARROW_LEFT}<span>${isFa ? "پروژه قبلی" : "Previous Project"}</span></span>
                   <strong>${prevProject[content.lang].title}</strong>
                   <span class="proj-pager__meta">${prevProject[content.lang].domain}</span>
                 </a>
                 <a class="proj-pager__card proj-pager__card--next" href="${prefix}/work/${nextProject.slug}/">
-                  <span class="proj-pager__dir"><span>Next Project</span>${ICON_ARROW_RIGHT}</span>
+                  <span class="proj-pager__dir"><span>${isFa ? "پروژه بعدی" : "Next Project"}</span>${isFa ? ICON_ARROW_LEFT : ICON_ARROW_RIGHT}</span>
                   <strong>${nextProject[content.lang].title}</strong>
                   <span class="proj-pager__meta">${nextProject[content.lang].domain}</span>
                 </a>

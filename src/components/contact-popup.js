@@ -6,10 +6,10 @@
      corner popup with direct Telegram delivery!
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261213-0527";
-import { SITE_CONFIG } from "../config.js?v=20261213-0527";
-import { ICON_CLOSE, ICON_ARROW_UP_RIGHT, dirArrow } from "./icons.js?v=20261213-0527";
-import { trackEvent } from "../lib/analytics.js?v=20261213-0527";
+import { PROFILE } from "../data/content-en.js?v=20261213-0727";
+import { SITE_CONFIG } from "../config.js?v=20261213-0727";
+import { ICON_CLOSE, ICON_ARROW_UP_RIGHT, dirArrow } from "./icons.js?v=20261213-0727";
+import { trackEvent } from "../lib/analytics.js?v=20261213-0727";
 
 export function renderContactPopup(content) {
   const isFa = content.lang === "fa";
@@ -35,41 +35,41 @@ export function renderContactPopup(content) {
       <form class="contact-popup__form" id="contact-popup-form">
         <div class="bliss-form-row">
           <div class="bliss-field">
-            <label for="cp-name">${isFa ? "نام" : "Full name"}</label>
-            <input id="cp-name" type="text" required placeholder="${isFa ? "نام شما" : "Your name"}" />
+            <label for="cp-name">${isFa ? "نام شما" : "Full name"}</label>
+            <input id="cp-name" type="text" required placeholder="${isFa ? "مثلاً سارا محمدی" : "Your name"}" />
           </div>
           <div class="bliss-field">
-            <label for="cp-contact">${isFa ? "ایمیل یا تلگرام" : "Email or Telegram"}</label>
-            <input id="cp-contact" type="text" required placeholder="${isFa ? "ایمیل یا @آیدی" : "you@mail.com / @id"}" />
+            <label for="cp-contact">${isFa ? "ایمیل یا آیدی تلگرام" : "Email or Telegram"}</label>
+            <input id="cp-contact" type="text" required placeholder="${isFa ? "ایمیل یا @username" : "you@mail.com / @id"}" />
           </div>
         </div>
 
         <div class="bliss-field">
-          <label for="cp-role">${isFa ? "موضوع همکاری" : "What brings you here?"}</label>
+          <label for="cp-role">${isFa ? "موضوع پیام" : "What brings you here?"}</label>
           <select id="cp-role">
-            <option value="Hiring / Product Role">${isFa ? "فرصت شغلی / استخدام" : "Hiring / Product Role"}</option>
-            <option value="Design Systems / Consulting">${isFa ? "سیستم طراحی / مشاوره" : "Design Systems / Consulting"}</option>
+            <option value="Hiring / Product Role">${isFa ? "فرصت شغلی و همکاری تیمی" : "Hiring / Product Role"}</option>
+            <option value="Design Systems / Consulting">${isFa ? "دیزاین سیستم و مشاوره" : "Design Systems / Consulting"}</option>
             <option value="Freelance Project">${isFa ? "پروژه فریلنسری" : "Freelance Project"}</option>
-            <option value="General Chat">${isFa ? "گفت‌وگو و شبکه‌سازی" : "General Conversation"}</option>
+            <option value="General Chat">${isFa ? "گپ محصولی و آشنایی" : "General Conversation"}</option>
           </select>
         </div>
 
         <div class="bliss-field">
-          <label for="cp-msg">${isFa ? "پیام شما" : "The floor is yours"}</label>
-          <textarea id="cp-msg" rows="3" required placeholder="${isFa ? "درباره پروژه یا مسئله‌ای که می‌خواهید حل کنید بنویسید..." : "Tell me about the product challenge or opportunity..."}"></textarea>
+          <label for="cp-msg">${isFa ? "پیامتان" : "The floor is yours"}</label>
+          <textarea id="cp-msg" rows="3" required placeholder="${isFa ? "کمی درباره پروژه، تیم یا چالشی که در ذهن دارید بنویسید..." : "Tell me about the product challenge or opportunity..."}"></textarea>
         </div>
 
         <div class="bliss-form-status" id="cp-status" role="status"></div>
 
         <button type="submit" class="bliss-submit-btn">
-          <span>${isFa ? "ارسال مستقیم به تلگرام علیرضا" : "Send message to Alireza"}</span>
+          <span>${isFa ? "ارسال پیام (مستقیم به تلگرام)" : "Send message to Alireza"}</span>
           <span class="bliss-submit-circle" aria-hidden="true">${dirArrow(content.lang)}</span>
         </button>
       </form>
 
       <div class="contact-popup__links">
-        <a href="mailto:${PROFILE.email}">${PROFILE.email}</a>
-        <a href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ${ICON_ARROW_UP_RIGHT}</a>
+        <a href="mailto:${PROFILE.email}" dir="ltr">${PROFILE.email}</a>
+        <a href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">${isFa ? "لینکدین" : "LinkedIn"} ${ICON_ARROW_UP_RIGHT}</a>
         <a href="${PROFILE.resumeUrl}" data-open-resume="true">${content.nav.resume} ${ICON_ARROW_UP_RIGHT}</a>
       </div>
     </aside>
@@ -149,7 +149,7 @@ export function initContactPopup(content) {
       if (!name || !contact || !msg) return;
 
       const isFa = content.lang === "fa";
-      statusEl.textContent = isFa ? "در حال ارسال به تلگرام علیرضا..." : "Sending directly to Alireza's Telegram...";
+      statusEl.textContent = isFa ? "در حال ارسال پیام به تلگرام..." : "Sending directly to Alireza's Telegram...";
       statusEl.className = "bliss-form-status is-info";
 
       let sessionId = "af_popup";
@@ -176,7 +176,7 @@ export function initContactPopup(content) {
             trackEvent("contact_form_submitted", { source: "popup", role, delivery: "telegram_worker" });
             form.reset();
             statusEl.textContent = isFa
-              ? "✓ پیام مستقیماً به تلگرام علیرضا ارسال شد!"
+              ? "✓ پیامتان مستقیم به تلگرام من رسید!"
               : "✓ Sent directly to Alireza's Telegram!";
             statusEl.className = "bliss-form-status is-ok";
             return;

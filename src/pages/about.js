@@ -4,20 +4,21 @@
    engagements, skills matrix, education, and real certifications.
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261213-0527";
-import { ICON_ARROW_UP_RIGHT } from "../components/icons.js?v=20261213-0527";
+import { PROFILE } from "../data/content-en.js?v=20261213-0727";
+import { ICON_ARROW_UP_RIGHT } from "../components/icons.js?v=20261213-0727";
 
 export function renderAboutPage(content) {
   const a = content.aboutPage;
+  const isFa = content.lang === "fa";
 
   return `
     <!-- Full-Width Interactive Falling-Code Portrait Hero Banner -->
     <section class="about-page-hero">
       <div class="about-page-hero__canvas-wrap" id="about-portrait-stage" aria-label="${PROFILE.name} interactive code portrait">
-        <div class="about-matrix-modes" role="group" aria-label="Portrait code color mode">
-          <button type="button" class="about-matrix-dot about-matrix-dot--blue is-active" data-matrix-color="blue" title="Cobalt Blue"></button>
-          <button type="button" class="about-matrix-dot about-matrix-dot--green" data-matrix-color="green" title="Matrix Green"></button>
-          <button type="button" class="about-matrix-dot about-matrix-dot--mono" data-matrix-color="mono" title="Monochrome"></button>
+        <div class="about-matrix-modes" role="group" aria-label="${isFa ? "رنگ پس‌زمینه پورتریت" : "Portrait code color mode"}">
+          <button type="button" class="about-matrix-dot about-matrix-dot--blue is-active" data-matrix-color="blue" title="${isFa ? "آبی کبالت" : "Cobalt Blue"}"></button>
+          <button type="button" class="about-matrix-dot about-matrix-dot--green" data-matrix-color="green" title="${isFa ? "سبز ماتریکس" : "Matrix Green"}"></button>
+          <button type="button" class="about-matrix-dot about-matrix-dot--mono" data-matrix-color="mono" title="${isFa ? "سیاه‌وسفید" : "Monochrome"}"></button>
         </div>
         <canvas class="about-portrait-canvas" id="about-portrait-canvas"></canvas>
         <div class="about-page-hero__veil" aria-hidden="true"></div>
@@ -149,7 +150,7 @@ export function renderAboutPage(content) {
               <h3 style="font-size:1rem;font-weight:600;line-height:1.4;">${cert.title}</h3>
               ${
                 cert.url
-                  ? `<a href="${cert.url}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;color:var(--primary-text-on-soft);font-size:var(--text-sm);font-weight:600;margin-top:6px;"><span>Verify credential</span>${ICON_ARROW_UP_RIGHT}</a>`
+                  ? `<a href="${cert.url}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;color:var(--primary-text-on-soft);font-size:var(--text-sm);font-weight:600;margin-top:6px;"><span>${isFa ? "استعلام و مشاهده مدرک" : "Verify credential"}</span>${ICON_ARROW_UP_RIGHT}</a>`
                   : ""
               }
               ${

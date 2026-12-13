@@ -9,14 +9,14 @@
    - Practical Contact with Subtle Mouse-Reactive Dot Field Canvas
    ========================================================================== */
 
-import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-0527";
-import { PROFILE } from "../data/content-en.js?v=20261213-0527";
-import { SITE_CONFIG } from "../config.js?v=20261213-0527";
-import { renderProjectCard } from "../components/project-card.js?v=20261213-0527";
-import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-0527";
-import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-0527";
-import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-0527";
-import { trackEvent } from "../lib/analytics.js?v=20261213-0527";
+import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-0727";
+import { PROFILE } from "../data/content-en.js?v=20261213-0727";
+import { SITE_CONFIG } from "../config.js?v=20261213-0727";
+import { renderProjectCard } from "../components/project-card.js?v=20261213-0727";
+import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-0727";
+import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-0727";
+import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-0727";
+import { trackEvent } from "../lib/analytics.js?v=20261213-0727";
 
 /* Curated Flagship Products & Companies in Strategic Impact Order */
 const MARQUEE_BRANDS = [
@@ -146,9 +146,9 @@ function renderExperienceDetail(item, isFreelanceGroup, content) {
         <span>${item.location}</span>
       </div>
       ${
-        COMPANY_SLUGS[item.company]
-          ? `<a class="exp-detail__resume-link" href="/${content.lang}/work/${COMPANY_SLUGS[item.company]}/">
-              <span>${content.lang === "fa" ? "صفحه پروژه" : "Company page"}</span>
+        item.slug || COMPANY_SLUGS[item.company]
+          ? `<a class="exp-detail__resume-link" href="/${content.lang}/work/${item.slug || COMPANY_SLUGS[item.company]}/">
+              <span>${content.lang === "fa" ? "مشاهده پروژه" : "Company page"}</span>
               <span aria-hidden="true">${dirArrow(content.lang)}</span>
             </a>`
           : ""
@@ -206,8 +206,8 @@ export function renderHomePage(content) {
         <div class="container hero-opening-meta">
           <p class="hero-opening-bio">${content.hero.intro[0]}</p>
           <a class="hero-scroll-cue" href="#figma-showcase">
-            <span class="hero-scroll-cue__full">${isFa ? "اسکرول کنید تا وارد فضای زنده فیگما و پروژه‌ها شوید" : "Scroll down to explore the live Figma workspace & work"}</span>
-            <span class="hero-scroll-cue__short">${isFa ? "اسکرول برای فضای فیگما و پروژه‌ها" : "Scroll to explore Figma & work"}</span>
+            <span class="hero-scroll-cue__full">${isFa ? "پایین‌تر: فایل زنده فیگما و پروژه‌ها" : "Scroll down to explore the live Figma workspace & work"}</span>
+            <span class="hero-scroll-cue__short">${isFa ? "فایل فیگما و پروژه‌ها" : "Scroll to explore Figma & work"}</span>
             ${ICON_ARROW_DOWN}
           </a>
         </div>
@@ -228,7 +228,7 @@ export function renderHomePage(content) {
         <div class="figma-showcase-head reveal">
           <div class="eyebrow">
             <span class="eyebrow__dot" aria-hidden="true"></span>
-            <span>${isFa ? "فایل زنده فیگما · قابل تعامل با موس شما" : "LIVE FIGMA WORKSPACE · INTERACTIVE MULTIPLAYER"}</span>
+            <span>${isFa ? "فایل زنده فیگما · می‌توانید با موس در آن بچرخید" : "LIVE FIGMA WORKSPACE · INTERACTIVE MULTIPLAYER"}</span>
           </div>
         </div>
         <div class="hero__visual reveal">
@@ -324,7 +324,7 @@ export function renderHomePage(content) {
                   <a class="work-stack-card__link" href="${href}">
                     <div class="work-stack-card__media">
                       <img src="${coverSrc}" alt="${d.title} — ${d.domain}" loading="lazy" decoding="async" />
-                      <span class="work-stack-card__num">0${idx + 1} / 10</span>
+                      <span class="work-stack-card__num" dir="ltr">0${idx + 1} / 10</span>
                     </div>
                     <div class="work-stack-card__body">
                       <div class="work-stack-card__top">
@@ -334,7 +334,7 @@ export function renderHomePage(content) {
                       <h3 class="work-stack-card__title">${d.title}</h3>
                       <p class="work-stack-card__desc">${d.shortDesc}</p>
                       <div class="work-stack-card__tags">
-                        ${tags.map((t) => `<span>${t}</span>`).join("")}
+                        ${tags.map((t) => `<span>${isFa && content.workPage?.categoryLabels?.[t] ? content.workPage.categoryLabels[t] : t}</span>`).join("")}
                       </div>
                       <div class="work-stack-card__foot">
                         <span class="work-stack-card__role">${d.role}</span>
@@ -475,17 +475,17 @@ export function renderHomePage(content) {
           <div class="about-bento__story">
             <div class="about-role-bar">
               <span class="about-role-dot" aria-hidden="true"></span>
-              <span>${isFa ? "طراح ارشد محصول در DeltaFX · +۵ سال تجربه" : "Senior Product Designer at DeltaFX · 5+ Years"}</span>
+              <span>${isFa ? "طراح ارشد محصول در DeltaFX · بیش از ۵ سال تجربه" : "Senior Product Designer at DeltaFX · 5+ Years"}</span>
             </div>
 
             <p class="about-bento__lead">${content.about.paragraphs[0]}</p>
             <p class="about-bento__copy">${content.about.paragraphs[1]}</p>
 
             <div class="about-pillars">
-              <span>Design Systems</span>
-              <span>Product Architecture</span>
-              <span>User Research</span>
-              <span>AI-Assisted Workflows</span>
+              <span>${isFa ? "دیزاین سیستم" : "Design Systems"}</span>
+              <span>${isFa ? "معماری محصول" : "Product Architecture"}</span>
+              <span>${isFa ? "یوزر ریسرچ" : "User Research"}</span>
+              <span>${isFa ? "گردش‌کار با هوش مصنوعی" : "AI-Assisted Workflows"}</span>
             </div>
 
             <div class="about-bento__actions">
@@ -503,32 +503,32 @@ export function renderHomePage(content) {
           <!-- Right Interactive Falling Code Portrait + Metrics Column -->
           <div class="about-bento__side">
             <div class="about-portrait-stage" id="about-portrait-stage" aria-label="${PROFILE.name} interactive code portrait">
-              <div class="about-matrix-modes" role="group" aria-label="Portrait code color mode">
-                <button type="button" class="about-matrix-dot about-matrix-dot--blue is-active" data-matrix-color="blue" title="Cobalt Blue"></button>
-                <button type="button" class="about-matrix-dot about-matrix-dot--green" data-matrix-color="green" title="Matrix Green"></button>
-                <button type="button" class="about-matrix-dot about-matrix-dot--mono" data-matrix-color="mono" title="Monochrome"></button>
+              <div class="about-matrix-modes" role="group" aria-label="${isFa ? "رنگ پس‌زمینه پورتریت" : "Portrait code color mode"}">
+                <button type="button" class="about-matrix-dot about-matrix-dot--blue is-active" data-matrix-color="blue" title="${isFa ? "آبی کبالت" : "Cobalt Blue"}"></button>
+                <button type="button" class="about-matrix-dot about-matrix-dot--green" data-matrix-color="green" title="${isFa ? "سبز ماتریکس" : "Matrix Green"}"></button>
+                <button type="button" class="about-matrix-dot about-matrix-dot--mono" data-matrix-color="mono" title="${isFa ? "سیاه‌وسفید" : "Monochrome"}"></button>
               </div>
               <canvas class="about-portrait-canvas" id="about-portrait-canvas"></canvas>
               <div class="about-bento__visual-tag">
                 <img class="about-mini-avatar" src="/assets/alireza-portrait.jpg" alt="${PROFILE.name}" width="32" height="32" loading="lazy" />
                 <div>
                   <strong>${isFa ? "علیرضا محمدزاده فرشچی" : "Alireza Farshchi"}</strong>
-                  <span>${isFa ? "طراح ارشد محصول · سیستم‌های طراحی" : "Senior Product Designer · Design Systems"}</span>
+                  <span>${isFa ? "طراح ارشد محصول · دیزاین سیستم" : "Senior Product Designer · Design Systems"}</span>
                 </div>
               </div>
             </div>
 
             <div class="about-bento-stats">
               <div class="about-stat-card">
-                <strong>5+</strong>
+                <strong dir="ltr">${isFa ? "+۵" : "5+"}</strong>
                 <span>${isFa ? "سال تجربه محصول" : "Years Experience"}</span>
               </div>
               <div class="about-stat-card">
-                <strong>20+</strong>
+                <strong dir="ltr">${isFa ? "+۲۰" : "20+"}</strong>
                 <span>${isFa ? "محصول و سیستم" : "Shipped Products"}</span>
               </div>
               <div class="about-stat-card">
-                <strong>IBM · Part</strong>
+                <strong dir="ltr">IBM · Part</strong>
                 <span>${isFa ? "مدرس و منتور UI/UX" : "Certified & Mentor"}</span>
               </div>
             </div>
@@ -549,25 +549,25 @@ export function renderHomePage(content) {
             <p class="bliss-contact__desc">${content.contact.body}</p>
 
             <div class="bliss-contact__meta">
-              <div class="bliss-contact__label">${isFa ? "شرکت‌هایی که با آن‌ها همکاری داشته‌ام" : "Companies I've worked with"}</div>
+              <div class="bliss-contact__label">${isFa ? "تیم‌ها و شرکت‌هایی که با آن‌ها کار کرده‌ام" : "Companies I've worked with"}</div>
               <div class="bliss-contact__logos">
-                <a href="${prefix}/work/deltafx/">DeltaFX</a>
-                <a href="${prefix}/work/farano/">Farano</a>
-                <a href="${prefix}/work/iranserver/">IranServer</a>
-                <a href="${prefix}/work/made-in-iran/">Made In Iran</a>
-                <a href="${prefix}/work/part-design-system/">Part Software Group</a>
-                <a href="${prefix}/work/kanon-ghazaei/">Kanon Ghazaei</a>
-                <a href="${prefix}/work/bejatoo/">Bejatoo</a>
-                <a href="${prefix}/work/accounting-software/">Hulo / Parmis</a>
+                <a href="${prefix}/work/deltafx/">${isFa ? "دلتا اف‌ایکس" : "DeltaFX"}</a>
+                <a href="${prefix}/work/farano/">${isFa ? "فرانو" : "Farano"}</a>
+                <a href="${prefix}/work/iranserver/">${isFa ? "ایران‌سرور" : "IranServer"}</a>
+                <a href="${prefix}/work/made-in-iran/">${isFa ? "مید این ایران" : "Made In Iran"}</a>
+                <a href="${prefix}/work/part-design-system/">${isFa ? "گروه نرم‌افزاری پارت" : "Part Software Group"}</a>
+                <a href="${prefix}/work/kanon-ghazaei/">${isFa ? "کانون قضایی" : "Kanon Ghazaei"}</a>
+                <a href="${prefix}/work/bejatoo/">${isFa ? "بجاتو" : "Bejatoo"}</a>
+                <a href="${prefix}/work/accounting-software/">${isFa ? "هلو / پارمیس" : "Hulo / Parmis"}</a>
               </div>
             </div>
 
             <div class="bliss-contact__direct">
               <button type="button" class="btn btn--secondary btn--sm" id="copy-email-btn" data-email="${PROFILE.email}">
-                <span id="copy-email-label">${PROFILE.email}</span>
+                <span id="copy-email-label" dir="ltr">${PROFILE.email}</span>
               </button>
               <a class="btn btn--secondary btn--sm" href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">
-                <span>LinkedIn</span>
+                <span>${isFa ? "لینکدین" : "LinkedIn"}</span>
                 ${ICON_ARROW_UP_RIGHT}
               </a>
               <a class="btn btn--secondary btn--sm" href="${PROFILE.resumeUrl}" target="_blank" rel="noopener noreferrer">
@@ -580,34 +580,34 @@ export function renderHomePage(content) {
           <form class="bliss-form-card" id="bliss-contact-form">
             <div class="bliss-form-row">
               <div class="bliss-field">
-                <label for="bf-name">${isFa ? "نام و نام خانوادگی" : "Full name"}</label>
-                <input id="bf-name" type="text" required placeholder="${isFa ? "نام شما" : "Your name"}" />
+                <label for="bf-name">${isFa ? "نام شما" : "Full name"}</label>
+                <input id="bf-name" type="text" required placeholder="${isFa ? "مثلاً سارا محمدی" : "Your name"}" />
               </div>
               <div class="bliss-field">
-                <label for="bf-contact">${isFa ? "ایمیل یا تلگرام" : "Email or Telegram"}</label>
-                <input id="bf-contact" type="text" required placeholder="${isFa ? "ایمیل یا @آیدی" : "you@mail.com / @id"}" />
+                <label for="bf-contact">${isFa ? "ایمیل یا آیدی تلگرام" : "Email or Telegram"}</label>
+                <input id="bf-contact" type="text" required placeholder="${isFa ? "ایمیل یا @username" : "you@mail.com / @id"}" />
               </div>
             </div>
 
             <div class="bliss-field">
-              <label for="bf-role">${isFa ? "موضوع همکاری" : "What brings you here?"}</label>
+              <label for="bf-role">${isFa ? "موضوع پیام" : "What brings you here?"}</label>
               <select id="bf-role">
-                <option value="Hiring / Product Role">${isFa ? "فرصت شغلی / استخدام" : "Hiring / Product Role"}</option>
-                <option value="Design Systems / Consulting">${isFa ? "سیستم طراحی / مشاوره" : "Design Systems / Consulting"}</option>
+                <option value="Hiring / Product Role">${isFa ? "فرصت شغلی و همکاری تیمی" : "Hiring / Product Role"}</option>
+                <option value="Design Systems / Consulting">${isFa ? "دیزاین سیستم و مشاوره" : "Design Systems / Consulting"}</option>
                 <option value="Freelance Project">${isFa ? "پروژه فریلنسری" : "Freelance Project"}</option>
-                <option value="General Chat">${isFa ? "گفت‌وگو و شبکه‌سازی" : "General Conversation"}</option>
+                <option value="General Chat">${isFa ? "گپ محصولی و آشنایی" : "General Conversation"}</option>
               </select>
             </div>
 
             <div class="bliss-field">
-              <label for="bf-msg">${isFa ? "پیام شما" : "The floor is yours"}</label>
-              <textarea id="bf-msg" rows="4" required placeholder="${isFa ? "درباره پروژه یا مسئله‌ای که می‌خواهید حل کنید بنویسید..." : "Tell me about the product challenge or opportunity..."}"></textarea>
+              <label for="bf-msg">${isFa ? "پیامتان" : "The floor is yours"}</label>
+              <textarea id="bf-msg" rows="4" required placeholder="${isFa ? "کمی درباره پروژه، تیم یا چالشی که در ذهن دارید بنویسید..." : "Tell me about the product challenge or opportunity..."}"></textarea>
             </div>
 
             <div class="bliss-form-status" id="bf-status" role="status"></div>
 
             <button type="submit" class="bliss-submit-btn" id="bf-submit">
-              <span>${isFa ? "ارسال مستقیم به تلگرام علیرضا" : "Send message to Alireza"}</span>
+              <span>${isFa ? "ارسال پیام (مستقیم به تلگرام)" : "Send message to Alireza"}</span>
               <span class="bliss-submit-circle" aria-hidden="true">${dirArrow(content.lang)}</span>
             </button>
           </form>
@@ -1270,7 +1270,7 @@ export function initHomePage(content) {
       if (!name || !contact || !msg) return;
 
       const isFa = content.lang === "fa";
-      bfStatus.textContent = isFa ? "در حال ارسال به تلگرام علیرضا..." : "Sending directly to Alireza's Telegram...";
+      bfStatus.textContent = isFa ? "در حال ارسال پیام به تلگرام..." : "Sending directly to Alireza's Telegram...";
       bfStatus.className = "bliss-form-status is-info";
 
       let sessionId = "af_form";
@@ -1297,7 +1297,7 @@ export function initHomePage(content) {
             trackEvent("contact_form_submitted", { source: "home", role, delivery: "telegram_worker" });
             blissForm.reset();
             bfStatus.textContent = isFa
-              ? "✓ پیام مستقیماً به تلگرام علیرضا ارسال شد! می‌توانید گفت‌وگو را در چت زنده هم ادامه دهید."
+              ? "✓ پیامتان مستقیم به تلگرام من رسید! اگر خواستید می‌توانید در چت زنده هم ادامه بدهید."
               : "✓ Sent directly to Alireza's Telegram! You can also continue live in the chat widget.";
             bfStatus.className = "bliss-form-status is-ok";
             return;

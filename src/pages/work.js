@@ -2,15 +2,19 @@
    Work Archive Page (/en/work and /fa/work) with Category Filtering
    ========================================================================== */
 
-import { PROJECTS } from "../data/projects.js?v=20261213-0527";
-import { renderProjectCard } from "../components/project-card.js?v=20261213-0527";
-import { trackEvent } from "../lib/analytics.js?v=20261213-0527";
+import { PROJECTS } from "../data/projects.js?v=20261213-0727";
+import { renderProjectCard } from "../components/project-card.js?v=20261213-0727";
+import { trackEvent } from "../lib/analytics.js?v=20261213-0727";
 
 function getCategoryLabel(cat, content) {
   if (content.lang === "fa" && content.workPage.categoryLabels?.[cat]) {
     return content.workPage.categoryLabels[cat];
   }
   return cat;
+}
+
+function formatCount(n, isFa) {
+  return isFa ? n.toLocaleString("fa-IR") : String(n);
 }
 
 export function renderWorkPage(content) {
@@ -34,7 +38,7 @@ export function renderWorkPage(content) {
           </div>
           <div class="work-archive-title-row">
             <h1 class="section-title work-archive-title">${content.workPage.heading}</h1>
-            <span class="work-archive-count" id="work-archive-count">${PROJECTS.length} ${isFa ? "پروژه" : "Projects"}</span>
+            <span class="work-archive-count" id="work-archive-count">${formatCount(PROJECTS.length, isFa)} ${isFa ? "پروژه" : "Projects"}</span>
           </div>
           <p class="section-desc">${content.workPage.description}</p>
         </div>
@@ -74,7 +78,7 @@ export function initWorkPage(content) {
       trackEvent("work_category_filtered", { category: cat, result_count: filtered.length });
 
       if (countEl) {
-        countEl.textContent = `${filtered.length} ${isFa ? "پروژه" : filtered.length === 1 ? "Project" : "Projects"}`;
+        countEl.textContent = `${formatCount(filtered.length, isFa)} ${isFa ? "پروژه" : filtered.length === 1 ? "Project" : "Projects"}`;
       }
 
       if (!filtered.length) {

@@ -4,11 +4,11 @@
    Zero confidential content or passwords exist in public source code.
    ========================================================================== */
 
-import { getProjectBySlug } from "../data/projects.js?v=20261213-0527";
-import { PROFILE } from "../data/content-en.js?v=20261213-0527";
-import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-0527";
-import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-0527";
-import { trackEvent } from "../lib/analytics.js?v=20261213-0527";
+import { getProjectBySlug } from "../data/projects.js?v=20261213-0727";
+import { PROFILE } from "../data/content-en.js?v=20261213-0727";
+import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-0727";
+import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-0727";
+import { trackEvent } from "../lib/analytics.js?v=20261213-0727";
 
 function escapeHtml(str) {
   return String(str)
@@ -41,7 +41,7 @@ function renderDecryptedCaseStudy(payload, project, content) {
         <span aria-hidden="true">${backDirArrow(content.lang)}</span>
         <span>${content.caseStudyPage.backToOverview}</span>
       </a>
-      <div class="pill pill--blue" style="margin-bottom:16px;">${ICON_UNLOCK}<span>Unlocked</span></div>
+      <div class="pill pill--blue" style="margin-bottom:16px;">${ICON_UNLOCK}<span>${content.lang === "fa" ? "باز شد" : "Unlocked"}</span></div>
       <h1 class="section-title">${escapeHtml(payload.title || project[content.lang].title)}</h1>
       ${payload.subtitle ? `<p class="section-desc" style="margin-bottom:32px;">${escapeHtml(payload.subtitle)}</p>` : ""}
       <div class="overview-content">${sectionsHtml}</div>
@@ -57,7 +57,7 @@ export function renderCaseStudyPage(content, slug) {
     return `
       <section class="section">
         <div class="container container--narrow">
-          <h1 class="section-title">Case study not found</h1>
+          <h1 class="section-title">${content.lang === "fa" ? "کیس‌استادی پیدا نشد" : "Case study not found"}</h1>
           <a class="btn btn--secondary" href="${prefix}/work/">${content.overviewPage.backToWork}</a>
         </div>
       </section>
