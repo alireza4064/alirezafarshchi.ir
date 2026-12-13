@@ -92,10 +92,10 @@ export default {
       return handlePostHogProxy(request, url);
     }
 
-    // 0B. Real Grounded AI Portfolio Assistant (/api/ai -> Gemini 2.5 Flash grounded in live portfolio chunks)
+    // 0B. Real Grounded AI Portfolio Assistant (/api/ai -> Gemini / Groq grounded in live portfolio chunks)
     if (url.pathname === "/api/ai" && request.method === "POST") {
-      if (!env.GEMINI_API_KEY) {
-        return json(request, { fallback: true }, 503);
+      if (!env.GEMINI_API_KEY && !env.GROQ_API_KEY) {
+        return json(request, { fallback: true, reason: "No AI API key configured" }, 503);
       }
       try {
         const { question, lang, context } = await request.json();
@@ -111,45 +111,73 @@ export default {
           `Never invent facts or metrics not present in the context. When relevant, include clickable markdown links like [Title](/path/).\n\n` +
           `PORTFOLIO CONTEXT:\n${ctxText || "General portfolio overview: Senior Product Designer with 5+ years of experience at DeltaFX, Farano, IranServer, Made In Iran, and Part Software Group."}`;
 
-        const apiKey = String(env.GEMINI_API_KEY).trim();
-        const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
-        let lastStatus = 502;
-        let lastReason = "unknown";
+        const errors = [];
 
-        for (const model of models) {
-          const geminiRes = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                contents: [{ role: "user", parts: [{ text: String(question).slice(0, 1200) }] }],
-                generationConfig: { temperature: 0.4, maxOutputTokens: 550 },
-              }),
-            }
-          );
+        // Option 1: Gemini API (tries active Flash & Flash-Lite models)
+        if (env.GEMINI_API_KEY) {
+          const apiKey = String(env.GEMINI_API_KEY).trim();
+          const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"];
 
-          if (geminiRes.ok) {
-            const data = await geminiRes.json();
-            const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-            if (answer) return json(request, { answer, model });
-          } else {
-            lastStatus = geminiRes.status;
-            try {
-              const errJson = await geminiRes.json();
-              lastReason = errJson?.error?.message || `HTTP ${geminiRes.status}`;
-            } catch (_) {
-              lastReason = `HTTP ${geminiRes.status}`;
+          for (const model of models) {
+            const geminiRes = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: systemPrompt }] },
+                  contents: [{ role: "user", parts: [{ text: String(question).slice(0, 1200) }] }],
+                  generationConfig: { temperature: 0.4, maxOutputTokens: 550 },
+                }),
+              }
+            );
+
+            if (geminiRes.ok) {
+              const data = await geminiRes.json();
+              const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+              if (answer) return json(request, { answer, model });
+            } else {
+              let msg = `HTTP ${geminiRes.status}`;
+              try {
+                const errJson = await geminiRes.json();
+                msg = errJson?.error?.message || msg;
+              } catch (_) {}
+              errors.push({ model, status: geminiRes.status, msg });
+              if (geminiRes.status === 400 || geminiRes.status === 403) break;
             }
-            // If API key itself is invalid, stop retrying other models
-            if (lastStatus === 400 || lastStatus === 403) break;
           }
         }
 
-        return json(request, { fallback: true, debugStatus: lastStatus, debugReason: lastReason }, 502);
-      } catch (_) {
-        return json(request, { fallback: true }, 502);
+        // Option 2: Groq API fallback (free Llama 3.3 70B — ultra-fast & works from all edge regions)
+        if (env.GROQ_API_KEY) {
+          const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${String(env.GROQ_API_KEY).trim()}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              model: "llama-3.3-70b-versatile",
+              messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: String(question).slice(0, 1200) },
+              ],
+              temperature: 0.4,
+              max_tokens: 550,
+            }),
+          });
+          if (groqRes.ok) {
+            const gData = await groqRes.json();
+            const answer = gData?.choices?.[0]?.message?.content?.trim();
+            if (answer) return json(request, { answer, model: "llama-3.3-70b" });
+          } else {
+            errors.push({ model: "groq", status: groqRes.status });
+          }
+        }
+
+        return json(request, { fallback: true, errors }, 502);
+      } catch (err) {
+        return json(request, { fallback: true, errors: [{ msg: String(err) }] }, 502);
       }
     }
 
