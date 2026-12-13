@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="projectkhiaarsvgBg" cx="50%" cy="44%" r="75%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="58%" stop-color="#F2FDF5"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </radialGradient>
+    <radialGradient id="projectkhiaarsvgGlow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#16A34A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#16A34A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="projectkhiaarsvgGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="19" cy="19" r="1.15" fill="#16A34A" fill-opacity="0.13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#projectkhiaarsvgBg)"/>
+  <rect width="1200" height="900" fill="url(#projectkhiaarsvgGrid)"/>
+  <circle cx="600" cy="430" r="380" fill="url(#projectkhiaarsvgGlow)"/>
+  <circle cx="600" cy="450" r="295" fill="none" stroke="#16A34A" stroke-opacity="0.11" stroke-width="1.5"/>
+  <circle cx="600" cy="450" r="415" fill="none" stroke="#16A34A" stroke-opacity="0.06" stroke-width="1"/>
+  <g transform="translate(600, 355)">
+        <g transform="rotate(-7)">
+      <rect x="-86" y="-36" width="54" height="54" rx="14" fill="#16A34A"/>
+      <text x="-59" y="3" text-anchor="middle" font-family="Inter, sans-serif" font-size="30" font-weight="800" fill="#FFFFFF">K</text>
+    </g>
+    <g transform="rotate(4)">
+      <rect x="-26" y="-44" width="54" height="54" rx="14" fill="#22C55E"/>
+      <text x="1" y="-5" text-anchor="middle" font-family="Inter, sans-serif" font-size="30" font-weight="800" fill="#FFFFFF">H</text>
+    </g>
+    <g transform="rotate(-4)">
+      <rect x="34" y="-30" width="54" height="54" rx="14" fill="#15803D"/>
+      <text x="61" y="9" text-anchor="middle" font-family="Inter, sans-serif" font-size="30" font-weight="800" fill="#FFFFFF">+</text>
+    </g>
+  </g>
+  <text x="600" y="538" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="72" font-weight="800" letter-spacing="4" fill="#0B2E19">KHIAAR</text>
+  <text x="600" y="592" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="500" letter-spacing="2.5" fill="#15803D">WORD PUZZLE MOBILE GAME</text>
+</svg>

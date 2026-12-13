@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="projectbejatoosvgBg" cx="50%" cy="44%" r="75%">
+      <stop offset="0%" stop-color="#FFFDFB"/>
+      <stop offset="58%" stop-color="#FFF5EB"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </radialGradient>
+    <radialGradient id="projectbejatoosvgGlow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="projectbejatoosvgGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="19" cy="19" r="1.15" fill="#EA580C" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#projectbejatoosvgBg)"/>
+  <rect width="1200" height="900" fill="url(#projectbejatoosvgGrid)"/>
+  <circle cx="600" cy="430" r="380" fill="url(#projectbejatoosvgGlow)"/>
+  <circle cx="600" cy="450" r="295" fill="none" stroke="#EA580C" stroke-opacity="0.11" stroke-width="1.5"/>
+  <circle cx="600" cy="450" r="415" fill="none" stroke="#EA580C" stroke-opacity="0.06" stroke-width="1"/>
+  <g transform="translate(600, 355)">
+        <path d="M0 -68 C34 -68 58 -44 58 -12 C58 28 0 74 0 74 C0 74 -58 28 -58 -12 C-58 -44 -34 -68 0 -68 Z" fill="#EA580C" fill-opacity="0.14" stroke="#EA580C" stroke-width="5"/>
+    <circle cx="0" cy="-14" r="20" fill="#EA580C"/>
+    <circle cx="0" cy="-14" r="8" fill="#FFF7ED"/>
+  </g>
+  <text x="600" y="538" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="72" font-weight="800" letter-spacing="4" fill="#291408">BEJATOO</text>
+  <text x="600" y="592" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="500" letter-spacing="2.5" fill="#C2410C">CONSUMER DIGITAL PRODUCT</text>
+</svg>

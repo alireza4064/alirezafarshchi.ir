@@ -2,7 +2,7 @@
    Site Footer Component
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261213-1412";
+import { PROFILE } from "../data/content-en.js?v=20261213-1425";
 
 export function renderFooter(content) {
   const isFa = content.lang === "fa";
