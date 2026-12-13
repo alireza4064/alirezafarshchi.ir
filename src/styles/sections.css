@@ -4411,3 +4411,202 @@ html[dir="rtl"] .about-portrait-chip {
     width: 310px;
   }
 }
+
+/* ==========================================================================
+   Work Page — Compact Auto-Rotating Promo Banner for Case Studies
+   ========================================================================== */
+
+.work-promo {
+  margin-bottom: 32px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(22, 94, 246, 0.08), rgba(0, 196, 167, 0.06));
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.work-promo__viewport {
+  position: relative;
+}
+
+.work-promo-slide {
+  display: none;
+  animation: workPromoFade 0.35s ease;
+}
+
+.work-promo-slide.is-active {
+  display: block;
+}
+
+@keyframes workPromoFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.work-promo-card {
+  display: grid;
+  grid-template-columns: 204px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  padding: 16px 22px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.work-promo-card__media {
+  width: 204px;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0d111a;
+  flex-shrink: 0;
+}
+
+.work-promo-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.work-promo-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.work-promo-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.work-promo-card__badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--primary-text-on-soft, var(--primary));
+  text-transform: uppercase;
+}
+
+.work-promo-card__lock {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.work-promo-card__lock.is-locked {
+  background: var(--surface-alt, rgba(128, 128, 128, 0.14));
+  color: var(--ink-muted);
+}
+
+.work-promo-card__lock.is-open {
+  background: rgba(16, 185, 129, 0.16);
+  color: #059669;
+}
+
+.work-promo-card__metric {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--surface, rgba(255, 255, 255, 0.65));
+  border: 1px solid var(--border);
+}
+
+.work-promo-card__title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.work-promo-card__desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.work-promo-card__action {
+  flex-shrink: 0;
+}
+
+.work-promo__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 22px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--surface, rgba(255, 255, 255, 0.35));
+}
+
+.work-promo__dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.work-promo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: var(--ink-subtle);
+  opacity: 0.35;
+  cursor: pointer;
+  transition: width 0.22s ease, opacity 0.22s ease, background 0.22s ease;
+}
+
+.work-promo-dot.is-active {
+  width: 24px;
+  opacity: 1;
+  background: var(--primary);
+}
+
+.work-promo__nav {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.work-promo__btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.work-promo__btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+@media (max-width: 860px) {
+  .work-promo-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
+  .work-promo-card__media {
+    width: 100%;
+    max-width: 320px;
+  }
+}

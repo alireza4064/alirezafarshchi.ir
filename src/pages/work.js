@@ -2,16 +2,16 @@
    Work Archive Page (/en/work and /fa/work) with Category Filtering
    ========================================================================== */
 
-import { PROJECTS } from "../data/projects.js?v=20261213-1558";
-import { renderProjectCard } from "../components/project-card.js?v=20261213-1558";
-import { dirArrow } from "../components/icons.js?v=20261213-1558";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1558";
+import { PROJECTS } from "../data/projects.js?v=20261213-1602";
+import { renderProjectCard } from "../components/project-card.js?v=20261213-1602";
+import { dirArrow } from "../components/icons.js?v=20261213-1602";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1602";
 
 const CASE_STUDY_BANNERS = [
   {
     slug: "signal",
     accent: "teal",
-    cover: "/assets/project-signal.svg?v=20261213-1558",
+    cover: "/assets/project-signal.svg?v=20261213-1602",
     protected: true,
     en: {
       eyebrow: "FINTECH · 5M+ USERS",
@@ -33,7 +33,7 @@ const CASE_STUDY_BANNERS = [
   {
     slug: "iranserver",
     accent: "blue",
-    cover: "/assets/project-iranserver.svg?v=20261213-1558",
+    cover: "/assets/project-iranserver.svg?v=20261213-1602",
     protected: false,
     en: {
       eyebrow: "INFRASTRUCTURE · UX RESEARCH HUB",
@@ -55,7 +55,7 @@ const CASE_STUDY_BANNERS = [
   {
     slug: "merat-ara",
     accent: "cyan",
-    cover: "/assets/project-merat-ara.svg?v=20261213-1558",
+    cover: "/assets/project-merat-ara.svg?v=20261213-1602",
     protected: true,
     en: {
       eyebrow: "BANKING · HEURISTIC AUDIT",
@@ -77,7 +77,7 @@ const CASE_STUDY_BANNERS = [
   {
     slug: "part-crm-hr",
     accent: "indigo",
-    cover: "/assets/project-part-crm.svg?v=20261213-1558",
+    cover: "/assets/project-part-crm.svg?v=20261213-1602",
     protected: true,
     en: {
       eyebrow: "ENTERPRISE B2B · PART SOFTWARE",
@@ -99,7 +99,7 @@ const CASE_STUDY_BANNERS = [
   {
     slug: "gol-ya-pooch",
     accent: "warm",
-    cover: "/assets/project-gol-ya-pooch.svg?v=20261213-1558",
+    cover: "/assets/project-gol-ya-pooch.svg?v=20261213-1602",
     protected: true,
     en: {
       eyebrow: "MOBILE GAME · FULL FIGMA ACCESS",
@@ -122,61 +122,59 @@ const CASE_STUDY_BANNERS = [
 
 function renderCaseStudiesBannerSection(content) {
   const isFa = content.lang === "fa";
-  const cardsHtml = CASE_STUDY_BANNERS.map((item) => {
+  const total = CASE_STUDY_BANNERS.length;
+
+  const slidesHtml = CASE_STUDY_BANNERS.map((item, idx) => {
     const d = item[content.lang];
     return `
-      <a class="work-cs-banner work-cs-banner--${item.accent}" href="${d.href}">
-        <div class="work-cs-banner__media">
-          <img src="${item.cover}" alt="${d.title}" loading="lazy" decoding="async" />
-          <span class="work-cs-banner__lock ${item.protected ? "is-locked" : "is-open"}">
-            ${item.protected ? (isFa ? "🔒 نیازمند کد / تأیید" : "🔒 Protected") : (isFa ? "✦ دسترسی آزاد" : "✦ Open Access")}
-          </span>
-        </div>
-        <div class="work-cs-banner__body">
-          <div class="work-cs-banner__eyebrow">${d.eyebrow}</div>
-          <h3 class="work-cs-banner__title">${d.title}</h3>
-          <p class="work-cs-banner__desc">${d.desc}</p>
-          <div class="work-cs-banner__foot">
-            <span class="work-cs-banner__metric">${d.metric}</span>
-            <span class="work-cs-banner__cta">
+      <div class="work-promo-slide ${idx === 0 ? "is-active" : ""}" data-promo-slide="${idx}" aria-hidden="${idx === 0 ? "false" : "true"}">
+        <a class="work-promo-card" href="${d.href}">
+          <div class="work-promo-card__media">
+            <img src="${item.cover}" alt="${d.title}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async" />
+          </div>
+          <div class="work-promo-card__body">
+            <div class="work-promo-card__meta">
+              <span class="work-promo-card__badge">${isFa ? "کیس‌استادی" : "CASE STUDY"} · 0${idx + 1}/0${total}</span>
+              <span class="work-promo-card__lock ${item.protected ? "is-locked" : "is-open"}">
+                ${item.protected ? (isFa ? "🔒 نیازمند تأیید" : "🔒 Protected") : (isFa ? "✦ آزاد" : "✦ Open")}
+              </span>
+              <span class="work-promo-card__metric">${d.metric}</span>
+            </div>
+            <h2 class="work-promo-card__title">${d.title}</h2>
+            <p class="work-promo-card__desc">${d.desc}</p>
+          </div>
+          <div class="work-promo-card__action">
+            <span class="btn btn--primary btn--sm">
               <span>${d.cta}</span>
               <span aria-hidden="true">${dirArrow(content.lang)}</span>
             </span>
           </div>
-        </div>
-      </a>
+        </a>
+      </div>
     `;
   }).join("");
 
+  const dotsHtml = CASE_STUDY_BANNERS.map(
+    (item, idx) => `
+      <button
+        type="button"
+        class="work-promo-dot ${idx === 0 ? "is-active" : ""}"
+        data-promo-dot="${idx}"
+        aria-label="${item[content.lang].title}"
+      ></button>
+    `
+  ).join("");
+
   return `
-    <section class="work-cs-section" id="case-studies" aria-labelledby="work-cs-heading">
-      <div class="work-cs-head">
-        <div>
-          <div class="eyebrow" style="margin-bottom:8px;">
-            <span class="eyebrow__dot" aria-hidden="true"></span>
-            <span>${isFa ? "کیس‌استادی‌ها" : "CASE STUDIES"}</span>
-          </div>
-          <h2 class="work-cs-heading" id="work-cs-heading">
-            ${isFa ? "مطالعات موردی و گزارش‌های عمیق UX" : "Deep-Dive Case Studies & UX Audits"}
-          </h2>
-        </div>
-        <div class="work-cs-head-right">
-          <p class="work-cs-sub">
-            ${
-              isFa
-                ? "بررسی جزئیات کشف مسئله، داده‌های واقعی، ارزیابی‌های هیوریستیک و تصمیم‌های طراحی در پروژه‌های منتخب."
-                : "Explore problem discovery, behavioral data, heuristic evaluations, and key product design decisions."
-            }
-          </p>
-          <div class="work-cs-nav" dir="ltr">
-            <button type="button" class="work-cs-nav__btn" id="work-cs-prev" aria-label="Previous case study">‹</button>
-            <button type="button" class="work-cs-nav__btn" id="work-cs-next" aria-label="Next case study">›</button>
-          </div>
-        </div>
+    <section class="work-promo" id="case-studies" aria-label="${isFa ? "کیس‌استادی‌های منتخب" : "Featured Case Studies"}">
+      <div class="work-promo__viewport" id="work-promo-viewport">
+        ${slidesHtml}
       </div>
-      <div class="work-cs-carousel" id="work-cs-carousel">
-        <div class="work-cs-track" id="work-cs-track">
-          ${cardsHtml}
+      <div class="work-promo__bar">
+        <div class="work-promo__dots" role="tablist">${dotsHtml}</div>
+        <div class="work-promo__nav" dir="ltr">
+          <button type="button" class="work-promo__btn" id="work-cs-prev" aria-label="Previous case study">‹</button>
+          <button type="button" class="work-promo__btn" id="work-cs-next" aria-label="Next case study">›</button>
         </div>
       </div>
     </section>
@@ -235,72 +233,57 @@ export function renderWorkPage(content) {
 }
 
 export function initWorkPage(content) {
-  // Smooth auto-scrolling + user-scrollable Case Studies banner carousel
-  const carousel = document.getElementById("work-cs-carousel");
-  const prevBtn = document.getElementById("work-cs-prev");
-  const nextBtn = document.getElementById("work-cs-next");
-  if (carousel) {
-    let paused = false;
-    let rafId = 0;
-    let lastTs = 0;
-    const isRtl = document.documentElement.dir === "rtl";
-    const speedPxPerSec = 28; // gentle, readable drift
+  // Compact auto-rotating Case Studies promo banner with manual controls & swipe
+  const promo = document.getElementById("case-studies");
+  if (promo) {
+    const slides = Array.from(promo.querySelectorAll("[data-promo-slide]"));
+    const dots = Array.from(promo.querySelectorAll("[data-promo-dot]"));
+    const prevBtn = document.getElementById("work-cs-prev");
+    const nextBtn = document.getElementById("work-cs-next");
+    let active = 0;
+    let timer = null;
 
-    const step = (ts) => {
-      if (!lastTs) lastTs = ts;
-      const dt = Math.min(0.05, (ts - lastTs) / 1000);
-      lastTs = ts;
-      if (!paused) {
-        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
-        if (maxScroll > 4) {
-          const delta = speedPxPerSec * dt * (isRtl ? -1 : 1);
-          carousel.scrollLeft += delta;
-          if (!isRtl && carousel.scrollLeft >= maxScroll - 2) {
-            carousel.scrollLeft = 0;
-          } else if (isRtl && Math.abs(carousel.scrollLeft) >= maxScroll - 2) {
-            carousel.scrollLeft = 0;
-          }
-        }
-      }
-      rafId = requestAnimationFrame(step);
+    const show = (nextIdx) => {
+      active = (nextIdx + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const on = i === active;
+        s.classList.toggle("is-active", on);
+        s.setAttribute("aria-hidden", String(!on));
+      });
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === active));
     };
 
-    const pause = () => { paused = true; };
-    const resume = () => { paused = false; lastTs = 0; };
-    carousel.addEventListener("mouseenter", pause);
-    carousel.addEventListener("mouseleave", resume);
-    carousel.addEventListener("pointerdown", pause);
-    carousel.addEventListener("touchstart", pause, { passive: true });
-    carousel.addEventListener("focusin", pause);
-    carousel.addEventListener("focusout", resume);
-
-    // Click-and-drag scrolling on desktop
-    let isDown = false;
-    let startX = 0;
-    let startScroll = 0;
-    carousel.addEventListener("mousedown", (e) => {
-      isDown = true;
-      startX = e.pageX;
-      startScroll = carousel.scrollLeft;
-    });
-    window.addEventListener("mousemove", (e) => {
-      if (!isDown) return;
-      const dx = e.pageX - startX;
-      if (Math.abs(dx) > 5) carousel.scrollLeft = startScroll - dx;
-    });
-    window.addEventListener("mouseup", () => { isDown = false; });
-
-    const scrollByCard = (dir) => {
-      pause();
-      const card = carousel.querySelector(".work-cs-banner");
-      const dist = (card ? card.offsetWidth + 18 : 380) * dir;
-      carousel.scrollBy({ left: dist, behavior: "smooth" });
+    const stop = () => {
+      if (timer) { clearInterval(timer); timer = null; }
     };
-    prevBtn?.addEventListener("click", () => scrollByCard(-1));
-    nextBtn?.addEventListener("click", () => scrollByCard(1));
+    const start = () => {
+      stop();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      timer = setInterval(() => show(active + 1), 4800);
+    };
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!prefersReduced) rafId = requestAnimationFrame(step);
+    prevBtn?.addEventListener("click", () => { show(active - 1); start(); });
+    nextBtn?.addEventListener("click", () => { show(active + 1); start(); });
+    dots.forEach((d, i) => d.addEventListener("click", () => { show(i); start(); }));
+
+    promo.addEventListener("mouseenter", stop);
+    promo.addEventListener("mouseleave", start);
+    promo.addEventListener("focusin", stop);
+    promo.addEventListener("focusout", start);
+
+    // Touch swipe support on mobile
+    let touchStartX = 0;
+    promo.addEventListener("touchstart", (e) => {
+      touchStartX = e.touches[0]?.clientX || 0;
+      stop();
+    }, { passive: true });
+    promo.addEventListener("touchend", (e) => {
+      const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX;
+      if (Math.abs(dx) > 40) show(active + (dx < 0 ? 1 : -1));
+      start();
+    }, { passive: true });
+
+    start();
   }
 
   const buttons = document.querySelectorAll("[data-category]");
