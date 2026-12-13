@@ -6,10 +6,10 @@
             with graceful email/Telegram fallback before Worker setup)
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261213-0932";
-import { SITE_CONFIG } from "../config.js?v=20261213-0932";
-import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261213-0932";
-import { trackEvent } from "../lib/analytics.js?v=20261213-0932";
+import { PROFILE } from "../data/content-en.js?v=20261213-0959";
+import { SITE_CONFIG } from "../config.js?v=20261213-0959";
+import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261213-0959";
+import { trackEvent } from "../lib/analytics.js?v=20261213-0959";
 
 const SESSION_KEY = "af-live-chat-session-v1";
 const HISTORY_KEY = "af-live-chat-history-v1";
