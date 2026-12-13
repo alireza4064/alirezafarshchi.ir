@@ -130,7 +130,6 @@ export default {
                   generationConfig: {
                     temperature: 0.4,
                     maxOutputTokens: 1600,
-                    thinkingConfig: { thinkingBudget: 0 },
                   },
                 }),
               }
