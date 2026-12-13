@@ -7,7 +7,7 @@ export const PROJECTS = [
   {
     slug: "iranserver",
     featured: true,
-    cover: "/assets/project-iranserver.svg?v=20261213-0959",
+    cover: "/assets/project-iranserver.svg?v=20261213-1412",
     categories: ["Product Design", "Design Systems", "B2B"],
     protectedCaseStudy: true,
     en: {
@@ -56,7 +56,7 @@ export const PROJECTS = [
   {
     slug: "made-in-iran",
     featured: true,
-    cover: "/assets/project-madeiniran.svg?v=20261213-0959",
+    cover: "/assets/project-madeiniran.svg?v=20261213-1412",
     categories: ["Design Systems", "B2B", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -103,7 +103,7 @@ export const PROJECTS = [
   {
     slug: "farano",
     featured: true,
-    cover: "/assets/project-farano.svg?v=20261213-0959",
+    cover: "/assets/project-farano.svg?v=20261213-1412",
     categories: ["GovTech", "Product Design", "AI"],
     protectedCaseStudy: true,
     en: {
@@ -342,7 +342,7 @@ export const PROJECTS = [
   {
     slug: "signal",
     featured: true,
-    cover: "/assets/project-signal.svg?v=20261213-0959",
+    cover: "/assets/project-signal.svg?v=20261213-1412",
     categories: ["Fintech", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -703,7 +703,7 @@ export const PROJECTS = [
   {
     slug: "deltafx",
     featured: false,
-    cover: "/assets/project-deltafx.svg?v=20261213-0959",
+    cover: "/assets/project-deltafx.svg?v=20261213-1412",
     categories: ["Fintech", "Product Design", "Design Systems"],
     tags: ["Trading Platforms", "Design Systems", "Fintech UX"],
     protectedCaseStudy: true,

@@ -9,14 +9,14 @@
    - Practical Contact with Subtle Mouse-Reactive Dot Field Canvas
    ========================================================================== */
 
-import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-0959";
-import { PROFILE } from "../data/content-en.js?v=20261213-0959";
-import { SITE_CONFIG } from "../config.js?v=20261213-0959";
-import { renderProjectCard } from "../components/project-card.js?v=20261213-0959";
-import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-0959";
-import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-0959";
-import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-0959";
-import { trackEvent } from "../lib/analytics.js?v=20261213-0959";
+import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-1412";
+import { PROFILE } from "../data/content-en.js?v=20261213-1412";
+import { SITE_CONFIG } from "../config.js?v=20261213-1412";
+import { renderProjectCard } from "../components/project-card.js?v=20261213-1412";
+import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-1412";
+import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-1412";
+import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-1412";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1412";
 
 /* Curated Flagship Products & Companies in Strategic Impact Order */
 const MARQUEE_BRANDS = [
@@ -161,7 +161,7 @@ export function renderHomePage(content) {
   const prefix = `/${content.lang}`;
   const isFa = content.lang === "fa";
   // Top 5 Flagship Sticky Cards + 5 Additional Flagship Showcase Cards = All 10 Crown-Jewel Projects!
-  const flagshipPrimarySlugs = ["iranserver", "signal", "farano", "made-in-iran", "deltafx"];
+  const flagshipPrimarySlugs = ["iranserver", "deltafx", "signal", "farano", "made-in-iran"];
   const flagshipSecondarySlugs = ["merat-ara", "part-design-system", "dade-negar", "freedom-park", "word-plus"];
   const flagshipPrimary = flagshipPrimarySlugs.map((s) => getProjectBySlug(s)).filter(Boolean);
   const flagshipSecondary = flagshipSecondarySlugs.map((s) => getProjectBySlug(s)).filter(Boolean);
