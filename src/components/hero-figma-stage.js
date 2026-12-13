@@ -8,31 +8,40 @@
      Comment Tool (C) with edge-aware pins, and interactive Layer selection.
    ========================================================================== */
 
-import { ICON_ARROW_UP, ICON_ARROW_UP_RIGHT, ICON_CHECK, ICON_CLOSE, ICON_RESET } from "./icons.js?v=20261213-0923";
+import { ICON_ARROW_UP, ICON_ARROW_UP_RIGHT, ICON_CHECK, ICON_CLOSE, ICON_RESET } from "./icons.js?v=20261213-0932";
+
+const ASSET_V = "20261213-0932";
 
 const FIGMA_TABS = [
   {
     id: "signal",
-    tabLabel: "Signal — Canvas",
-    fileName: "Signal — Web & Landing",
-    fileSub: "5M+ Users · 4 Frames",
-    frameLabel: "❖ Signal / Watchlist, Search & Responsive Landing",
-    image: "/assets/figma-signal.jpg?v=20261213-0923",
-    aspect: "3600 / 2100",
+    tabLabel: "Signal",
+    fileName: "Signal — Landing & Watchlist",
+    fileSub: "5M+ Users · 3 Full Pages",
+    frameLabel: "❖ Signal / Full Mobile Landing, Web Watchlist & Search",
+    image: `/assets/figma/signal/01-landing-mobile.jpg?v=${ASSET_V}`,
+    aspect: "16 / 10",
+    defaultZoom: 0.6,
     projectSlug: "signal",
-    interactiveTargets: true,
+    interactiveTargets: false,
+    rows: [
+      [
+        { id: "sig-landing", label: "01 / Signal — Mobile Landing (Full)", src: `/assets/figma/signal/01-landing-mobile.jpg?v=${ASSET_V}`, w: 360, insp: { name: "Signal / Mobile Landing", x: 0, y: 0, w: 360, h: 5611, r: 12, gap: 16, pad: 20, fillHex: "#00B59D", fillName: "signal/teal", tokenVar: "--signal-primary" } },
+        { id: "sig-watchlist", label: "02 / Signal — Web Watchlist & Chart (Full)", src: `/assets/figma/signal/02-watchlist.jpg?v=${ASSET_V}`, w: 860, insp: { name: "Signal / Web Watchlist", x: 400, y: 0, w: 1920, h: 2721, r: 12, gap: 16, pad: 20, fillHex: "#00C4A7", fillName: "signal/accent", tokenVar: "--signal-accent" } },
+        { id: "sig-search", label: "03 / Signal — Quick Symbol Search", src: `/assets/figma/signal/03-search.jpg?v=${ASSET_V}`, w: 860, insp: { name: "Signal / Quick Search", x: 1300, y: 0, w: 1920, h: 1080, r: 12, gap: 12, pad: 16, fillHex: "#1E293B", fillName: "ink/primary", tokenVar: "--ink" } },
+      ],
+    ],
     layers: [
-      { id: "layer-chart", targetId: "sig-chart", label: "❖ Frame / Web Watchlist & Chart" },
-      { id: "layer-watchlist", targetId: "sig-watchlist", label: "❖ Frame / Quick Symbol Search" },
-      { id: "layer-orderbook", targetId: "sig-orderbook", label: "❖ Frame / Responsive Landing" },
-      { id: "layer-symbol", targetId: "sig-symbol", label: "❖ Frame / News & Codal Feed" },
+      { id: "layer-sig-1", frameId: "sig-landing", label: "❖ 01 / Mobile Landing (Full)" },
+      { id: "layer-sig-2", frameId: "sig-watchlist", label: "❖ 02 / Web Watchlist & Chart" },
+      { id: "layer-sig-3", frameId: "sig-search", label: "❖ 03 / Quick Symbol Search" },
     ],
     defaultInspector: {
-      name: "Frame / Web Watchlist & Chart",
-      x: 70,
-      y: 85,
-      w: 1160,
-      h: 1320,
+      name: "Signal / Mobile Landing",
+      x: 0,
+      y: 0,
+      w: 360,
+      h: 5611,
       r: 12,
       gap: 16,
       pad: 20,
@@ -43,24 +52,39 @@ const FIGMA_TABS = [
   },
   {
     id: "iranserver",
-    tabLabel: "IranServer — 6 Pages",
-    fileName: "IranServer — Web Ecosystem",
+    tabLabel: "IranServer",
+    fileName: "IranServer — 6 Public Pages",
     fileSub: "Senior Product Designer · 6 Pages",
     frameLabel: "❖ IranServer / Home, Domain AI, Cloud, VPS & Managed Apps",
-    image: "/assets/figma-iranserver.jpg?v=20261213-0918",
-    aspect: "3600 / 1720",
+    image: `/assets/figma/iranserver/01-home.jpg?v=${ASSET_V}`,
+    aspect: "16 / 10",
+    defaultZoom: 0.55,
     projectSlug: "iranserver",
     interactiveTargets: false,
+    rows: [
+      [
+        { id: "is-home", label: "01 / Homepage & AI Domain Search", src: `/assets/figma/iranserver/01-home.jpg?v=${ASSET_V}`, w: 740, insp: { name: "IranServer / Homepage", x: 0, y: 0, w: 1440, h: 900, r: 16, gap: 16, pad: 24, fillHex: "#165EF6", fillName: "brand/primary", tokenVar: "--primary" } },
+        { id: "is-domain", label: "02 / Domain Advanced Search", src: `/assets/figma/iranserver/02-domain-search.jpg?v=${ASSET_V}`, w: 740, insp: { name: "IranServer / Domain Search", x: 780, y: 0, w: 1440, h: 900, r: 16, gap: 16, pad: 24, fillHex: "#1048C4", fillName: "brand/deep", tokenVar: "--primary-deep" } },
+        { id: "is-cloud", label: "03 / Cloud Services", src: `/assets/figma/iranserver/03-cloud.jpg?v=${ASSET_V}`, w: 740, insp: { name: "IranServer / Cloud Services", x: 1560, y: 0, w: 1440, h: 900, r: 20, gap: 20, pad: 24, fillHex: "#57C1FF", fillName: "cloud/sky", tokenVar: "--accent-sky" } },
+      ],
+      [
+        { id: "is-vps", label: "04 / Iran VPS", src: `/assets/figma/iranserver/04-vps.jpg?v=${ASSET_V}`, w: 740, insp: { name: "IranServer / Iran VPS", x: 0, y: 540, w: 1440, h: 900, r: 16, gap: 16, pad: 24, fillHex: "#165EF6", fillName: "brand/primary", tokenVar: "--primary" } },
+        { id: "is-apps", label: "05 / Managed Apps Catalog", src: `/assets/figma/iranserver/05-managedapp.jpg?v=${ASSET_V}`, w: 740, insp: { name: "IranServer / Managed Apps", x: 780, y: 540, w: 1440, h: 900, r: 16, gap: 16, pad: 24, fillHex: "#0F172A", fillName: "ink/heading", tokenVar: "--ink" } },
+        { id: "is-n8n", label: "06 / n8n Managed Hosting", src: `/assets/figma/iranserver/06-n8n.jpg?v=${ASSET_V}`, w: 740, insp: { name: "IranServer / n8n Hosting", x: 1560, y: 540, w: 1440, h: 900, r: 16, gap: 16, pad: 24, fillHex: "#165EF6", fillName: "brand/primary", tokenVar: "--primary" } },
+      ],
+    ],
     layers: [
-      { id: "is-1", label: "❖ 01 / Homepage & AI Search", inspector: { name: "01 / Homepage & AI Search", x: 70, y: 85, w: 1440, h: 900, r: 16, gap: 16, pad: 24, fillHex: "#165EF6", fillName: "brand/primary", tokenVar: "--primary" } },
-      { id: "is-2", label: "❖ 02 / Domain Advanced Search", inspector: { name: "02 / Domain Advanced Search", x: 895, y: 85, w: 1440, h: 900, r: 16, gap: 16, pad: 24, fillHex: "#1048C4", fillName: "brand/deep", tokenVar: "--primary-deep" } },
-      { id: "is-3", label: "❖ 03 / Cloud & Iran VPS", inspector: { name: "03 / Cloud & Iran VPS", x: 1720, y: 85, w: 1440, h: 900, r: 20, gap: 20, pad: 24, fillHex: "#57C1FF", fillName: "cloud/sky", tokenVar: "--accent-sky" } },
-      { id: "is-4", label: "❖ 04 / Managed Apps & n8n", inspector: { name: "04 / Managed Apps & n8n", x: 1720, y: 660, w: 1440, h: 900, r: 16, gap: 16, pad: 24, fillHex: "#0F172A", fillName: "ink/heading", tokenVar: "--ink" } },
+      { id: "is-l1", frameId: "is-home", label: "❖ 01 / Homepage & AI Search" },
+      { id: "is-l2", frameId: "is-domain", label: "❖ 02 / Domain Advanced Search" },
+      { id: "is-l3", frameId: "is-cloud", label: "❖ 03 / Cloud Services" },
+      { id: "is-l4", frameId: "is-vps", label: "❖ 04 / Iran VPS" },
+      { id: "is-l5", frameId: "is-apps", label: "❖ 05 / Managed Apps Catalog" },
+      { id: "is-l6", frameId: "is-n8n", label: "❖ 06 / n8n Managed Hosting" },
     ],
     defaultInspector: {
-      name: "01 / Homepage & AI Search",
-      x: 70,
-      y: 85,
+      name: "IranServer / Homepage",
+      x: 0,
+      y: 0,
       w: 1440,
       h: 900,
       r: 16,
@@ -73,24 +97,35 @@ const FIGMA_TABS = [
   },
   {
     id: "made-in-iran",
-    tabLabel: "Made In Iran — 5 Pages",
-    fileName: "Made In Iran — B2B Ecosystem",
+    tabLabel: "Made In Iran",
+    fileName: "Made In Iran — 5 Full Pages",
     fileSub: "26 Components · 5 Surfaces",
-    frameLabel: "❖ Made In Iran / Dashboard, Chat, Website, Supplier & Blog",
-    image: "/assets/figma-madeiniran.jpg?v=20261213-0918",
-    aspect: "3600 / 2160",
+    frameLabel: "❖ Made In Iran / Dashboard, Chat, Website, Supplier & Blog (Full)",
+    image: `/assets/figma/made-in-iran/01-dashboard.jpg?v=${ASSET_V}`,
+    aspect: "16 / 10",
+    defaultZoom: 0.55,
     projectSlug: "made-in-iran",
     interactiveTargets: false,
+    rows: [
+      [
+        { id: "mi-dash", label: "01 / Buyer Dashboard (Full)", src: `/assets/figma/made-in-iran/01-dashboard.jpg?v=${ASSET_V}`, w: 780, insp: { name: "Made In Iran / Buyer Dashboard", x: 0, y: 0, w: 1920, h: 1398, r: 16, gap: 20, pad: 24, fillHex: "#0B6E5C", fillName: "b2b/emerald", tokenVar: "--b2b-primary" } },
+        { id: "mi-chat", label: "02 / Inquiries Chat (Full)", src: `/assets/figma/made-in-iran/02-chat.jpg?v=${ASSET_V}`, w: 780, insp: { name: "Made In Iran / Inquiries Chat", x: 820, y: 0, w: 1920, h: 1080, r: 16, gap: 16, pad: 24, fillHex: "#0B6E5C", fillName: "b2b/emerald", tokenVar: "--b2b-primary" } },
+        { id: "mi-web", label: "03 / Public Marketplace (Full)", src: `/assets/figma/made-in-iran/03-website.jpg?v=${ASSET_V}`, w: 680, insp: { name: "Made In Iran / Public Website", x: 1640, y: 0, w: 1920, h: 4900, r: 14, gap: 16, pad: 24, fillHex: "#111827", fillName: "surface/dark", tokenVar: "--surface-900" } },
+        { id: "mi-comp", label: "04 / Supplier Profile (Full)", src: `/assets/figma/made-in-iran/04-company.jpg?v=${ASSET_V}`, w: 680, insp: { name: "Made In Iran / Supplier Profile", x: 2360, y: 0, w: 1920, h: 3765, r: 14, gap: 16, pad: 20, fillHex: "#0B6E5C", fillName: "b2b/emerald", tokenVar: "--b2b-primary" } },
+        { id: "mi-blog", label: "05 / Blog & Content (Full)", src: `/assets/figma/made-in-iran/05-blog.jpg?v=${ASSET_V}`, w: 680, insp: { name: "Made In Iran / Blog", x: 3080, y: 0, w: 1920, h: 2974, r: 14, gap: 16, pad: 20, fillHex: "#C93B43", fillName: "blog/crimson", tokenVar: "--danger" } },
+      ],
+    ],
     layers: [
-      { id: "mi-1", label: "❖ 01 / Buyer Dashboard", inspector: { name: "01 / Buyer Dashboard", x: 70, y: 85, w: 1920, h: 1398, r: 16, gap: 20, pad: 24, fillHex: "#0B6E5C", fillName: "b2b/emerald", tokenVar: "--b2b-primary" } },
-      { id: "mi-2", label: "❖ 02 / Inquiries Chat", inspector: { name: "02 / Inquiries Chat", x: 1310, y: 85, w: 1920, h: 1080, r: 16, gap: 16, pad: 24, fillHex: "#0B6E5C", fillName: "b2b/emerald", tokenVar: "--b2b-primary" } },
-      { id: "mi-3", label: "❖ 03 / Public Marketplace", inspector: { name: "03 / Public Marketplace", x: 70, y: 835, w: 1920, h: 4900, r: 14, gap: 16, pad: 24, fillHex: "#111827", fillName: "surface/dark", tokenVar: "--surface-900" } },
-      { id: "mi-4", label: "❖ 04 / Supplier & Blog", inspector: { name: "04 / Supplier & Blog", x: 900, y: 835, w: 1920, h: 3765, r: 14, gap: 16, pad: 20, fillHex: "#C93B43", fillName: "blog/crimson", tokenVar: "--danger" } },
+      { id: "mi-l1", frameId: "mi-dash", label: "❖ 01 / Buyer Dashboard" },
+      { id: "mi-l2", frameId: "mi-chat", label: "❖ 02 / Inquiries Chat" },
+      { id: "mi-l3", frameId: "mi-web", label: "❖ 03 / Public Marketplace" },
+      { id: "mi-l4", frameId: "mi-comp", label: "❖ 04 / Supplier Profile" },
+      { id: "mi-l5", frameId: "mi-blog", label: "❖ 05 / Blog & Content" },
     ],
     defaultInspector: {
-      name: "01 / Buyer Dashboard",
-      x: 70,
-      y: 85,
+      name: "Made In Iran / Buyer Dashboard",
+      x: 0,
+      y: 0,
       w: 1920,
       h: 1398,
       r: 16,
@@ -103,24 +138,48 @@ const FIGMA_TABS = [
   },
   {
     id: "word-plus",
-    tabLabel: "Word+ — 10 Screens",
-    fileName: "Word+ — Full Mobile Flows",
+    tabLabel: "Word+",
+    fileName: "Word+ — 16 Full Screens",
     fileSub: "Material 3 · Onboarding, Study & Books",
-    frameLabel: "❖ Word+ / Onboarding, Personalization, Flashcards & Book Request",
-    image: "/assets/figma-wordplus.jpg?v=20261213-0923",
-    aspect: "3600 / 2980",
+    frameLabel: "❖ Word+ / Onboarding, Personalization, Book Suggestion, Study & Library",
+    image: `/assets/figma/wordplus/02-onboarding-1.jpg?v=${ASSET_V}`,
+    aspect: "16 / 10",
+    defaultZoom: 0.55,
     projectSlug: "word-plus",
     interactiveTargets: false,
+    rows: [
+      [
+        { id: "wp-splash", label: "01 / Splash", src: `/assets/figma/wordplus/01-splash.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Splash", x: 0, y: 0, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+        { id: "wp-onb1", label: "02 / Onboarding — Leitner", src: `/assets/figma/wordplus/02-onboarding-1.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Onboarding 1", x: 340, y: 0, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+        { id: "wp-onb2", label: "03 / Onboarding — Cinema", src: `/assets/figma/wordplus/03-onboarding-2.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Onboarding 2", x: 680, y: 0, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+        { id: "wp-onb3", label: "04 / Onboarding — Progress", src: `/assets/figma/wordplus/04-onboarding-3.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Onboarding 3", x: 1020, y: 0, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+        { id: "wp-goal", label: "05 / Learning Goal", src: `/assets/figma/wordplus/05-goal.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Learning Goal", x: 1360, y: 0, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+        { id: "wp-bookpick", label: "06 / Book Suggestion", src: `/assets/figma/wordplus/06-book-pick.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Book Suggestion", x: 1700, y: 0, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+        { id: "wp-accent", label: "07 / Preferred Accent", src: `/assets/figma/wordplus/07-accent.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Preferred Accent", x: 2040, y: 0, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+        { id: "wp-ready", label: "08 / Personalized Ready", src: `/assets/figma/wordplus/09-ready.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Personalized Ready", x: 2380, y: 0, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+      ],
+      [
+        { id: "wp-home", label: "09 / Dual Study Home", src: `/assets/figma/wordplus/10-home.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Study Home", x: 0, y: 740, w: 360, h: 879, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+        { id: "wp-flash", label: "10 / Video Flashcard", src: `/assets/figma/wordplus/11-flashcard.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Video Flashcard", x: 340, y: 740, w: 360, h: 810, r: 24, gap: 12, pad: 16, fillHex: "#1E293B", fillName: "m3/media", tokenVar: "--surface-900" } },
+        { id: "wp-review", label: "11 / Review Result", src: `/assets/figma/wordplus/12-review.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Review Result", x: 680, y: 740, w: 360, h: 780, r: 24, gap: 12, pad: 20, fillHex: "#27AE60", fillName: "m3/success", tokenVar: "--success" } },
+        { id: "wp-lib", label: "12 / Library & Request Book", src: `/assets/figma/wordplus/13-library.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Library", x: 1020, y: 740, w: 360, h: 1012, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+        { id: "wp-req", label: "13 / Book Request Sheet", src: `/assets/figma/wordplus/14-request-book.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Book Request", x: 1360, y: 740, w: 360, h: 770, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+        { id: "wp-rem", label: "14 / Daily Reminder", src: `/assets/figma/wordplus/08-reminder.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Reminder", x: 1700, y: 740, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+        { id: "wp-pay", label: "15 / Premium Paywall", src: `/assets/figma/wordplus/15-paywall.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Paywall", x: 2040, y: 740, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+        { id: "wp-set", label: "16 / Settings & Goal", src: `/assets/figma/wordplus/16-settings.jpg?v=${ASSET_V}`, w: 300, insp: { name: "Word+ / Settings", x: 2380, y: 740, w: 360, h: 1162, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+      ],
+    ],
     layers: [
-      { id: "wp-1", label: "❖ 01–02 / Onboarding Flow", inspector: { name: "01–02 / Onboarding Flow", x: 90, y: 105, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
-      { id: "wp-2", label: "❖ 03–05 / Personalization & Books", inspector: { name: "03–05 / Personalization & Books", x: 1482, y: 105, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
-      { id: "wp-3", label: "❖ 06–08 / Study, Flashcard & Review", inspector: { name: "06–08 / Study, Flashcard & Review", x: 90, y: 1545, w: 360, h: 780, r: 24, gap: 12, pad: 16, fillHex: "#27AE60", fillName: "m3/success", tokenVar: "--success" } },
-      { id: "wp-4", label: "❖ 09–10 / Library & Book Request", inspector: { name: "09–10 / Library & Book Request", x: 2178, y: 1545, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+      { id: "wp-l1", frameId: "wp-onb1", label: "❖ Onboarding Flow (01–04)" },
+      { id: "wp-l2", frameId: "wp-bookpick", label: "❖ Personalization & Books" },
+      { id: "wp-l3", frameId: "wp-home", label: "❖ Study, Flashcard & Review" },
+      { id: "wp-l4", frameId: "wp-lib", label: "❖ Library & Book Request" },
+      { id: "wp-l5", frameId: "wp-pay", label: "❖ Paywall & Settings" },
     ],
     defaultInspector: {
-      name: "01 / Dual Study Home",
-      x: 70,
-      y: 110,
+      name: "Word+ / Onboarding 1",
+      x: 340,
+      y: 0,
       w: 360,
       h: 780,
       r: 24,
@@ -133,23 +192,31 @@ const FIGMA_TABS = [
   },
   {
     id: "pulse",
-    tabLabel: "Pulse — 3 Pages",
-    fileName: "Pulse — Sports & Fitness",
-    fileSub: "Responsive Web · 3 Pages",
-    frameLabel: "❖ Pulse / Landing Hero, Blog Portal & Search Results",
-    image: "/assets/figma-pulse.jpg?v=20261213-0918",
-    aspect: "3600 / 2200",
+    tabLabel: "Pulse",
+    fileName: "Pulse — 3 Full Web Pages",
+    fileSub: "Responsive Website · Full Height",
+    frameLabel: "❖ Pulse / Landing Hero, Search Results & Full Blog Page",
+    image: `/assets/figma/pulse/01-hero.jpg?v=${ASSET_V}`,
+    aspect: "16 / 10",
+    defaultZoom: 0.55,
     projectSlug: "pulse",
     interactiveTargets: false,
+    rows: [
+      [
+        { id: "pl-hero", label: "01 / Pulse — Landing Hero (Full)", src: `/assets/figma/pulse/01-hero.jpg?v=${ASSET_V}`, w: 860, insp: { name: "Pulse / Landing Hero", x: 0, y: 0, w: 1920, h: 954, r: 16, gap: 20, pad: 24, fillHex: "#7C3AED", fillName: "pulse/violet", tokenVar: "--brand-violet" } },
+        { id: "pl-search", label: "02 / Pulse — Search Results (Full)", src: `/assets/figma/pulse/02-search.jpg?v=${ASSET_V}`, w: 860, insp: { name: "Pulse / Search Results", x: 900, y: 0, w: 1920, h: 1334, r: 16, gap: 16, pad: 24, fillHex: "#A78BFA", fillName: "pulse/lavender", tokenVar: "--accent-lavender" } },
+        { id: "pl-blog", label: "03 / Pulse — Full Blog Portal", src: `/assets/figma/pulse/03-blog.jpg?v=${ASSET_V}`, w: 780, insp: { name: "Pulse / Full Blog", x: 1800, y: 0, w: 1920, h: 4192, r: 16, gap: 20, pad: 24, fillHex: "#18181B", fillName: "surface/dark", tokenVar: "--ink" } },
+      ],
+    ],
     layers: [
-      { id: "pl-1", label: "❖ 01 / Landing Hero", inspector: { name: "01 / Landing Hero", x: 70, y: 85, w: 1920, h: 954, r: 16, gap: 20, pad: 24, fillHex: "#7C3AED", fillName: "pulse/violet", tokenVar: "--brand-violet" } },
-      { id: "pl-2", label: "❖ 02 / Blog & Articles", inspector: { name: "02 / Blog & Articles", x: 1550, y: 85, w: 1920, h: 4192, r: 16, gap: 20, pad: 24, fillHex: "#18181B", fillName: "surface/dark", tokenVar: "--ink" } },
-      { id: "pl-3", label: "❖ 03 / Search Results", inspector: { name: "03 / Search Results", x: 70, y: 860, w: 1920, h: 1334, r: 16, gap: 16, pad: 24, fillHex: "#A78BFA", fillName: "pulse/lavender", tokenVar: "--accent-lavender" } },
+      { id: "pl-l1", frameId: "pl-hero", label: "❖ 01 / Landing Hero (Full)" },
+      { id: "pl-l2", frameId: "pl-search", label: "❖ 02 / Search Results (Full)" },
+      { id: "pl-l3", frameId: "pl-blog", label: "❖ 03 / Full Blog Portal" },
     ],
     defaultInspector: {
-      name: "01 / Landing Hero",
-      x: 70,
-      y: 85,
+      name: "Pulse / Landing Hero",
+      x: 0,
+      y: 0,
       w: 1920,
       h: 954,
       r: 16,
@@ -290,6 +357,45 @@ function buildCssHtml(data) {
   ].join("\n");
 }
 
+function renderBoardFramesHtml(tab) {
+  if (!tab?.rows?.length) return "";
+  let idx = 0;
+  return tab.rows
+    .map(
+      (row) => `
+      <div class="fg-board-row">
+        ${row
+          .map((frame) => {
+            const isFirst = idx === 0;
+            idx++;
+            return `
+              <figure
+                class="fg-frame ${isFirst ? "is-selected" : ""}"
+                data-frame-id="${frame.id}"
+                style="width:${frame.w}px;"
+              >
+                <figcaption class="fg-frame__label">
+                  <span>${frame.label}</span>
+                  <span>${frame.insp.w} × ${frame.insp.h}</span>
+                </figcaption>
+                <img
+                  class="fg-frame__img"
+                  src="${frame.src}"
+                  alt="${frame.label}"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </figure>
+            `;
+          })
+          .join("")}
+      </div>
+    `
+    )
+    .join("");
+}
+
 export function renderHeroFigmaStage(lang = "en") {
   const initialTab = FIGMA_TABS[0];
   const initData = initialTab.defaultInspector;
@@ -357,7 +463,7 @@ export function renderHeroFigmaStage(lang = "en") {
       <!-- True Figma UI3 Workspace: Full-Bleed Flat #1E1E1E Canvas + Floating Rounded Islands -->
       <div class="fg-workspace">
         <!-- Full-Bleed Interactive Canvas -->
-        <div class="fg-canvas" id="figma-canvas">
+        <div class="fg-canvas is-multi-canvas" id="figma-canvas">
           <!-- Active Tool Toast Pill -->
           <div class="fg-tool-toast" id="fg-tool-toast" aria-live="polite"></div>
 
@@ -377,6 +483,9 @@ export function renderHeroFigmaStage(lang = "en") {
             </div>
 
             <div class="fg-artboard" id="fg-artboard" style="aspect-ratio:${initialTab.aspect};">
+              <div class="fg-board-frames" id="fg-board-frames">
+                ${renderBoardFramesHtml(initialTab)}
+              </div>
               <img
                 class="fg-artboard-img"
                 id="fg-artboard-img"
@@ -492,12 +601,12 @@ export function renderHeroFigmaStage(lang = "en") {
                 <span aria-hidden="true">▾</span>
               </button>
               <div class="fg-zoom-menu" id="fg-zoom-menu" role="menu" hidden>
+                <button type="button" class="fg-zoom-opt" data-zoom="0.35" role="menuitem">Zoom to 35%</button>
                 <button type="button" class="fg-zoom-opt" data-zoom="0.5" role="menuitem">Zoom to 50%</button>
                 <button type="button" class="fg-zoom-opt" data-zoom="0.75" role="menuitem">Zoom to 75%</button>
                 <button type="button" class="fg-zoom-opt is-active" data-zoom="1" role="menuitem">Zoom to 100%</button>
                 <button type="button" class="fg-zoom-opt" data-zoom="1.5" role="menuitem">Zoom to 150%</button>
                 <button type="button" class="fg-zoom-opt" data-zoom="2" role="menuitem">Zoom to 200%</button>
-                <button type="button" class="fg-zoom-opt" data-zoom="2.5" role="menuitem">Zoom to 250%</button>
                 <div class="fg-zoom-divider"></div>
                 <button type="button" class="fg-zoom-opt" id="fg-zoom-reset" role="menuitem"><span>Reset view</span> ${ICON_RESET}</button>
               </div>
@@ -586,10 +695,10 @@ export function renderHeroFigmaStage(lang = "en") {
           <!-- Quick Zoom Cycle Pill inside Bottom Dock (accessible on all viewports) -->
           <div class="fg-dock-zoom" role="group" aria-label="Zoom">
             <button type="button" class="fg-dz-btn" id="fg-zoom-out" title="Zoom Out (-)" aria-label="Zoom out">−</button>
+            <button type="button" class="fg-dz-btn" data-zoom="0.5">50%</button>
             <button type="button" class="fg-dz-btn" data-zoom="0.75">75%</button>
             <button type="button" class="fg-dz-btn is-active" data-zoom="1">100%</button>
             <button type="button" class="fg-dz-btn" data-zoom="1.5">150%</button>
-            <button type="button" class="fg-dz-btn" data-zoom="2">200%</button>
             <button type="button" class="fg-dz-btn" id="fg-zoom-in" title="Zoom In (+)" aria-label="Zoom in">+</button>
           </div>
 
@@ -843,28 +952,39 @@ export function initHeroFigmaStage() {
     });
   }
 
-  function getPanLimits() {
-    const abW = artboard?.offsetWidth || 760;
-    const abH = artboard?.offsetHeight || 460;
-    return {
-      limitX: Math.max(240, abW * zoom * 0.65),
-      limitY: Math.max(180, abH * zoom * 0.65),
-    };
+  function getPanBounds() {
+    const boardFramesEl = stage.querySelector("#fg-board-frames");
+    const cW = canvas?.clientWidth || 1000;
+    const cH = canvas?.clientHeight || 560;
+    const bW = (boardFramesEl?.scrollWidth || artboard?.offsetWidth || 1200) * zoom;
+    const bH = (boardFramesEl?.scrollHeight || artboard?.offsetHeight || 900) * zoom;
+    const padLeft = window.innerWidth > 960 ? 228 : 16;
+    const padRight = window.innerWidth > 960 ? 256 : 16;
+    const maxX = Math.max(padLeft, cW - padRight - 140);
+    const minX = Math.min(padLeft, cW - padRight - bW - 60);
+    const maxY = 48;
+    const minY = Math.min(24, cH - bH - 120);
+    return { minX, maxX, minY, maxY };
+  }
+
+  function clampPan() {
+    const { minX, maxX, minY, maxY } = getPanBounds();
+    panX = Math.max(minX, Math.min(maxX, panX));
+    panY = Math.max(minY, Math.min(maxY, panY));
   }
 
   function setZoom(nextZoom, animate = true) {
-    zoom = Math.max(0.5, Math.min(3.0, Math.round(nextZoom * 100) / 100));
-    const { limitX, limitY } = getPanLimits();
-    panX = Math.max(-limitX, Math.min(limitX, panX));
-    panY = Math.max(-limitY, Math.min(limitY, panY));
+    zoom = Math.max(0.25, Math.min(2.5, Math.round(nextZoom * 100) / 100));
+    clampPan();
     applyTransform(animate);
     closeZoomMenu();
   }
 
   function resetView() {
-    zoom = 1;
-    panX = 0;
-    panY = 0;
+    const tab = FIGMA_TABS.find((t) => t.id === activeTabId) || FIGMA_TABS[0];
+    zoom = window.innerWidth > 960 ? (tab.defaultZoom || 0.55) : 0.42;
+    panX = window.innerWidth > 960 ? 228 : 16;
+    panY = 20;
     applyTransform(true);
     closeZoomMenu();
   }
@@ -1090,6 +1210,40 @@ export function initHeroFigmaStage() {
     updateInspector({ name: target.name, ...target.inspector });
   }
 
+  function focusFrameById(frameId, shouldPan = true) {
+    const tab = FIGMA_TABS.find((t) => t.id === activeTabId);
+    const boardFramesEl = stage.querySelector("#fg-board-frames");
+    if (!tab || !boardFramesEl) return;
+
+    const allFrames = (tab.rows || []).flat();
+    const frameObj = allFrames.find((f) => f.id === frameId);
+    if (!frameObj) return;
+
+    boardFramesEl.querySelectorAll(".fg-frame").forEach((el) => {
+      el.classList.toggle("is-selected", el.getAttribute("data-frame-id") === frameId);
+    });
+
+    const layerIdx = tab.layers.findIndex((l) => l.frameId === frameId);
+    if (layerIdx >= 0) {
+      layersListEl?.querySelectorAll(".fg-layer--comp").forEach((el, i) => {
+        el.classList.toggle("is-selected", i === layerIdx);
+      });
+    }
+
+    if (frameObj.insp) updateInspector(frameObj.insp);
+
+    if (shouldPan) {
+      const frameEl = boardFramesEl.querySelector(`[data-frame-id="${frameId}"]`);
+      if (frameEl) {
+        const padLeft = window.innerWidth > 960 ? 228 : 16;
+        panX = padLeft - frameEl.offsetLeft * zoom;
+        panY = 20 - frameEl.offsetTop * zoom;
+        clampPan();
+        applyTransform(true);
+      }
+    }
+  }
+
   function selectLayerByIndex(idx) {
     const tab = FIGMA_TABS.find((t) => t.id === activeTabId);
     if (!tab || !tab.layers[idx]) return;
@@ -1097,23 +1251,26 @@ export function initHeroFigmaStage() {
     guestOverrideUntil = Date.now() + 6000;
     const layer = tab.layers[idx];
 
-    if (tab.interactiveTargets && layer.targetId) {
-      const target = DASHIFY_TARGETS.find((t) => t.id === layer.targetId);
-      if (target) selectTarget(target);
-      return;
-    }
-
     layersListEl?.querySelectorAll(".fg-layer--comp").forEach((el, i) => {
       el.classList.toggle("is-selected", i === idx);
     });
 
+    if (layer.frameId) {
+      focusFrameById(layer.frameId, true);
+      return;
+    }
+
     if (layer.inspector) {
       updateInspector(layer.inspector);
-      applyBox(selectBox, { left: 2, top: 2, width: 96, height: 96 });
-      selectBox.classList.add("is-visible");
-      if (dimPill) dimPill.textContent = `${layer.inspector.w} × ${layer.inspector.h}`;
     }
   }
+
+  // Click any frame on the canvas to select & inspect it
+  stage.querySelector("#fg-board-frames")?.addEventListener("click", (e) => {
+    const frameEl = e.target.closest("[data-frame-id]");
+    if (!frameEl) return;
+    focusFrameById(frameEl.getAttribute("data-frame-id"), false);
+  });
 
   // Interactive Layer Selection in Left Island (works for ALL tabs!)
   layersListEl?.addEventListener("click", (e) => {
@@ -1129,6 +1286,12 @@ export function initHeroFigmaStage() {
     if (!tab) return;
     activeTabId = tab.id;
     closeComposer();
+
+    const boardFramesEl = stage.querySelector("#fg-board-frames");
+    if (boardFramesEl) {
+      boardFramesEl.innerHTML = renderBoardFramesHtml(tab);
+    }
+
     resetView();
 
     stage.querySelectorAll("[data-figma-tab]").forEach((btn) => {
@@ -1347,21 +1510,20 @@ export function initHeroFigmaStage() {
   });
 
   // Initial state
-  selectTarget(DASHIFY_TARGETS[0]);
-  alirezaCursor.style.left = `${DASHIFY_TARGETS[0].cursorAim.x}%`;
-  alirezaCursor.style.top = `${DASHIFY_TARGETS[0].cursorAim.y}%`;
+  resetView();
+  updateInspector(FIGMA_TABS[0].defaultInspector);
   renderComments();
 
   let guestOverrideUntil = 0;
 
-  // Universal Panning move handler (works on BOTH mouse & touchscreens!)
+  // Universal Panning move handler (works on BOTH mouse & touchscreens across the ENTIRE full-height board!)
   canvas.addEventListener("pointermove", (e) => {
     if (!isPanning) return;
     const dx = e.clientX - panStartX;
     const dy = e.clientY - panStartY;
-    const { limitX, limitY } = getPanLimits();
-    panX = Math.max(-limitX, Math.min(limitX, panOriginX + dx));
-    panY = Math.max(-limitY, Math.min(limitY, panOriginY + dy));
+    panX = panOriginX + dx;
+    panY = panOriginY + dy;
+    clampPan();
     applyTransform(false);
   });
 

@@ -215,6 +215,112 @@
   object-fit: cover;
 }
 
+/* --- True Multi-Frame Infinite Figma Canvas (Full Uncropped High-Res Screens) --- */
+.fg-canvas.is-multi-canvas {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0;
+  background-color: #1e1e1e;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  cursor: grab;
+}
+
+.fg-canvas.is-multi-canvas.is-panning {
+  cursor: grabbing;
+}
+
+.fg-canvas.is-multi-canvas .fg-artboard-block {
+  width: max-content;
+  max-width: none;
+  max-height: none;
+  align-items: flex-start;
+  transform-origin: 0 0;
+}
+
+.fg-canvas.is-multi-canvas .fg-artboard {
+  width: max-content;
+  max-height: none;
+  aspect-ratio: auto !important;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.fg-canvas.is-multi-canvas .fg-artboard-img,
+.fg-canvas.is-multi-canvas #fg-hotspots-layer,
+.fg-canvas.is-multi-canvas .fg-select-box,
+.fg-canvas.is-multi-canvas .fg-hover-box,
+.fg-canvas.is-multi-canvas .fg-smart-guide,
+.fg-canvas.is-multi-canvas .fg-alireza-cursor {
+  display: none !important;
+}
+
+.fg-board-frames {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+  padding: 6px 24px 80px 0;
+  user-select: none;
+}
+
+.fg-board-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+}
+
+.fg-frame {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.fg-frame__label {
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #8b95a8;
+  font-weight: 500;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fg-frame.is-selected .fg-frame__label {
+  color: #7cc4fa;
+}
+
+.fg-frame__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.fg-frame:hover .fg-frame__img {
+  border-color: rgba(13, 153, 255, 0.55);
+}
+
+.fg-frame.is-selected .fg-frame__img {
+  border-color: #0d99ff;
+  box-shadow: 0 0 0 2px rgba(13, 153, 255, 0.3), 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* Make tool toast clearly legible over bright screens */
+.fg-tool-toast {
+  background: rgba(15, 18, 25, 0.96) !important;
+  color: #f4f6fb !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
 /* --- Floating UI3 Detached Rounded Islands --- */
 .fg-island {
   position: absolute;
