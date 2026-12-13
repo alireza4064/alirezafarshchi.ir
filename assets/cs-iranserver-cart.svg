@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="csiranservercartsvgBg" cx="50%" cy="40%" r="78%">
+      <stop offset="0%" stop-color="#181C3E"/>
+      <stop offset="100%" stop-color="#080A1A"/>
+    </radialGradient>
+    <pattern id="csiranservercartsvgGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="19" cy="19" r="1.2" fill="#A78BFA" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#csiranservercartsvgBg)"/>
+  <rect width="1200" height="900" fill="url(#csiranservercartsvgGrid)"/>
+  <rect x="420" y="96" width="360" height="54" rx="27" fill="#A78BFA" fill-opacity="0.16" stroke="#A78BFA" stroke-opacity="0.36" stroke-width="2"/>
+  <text x="600" y="131" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="2.5" fill="#A78BFA">IRANSERVER · FUNNEL AUDIT</text>
+  <g transform="translate(600, 390)">
+      <polygon points="-150,-95 150,-95 95,-25 -95,-25" fill="#818CF8" fill-opacity="0.85"/>
+  <polygon points="-88,-10 88,-10 52,55 -52,55" fill="#A78BFA" fill-opacity="0.85"/>
+  <rect x="-42" y="70" width="84" height="36" rx="12" fill="#34D399"/>
+  </g>
+  <text x="600" y="655" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="2" fill="#FFFFFF">CHECKOUT UX</text>
+  <text x="600" y="716" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="26" font-weight="600" letter-spacing="2" fill="#94A3B8">NIELSEN 10-HEURISTIC &amp; FUNNEL STUDY</text>
+</svg>

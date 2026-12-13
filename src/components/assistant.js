@@ -6,13 +6,13 @@
             with graceful email/Telegram fallback before Worker setup)
    ========================================================================== */
 
-import { PROFILE, CONTENT_EN } from "../data/content-en.js?v=20261213-1622";
-import { CONTENT_FA } from "../data/content-fa.js?v=20261213-1622";
-import { PROJECTS } from "../data/projects.js?v=20261213-1622";
-import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261213-1622";
-import { SITE_CONFIG } from "../config.js?v=20261213-1622";
-import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261213-1622";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1622";
+import { PROFILE, CONTENT_EN } from "../data/content-en.js?v=20261213-1630";
+import { CONTENT_FA } from "../data/content-fa.js?v=20261213-1630";
+import { PROJECTS } from "../data/projects.js?v=20261213-1630";
+import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261213-1630";
+import { SITE_CONFIG } from "../config.js?v=20261213-1630";
+import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261213-1630";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1630";
 
 const SESSION_KEY = "af-live-chat-session-v1";
 const HISTORY_KEY = "af-live-chat-history-v1";

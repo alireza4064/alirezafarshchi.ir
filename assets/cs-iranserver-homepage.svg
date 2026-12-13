@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="csiranserverhomepagesvgBg" cx="50%" cy="40%" r="78%">
+      <stop offset="0%" stop-color="#0F2248"/>
+      <stop offset="100%" stop-color="#060D1E"/>
+    </radialGradient>
+    <pattern id="csiranserverhomepagesvgGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="19" cy="19" r="1.2" fill="#38BDF8" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#csiranserverhomepagesvgBg)"/>
+  <rect width="1200" height="900" fill="url(#csiranserverhomepagesvgGrid)"/>
+  <rect x="420" y="96" width="360" height="54" rx="27" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.36" stroke-width="2"/>
+  <text x="600" y="131" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="2.5" fill="#38BDF8">IRANSERVER · GA4 &amp; CLARITY</text>
+  <g transform="translate(600, 390)">
+      <rect x="-150" y="-110" width="300" height="200" rx="26" fill="#38BDF8" fill-opacity="0.10" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="3"/>
+  <rect x="-105" y="10" width="36" height="55" rx="8" fill="#60A5FA" fill-opacity="0.55"/>
+  <rect x="-45" y="-25" width="36" height="90" rx="8" fill="#38BDF8" fill-opacity="0.75"/>
+  <rect x="15" y="-55" width="36" height="120" rx="8" fill="#22D3EE"/>
+  <rect x="75" y="-82" width="36" height="147" rx="8" fill="#34D399"/>
+  </g>
+  <text x="600" y="655" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="2" fill="#FFFFFF">+22% USERS</text>
+  <text x="600" y="716" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="26" font-weight="600" letter-spacing="2" fill="#94A3B8">HOMEPAGE UX REVIEW · -18.5PT BOUNCE</text>
+</svg>

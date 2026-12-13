@@ -8,9 +8,9 @@
    all flagship case studies, pause-on-hover, click dots, arrows & swipe.
    ========================================================================== */
 
-import { dirArrow } from "./icons.js?v=20261213-1622";
+import { dirArrow } from "./icons.js?v=20261213-1630";
 
-const ASSET_V = "20261213-1622";
+const ASSET_V = "20261213-1630";
 
 export const CASE_STUDY_SLIDES = [
   {
@@ -38,10 +38,10 @@ export const CASE_STUDY_SLIDES = [
   {
     slug: "iranserver-homepage",
     accent: "blue",
-    cover: `/assets/project-iranserver.svg?v=${ASSET_V}`,
+    cover: `/assets/cs-iranserver-homepage.svg?v=${ASSET_V}`,
     protected: false,
     en: {
-      tag: "IRANSERVER · UX RESEARCH",
+      tag: "IRANSERVER REPORT 1/4 · ANALYTICS",
       title: "Homepage Quarterly UX Performance Review",
       desc: "Quantitative GA4, Microsoft Clarity & heatmap audit of the redesigned homepage.",
       metric: "+22% Users · -18.5pt Bounce",
@@ -49,7 +49,7 @@ export const CASE_STUDY_SLIDES = [
       href: "/en/work/iranserver/research/homepage-quarterly/",
     },
     fa: {
-      tag: "ایران‌سرور · گزارش پژوهش UX",
+      tag: "گزارش ایران‌سرور ۱ از ۴ · تحلیل فصلی",
       title: "تحلیل فصلی UX صفحه اصلی IranServer",
       desc: "بررسی کمی GA4، Clarity و هیت‌مپ پس از بازطراحی صفحه اصلی.",
       metric: "۲۲٪+ کاربر · ۱۸.۵٪- نرخ پرش",
@@ -58,12 +58,34 @@ export const CASE_STUDY_SLIDES = [
     },
   },
   {
+    slug: "part-crm-hr",
+    accent: "indigo",
+    cover: `/assets/project-part-crm.svg?v=${ASSET_V}`,
+    protected: true,
+    en: {
+      tag: "CASE STUDY · UX RESEARCH",
+      title: "Part Employee Administration (Noorpeyma)",
+      desc: "4-week research with 12 members: 15 interviews, personas, card sorting & desktop UI redesign.",
+      metric: "15 Interviews · Card Sorting · 4 Weeks",
+      cta: "Read Case Study",
+      href: "/en/case-study/part-crm-hr/",
+    },
+    fa: {
+      tag: "کیس‌استادی · پژوهش UX سازمانی",
+      title: "اتوماسیون اداری و منابع انسانی پارت (نورپیما)",
+      desc: "پژوهش ۴ هفته‌ای در تیم ۱۲ نفره: ۱۵ مصاحبه، پرسونا، Card Sorting و بازطراحی داشبورد و غذا/مرخصی.",
+      metric: "۱۵ مصاحبه · Card Sorting · ۴ هفته",
+      cta: "مشاهده کیس‌استادی",
+      href: "/fa/case-study/part-crm-hr/",
+    },
+  },
+  {
     slug: "iranserver-cart",
-    accent: "blue",
-    cover: `/assets/project-iranserver.svg?v=${ASSET_V}`,
+    accent: "indigo",
+    cover: `/assets/cs-iranserver-cart.svg?v=${ASSET_V}`,
     protected: false,
     en: {
-      tag: "IRANSERVER · CHECKOUT AUDIT",
+      tag: "IRANSERVER REPORT 2/4 · CHECKOUT",
       title: "Cart & Checkout Funnel UX Evaluation",
       desc: "Nielsen 10-heuristic evaluation & GA4 funnel drop-off analysis on purchase flows.",
       metric: "Nielsen Audit · Funnel Optimization",
@@ -71,56 +93,12 @@ export const CASE_STUDY_SLIDES = [
       href: "/en/work/iranserver/research/cart-checkout/",
     },
     fa: {
-      tag: "ایران‌سرور · ممیزی سبد خرید",
+      tag: "گزارش ایران‌سرور ۲ از ۴ · سبد خرید",
       title: "ارزیابی قیف خرید و سبد خرید IranServer",
       desc: "ممیزی ۱۰ اصل نیلسن و تحلیل ریزش کاربران در فلوهای خرید و تسویه.",
       metric: "ارزیابی نیلسن · تحلیل قیف GA4",
       cta: "مشاهده گزارش",
       href: "/fa/work/iranserver/research/cart-checkout/",
-    },
-  },
-  {
-    slug: "iranserver-domain",
-    accent: "blue",
-    cover: `/assets/project-iranserver.svg?v=${ASSET_V}`,
-    protected: false,
-    en: {
-      tag: "IRANSERVER · BENCHMARK",
-      title: "Domain Registration & Search Benchmark",
-      desc: "Competitive UX benchmark across 16 global & local brands (GoDaddy, Hostinger, ParsPack).",
-      metric: "16 Brands Benchmarked",
-      cta: "Open Report",
-      href: "/en/work/iranserver/research/domain-benchmark/",
-    },
-    fa: {
-      tag: "ایران‌سرور · بنچمارک رقبا",
-      title: "بنچمارک جست‌وجو و ثبت دامنه IranServer",
-      desc: "مقایسه تجربه کاربری ۱۶ برند جهانی و داخلی در فلو جست‌وجو و خرید دامنه.",
-      metric: "بنچمارک ۱۶ برند جهانی و داخلی",
-      cta: "مشاهده گزارش",
-      href: "/fa/work/iranserver/research/domain-benchmark/",
-    },
-  },
-  {
-    slug: "iranserver-cloud",
-    accent: "blue",
-    cover: `/assets/project-iranserver.svg?v=${ASSET_V}`,
-    protected: false,
-    en: {
-      tag: "IRANSERVER · DISCOVERY",
-      title: "Cloud Services UX Discovery & IA Study",
-      desc: "Information architecture and configuration-flow study for cloud server customers.",
-      metric: "Cloud IA · Purchase Flow",
-      cta: "Open Report",
-      href: "/en/work/iranserver/research/cloud-services/",
-    },
-    fa: {
-      tag: "ایران‌سرور · دیسکاوری ابری",
-      title: "پژوهش تجربه کاربری سرویس‌های ابری IranServer",
-      desc: "تحلیل معماری اطلاعات و فلو پیکربندی و خرید سرورهای ابری.",
-      metric: "دیسکاوری فلو ابری · معماری اطلاعات",
-      cta: "مشاهده گزارش",
-      href: "/fa/work/iranserver/research/cloud-services/",
     },
   },
   {
@@ -146,25 +124,25 @@ export const CASE_STUDY_SLIDES = [
     },
   },
   {
-    slug: "part-crm-hr",
-    accent: "indigo",
-    cover: `/assets/project-part-crm.svg?v=${ASSET_V}`,
-    protected: true,
+    slug: "iranserver-domain",
+    accent: "teal",
+    cover: `/assets/cs-iranserver-domain.svg?v=${ASSET_V}`,
+    protected: false,
     en: {
-      tag: "CASE STUDY · ENTERPRISE B2B",
-      title: "Part CRM & HR Management — Enterprise UX",
-      desc: "Role-based workflows, dense data tables, and HR/CRM operations at Part Software Group.",
-      metric: "CRM & HR Flows · B2B System",
-      cta: "Read Case Study",
-      href: "/en/case-study/part-crm-hr/",
+      tag: "IRANSERVER REPORT 3/4 · BENCHMARK",
+      title: "Domain Registration & Search Benchmark",
+      desc: "Competitive UX benchmark across 16 global & local brands (GoDaddy, Hostinger, ParsPack).",
+      metric: "16 Brands Benchmarked",
+      cta: "Open Report",
+      href: "/en/work/iranserver/research/domain-benchmark/",
     },
     fa: {
-      tag: "کیس‌استادی · سازمانی B2B",
-      title: "CRM و مدیریت منابع انسانی پارت (Part CRM & HR)",
-      desc: "بازطراحی فلوهای سازمانی، نماهای نقش‌محور و جداول داده پرتراکم در گروه پارت.",
-      metric: "فلوهای CRM و HR · سیستم سازمانی",
-      cta: "مشاهده کیس‌استادی",
-      href: "/fa/case-study/part-crm-hr/",
+      tag: "گزارش ایران‌سرور ۳ از ۴ · بنچمارک دامنه",
+      title: "بنچمارک جست‌وجو و ثبت دامنه IranServer",
+      desc: "مقایسه تجربه کاربری ۱۶ برند جهانی و داخلی در فلو جست‌وجو و خرید دامنه.",
+      metric: "بنچمارک ۱۶ برند جهانی و داخلی",
+      cta: "مشاهده گزارش",
+      href: "/fa/work/iranserver/research/domain-benchmark/",
     },
   },
   {
@@ -187,6 +165,28 @@ export const CASE_STUDY_SLIDES = [
       metric: "۲۴ اسکرین کامل · نمای تمام‌صفحه فیگما",
       cta: "مشاهده کیس‌استادی",
       href: "/fa/case-study/gol-ya-pooch/",
+    },
+  },
+  {
+    slug: "iranserver-cloud",
+    accent: "blue",
+    cover: `/assets/cs-iranserver-cloud.svg?v=${ASSET_V}`,
+    protected: false,
+    en: {
+      tag: "IRANSERVER REPORT 4/4 · CLOUD IA",
+      title: "Cloud Services UX Discovery & IA Study",
+      desc: "Information architecture and configuration-flow study for cloud server customers.",
+      metric: "Cloud IA · Purchase Flow",
+      cta: "Open Report",
+      href: "/en/work/iranserver/research/cloud-services/",
+    },
+    fa: {
+      tag: "گزارش ایران‌سرور ۴ از ۴ · سرویس ابری",
+      title: "پژوهش تجربه کاربری سرویس‌های ابری IranServer",
+      desc: "تحلیل معماری اطلاعات و فلو پیکربندی و خرید سرورهای ابری.",
+      metric: "دیسکاوری فلو ابری · معماری اطلاعات",
+      cta: "مشاهده گزارش",
+      href: "/fa/work/iranserver/research/cloud-services/",
     },
   },
 ];
