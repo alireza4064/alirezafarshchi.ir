@@ -113,10 +113,10 @@ export default {
 
         const errors = [];
 
-        // Option 1: Gemini API (tries active Flash & Flash-Lite models)
+        // Option 1: Gemini API (tries active Gemini 3.x Flash models first)
         if (env.GEMINI_API_KEY) {
           const apiKey = String(env.GEMINI_API_KEY).trim();
-          const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"];
+          const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-2.5-flash"];
 
           for (const model of models) {
             const geminiRes = await fetch(
