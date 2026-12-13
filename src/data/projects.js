@@ -7,7 +7,7 @@ export const PROJECTS = [
   {
     slug: "iranserver",
     featured: true,
-    cover: "/assets/project-iranserver.svg?v=20261213-1455",
+    cover: "/assets/project-iranserver.svg?v=20261213-1500",
     categories: ["Product Design", "Design Systems", "B2B"],
     protectedCaseStudy: true,
     en: {
@@ -56,7 +56,7 @@ export const PROJECTS = [
   {
     slug: "made-in-iran",
     featured: true,
-    cover: "/assets/project-madeiniran.svg?v=20261213-1455",
+    cover: "/assets/project-madeiniran.svg?v=20261213-1500",
     categories: ["Design Systems", "B2B", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -103,7 +103,7 @@ export const PROJECTS = [
   {
     slug: "farano",
     featured: true,
-    cover: "/assets/project-farano.svg?v=20261213-1455",
+    cover: "/assets/project-farano.svg?v=20261213-1500",
     categories: ["GovTech", "Product Design", "AI"],
     protectedCaseStudy: true,
     en: {
@@ -152,7 +152,7 @@ export const PROJECTS = [
   {
     slug: "word-plus",
     featured: true,
-    cover: "/assets/project-wordplus.svg?v=20261213-1455",
+    cover: "/assets/project-wordplus.svg?v=20261213-1500",
     categories: ["Product Design", "Design Systems"],
     protectedCaseStudy: true,
     liveLinks: [
@@ -207,7 +207,7 @@ export const PROJECTS = [
   {
     slug: "merat-ara",
     featured: false,
-    cover: "/assets/project-merat-ara.svg?v=20261213-1455",
+    cover: "/assets/project-merat-ara.svg?v=20261213-1500",
     categories: ["Fintech", "Design Systems", "B2B"],
     protectedCaseStudy: true,
     en: {
@@ -252,7 +252,7 @@ export const PROJECTS = [
   {
     slug: "part-design-system",
     featured: false,
-    cover: "/assets/project-part-design-system.svg?v=20261213-1455",
+    cover: "/assets/project-part-design-system.svg?v=20261213-1500",
     categories: ["Design Systems", "B2B"],
     protectedCaseStudy: true,
     en: {
@@ -299,7 +299,7 @@ export const PROJECTS = [
   {
     slug: "kanon-ghazaei",
     featured: false,
-    cover: "/assets/project-kanon-ghazaei.svg?v=20261213-1455",
+    cover: "/assets/project-kanon-ghazaei.svg?v=20261213-1500",
     categories: ["GovTech", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -342,7 +342,7 @@ export const PROJECTS = [
   {
     slug: "signal",
     featured: true,
-    cover: "/assets/project-signal.svg?v=20261213-1455",
+    cover: "/assets/project-signal.svg?v=20261213-1500",
     categories: ["Fintech", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -385,7 +385,7 @@ export const PROJECTS = [
   {
     slug: "avanegar-avasho",
     featured: false,
-    cover: "/assets/project-avanegar-avasho.svg?v=20261213-1455",
+    cover: "/assets/project-avanegar-avasho.svg?v=20261213-1500",
     categories: ["AI", "B2B", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -428,7 +428,7 @@ export const PROJECTS = [
   {
     slug: "dade-negar",
     featured: false,
-    cover: "/assets/project-dade-negar.svg?v=20261213-1455",
+    cover: "/assets/project-dade-negar.svg?v=20261213-1500",
     categories: ["B2B", "Product Design", "Design Systems"],
     protectedCaseStudy: true,
     liveLinks: [{ label: "Web App", url: "https://app.dnegar.ir/" }],
@@ -472,7 +472,7 @@ export const PROJECTS = [
   {
     slug: "val-e-asr",
     featured: false,
-    cover: "/assets/project-val-e-asr.svg?v=20261213-1455",
+    cover: "/assets/project-val-e-asr.svg?v=20261213-1500",
     categories: ["Product Design", "Design Systems"],
     protectedCaseStudy: true,
     liveLinks: [
@@ -521,7 +521,7 @@ export const PROJECTS = [
   {
     slug: "freedom-park",
     featured: false,
-    cover: "/assets/project-freedom-park.svg?v=20261213-1455",
+    cover: "/assets/project-freedom-park.svg?v=20261213-1500",
     categories: ["Product Design"],
     protectedCaseStudy: true,
     liveLinks: [
@@ -570,7 +570,7 @@ export const PROJECTS = [
   {
     slug: "khiaar",
     featured: false,
-    cover: "/assets/project-khiaar.svg?v=20261213-1455",
+    cover: "/assets/project-khiaar.svg?v=20261213-1500",
     categories: ["Product Design"],
     protectedCaseStudy: true,
     liveLinks: [
@@ -617,7 +617,7 @@ export const PROJECTS = [
   {
     slug: "pulse",
     featured: false,
-    cover: "/assets/project-pulse.svg?v=20261213-1455",
+    cover: "/assets/project-pulse.svg?v=20261213-1500",
     categories: ["Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -660,7 +660,7 @@ export const PROJECTS = [
   {
     slug: "nevise-negar",
     featured: false,
-    cover: "/assets/project-nevise-negar.svg?v=20261213-1455",
+    cover: "/assets/project-nevise-negar.svg?v=20261213-1500",
     categories: ["AI", "B2B", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -703,7 +703,7 @@ export const PROJECTS = [
   {
     slug: "deltafx",
     featured: false,
-    cover: "/assets/project-deltafx.svg?v=20261213-1455",
+    cover: "/assets/project-deltafx.svg?v=20261213-1500",
     categories: ["Fintech", "Product Design", "Design Systems"],
     tags: ["Trading Platforms", "Design Systems", "Fintech UX"],
     protectedCaseStudy: true,
@@ -712,13 +712,13 @@ export const PROJECTS = [
       domain: "Fintech · Trading & Financial Platforms",
       role: "Senior Product Designer",
       timeline: "Present",
-      scope: "Trading Experience, Client Portal & Scalable Design System",
+      scope: "Design Flows, Club Product, Client Portal & Scalable Design System",
       shortDesc:
-        "Designing high-clarity financial and trading product experiences at DeltaFX with a focus on system consistency, speed, and user trust.",
+        "Designing end-to-end user flows, the Club product, and high-clarity trading experiences at DeltaFX with a focus on system consistency, speed, and user trust.",
       problem:
         "Financial and trading platforms require clear information hierarchy, rapid decision support, and dependable multi-surface consistency under real-time market conditions.",
       contributions: [
-        "Leading product design initiatives across core client-facing workflows and platform interfaces.",
+        "Leading end-to-end design flows and product UX for the DeltaFX Club product alongside core client-facing platform workflows.",
         "Strengthening component architecture, token structure, and cross-functional design-engineering alignment.",
         "Detailed case study documentation and visual artifacts are currently being prepared.",
       ],
@@ -731,13 +731,13 @@ export const PROJECTS = [
       domain: "فینتک · پلتفرم‌های معاملاتی و مالی",
       role: "طراح ارشد محصول",
       timeline: "اکنون",
-      scope: "تجربه معاملاتی، پنل کاربری و دیزاین سیستم مقیاس‌پذیر",
+      scope: "دیزاین فلو، محصول Club، پنل کاربری و دیزاین سیستم مقیاس‌پذیر",
       shortDesc:
-        "طراحی تجربه‌های شفاف مالی و معاملاتی در DeltaFX با تمرکز بر انسجام سیستمی، سرعت تصمیم‌گیری و اعتماد کاربر.",
+        "طراحی فلوهای کلیدی، محصول Club و تجربه‌های شفاف مالی و معاملاتی در DeltaFX با تمرکز بر انسجام سیستمی، سرعت تصمیم‌گیری و اعتماد کاربر.",
       problem:
         "پلتفرم‌های مالی و معاملاتی به سلسله‌مراتب اطلاعاتی دقیق، سرعت بالا در تعامل و یکپارچگی کامل در همه بخش‌های محصول نیاز دارند.",
       contributions: [
-        "هدایت طراحی محصول در فلوهای کلیدی کاربران و رابط‌های پلتفرم.",
+        "طراحی محصول و فلوهای سرتاسری محصول Club در کنار هدایت دیزاین فلوهای کلیدی کاربران و رابط‌های پلتفرم.",
         "تقویت معماری کامپوننت‌ها، دیزاین توکن‌ها و هم‌راستایی تیم طراحی و فنی.",
         "مستندسازی کامل کیس‌استادی و جزئیات بصری در حال تکمیل است.",
       ],
@@ -749,7 +749,7 @@ export const PROJECTS = [
   {
     slug: "bejatoo",
     featured: false,
-    cover: "/assets/project-bejatoo.svg?v=20261213-1455",
+    cover: "/assets/project-bejatoo.svg?v=20261213-1500",
     categories: ["Product Design", "Consumer"],
     tags: ["Marketplace", "Freelance", "UX/UI"],
     protectedCaseStudy: true,
@@ -795,7 +795,7 @@ export const PROJECTS = [
   {
     slug: "accounting-software",
     featured: false,
-    cover: "/assets/project-accounting.svg?v=20261213-1455",
+    cover: "/assets/project-accounting.svg?v=20261213-1500",
     categories: ["B2B", "Product Design", "Fintech"],
     tags: ["Accounting UX", "Enterprise", "Freelance"],
     protectedCaseStudy: true,

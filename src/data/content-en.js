@@ -192,7 +192,7 @@ export const CONTENT_EN = {
         domain: "Fintech · Trading & Financial Platforms",
         location: "Remote",
         highlights: [
-          "Designing coherent trading, client-portal, and financial product experiences across complex multi-surface workflows.",
+          "Designing end-to-end product flows and the DeltaFX Club experience alongside coherent trading, client-portal, and financial workflows.",
           "Strengthening component libraries, design tokens, and cross-functional collaboration between product and engineering.",
         ],
       },
@@ -245,7 +245,7 @@ export const CONTENT_EN = {
           "Contributed to 20+ projects including Signal (5M+ users), Merat/Ara, Pulse, Avasho, Avanegar, iCup, Word+, and mobile games.",
           "Built a Figma plugin-based token workflow prior to native token support and a lightweight UIKit component library.",
           "Combined Product Designer and PM responsibilities for Word+, owning its Material 3 design system and user research.",
-          "Mentored 2 junior designers and delivered internal courses on Information Architecture and Building Design Systems.",
+          "Taught in the 2nd cohort of YoUI at Part College, mentored 2 junior designers, and delivered internal courses on Information Architecture and Building Design Systems.",
         ],
       },
     ],
@@ -261,6 +261,15 @@ export const CONTENT_EN = {
         overlapNote: "Side freelance engagement alongside full-time Senior Product Designer role at IranServer.",
         summary:
           "Designed the public-facing portal including homepage, services directory, appointment booking flow, service center locator, and responsive mobile views.",
+      },
+      {
+        company: "Hajiabadi Holding & Eco",
+        role: "Freelance Product Designer",
+        period: "Freelance Engagement",
+        domain: "Corporate Web · ERP · B2B",
+        overlapNote: "Freelance engagement across corporate landing pages and enterprise portal interfaces.",
+        summary:
+          "Designed landing pages, the ERP login page, and additional web and product screens for Hajiabadi Holding and Eco.",
       },
       {
         company: "Enterprise Accounting Software",

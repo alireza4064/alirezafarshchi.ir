@@ -9,14 +9,14 @@
    - Practical Contact with Subtle Mouse-Reactive Dot Field Canvas
    ========================================================================== */
 
-import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-1455";
-import { PROFILE } from "../data/content-en.js?v=20261213-1455";
-import { SITE_CONFIG } from "../config.js?v=20261213-1455";
-import { renderProjectCard } from "../components/project-card.js?v=20261213-1455";
-import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-1455";
-import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-1455";
-import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-1455";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1455";
+import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-1500";
+import { PROFILE } from "../data/content-en.js?v=20261213-1500";
+import { SITE_CONFIG } from "../config.js?v=20261213-1500";
+import { renderProjectCard } from "../components/project-card.js?v=20261213-1500";
+import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-1500";
+import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-1500";
+import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-1500";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1500";
 
 /* Curated Flagship Products & Companies in Strategic Impact Order */
 const MARQUEE_BRANDS = [
@@ -452,7 +452,7 @@ export function renderHomePage(content) {
               aria-selected="false"
             >
               <span class="exp-nav__company">${isFa ? "فریلنسری و موازی" : "Freelance & Remote"}</span>
-              <span class="exp-nav__meta">${isFa ? "Kanon Ghazaei · حسابداری · Bejatoo" : "Kanon Ghazaei · Accounting · Bejatoo"}</span>
+              <span class="exp-nav__meta">${isFa ? "Kanon Ghazaei · هلدینگ حاجی‌آبادی و Eco · حسابداری · Bejatoo" : "Kanon Ghazaei · Hajiabadi & Eco · Accounting · Bejatoo"}</span>
             </button>
           </div>
 
