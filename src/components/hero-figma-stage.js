@@ -8,7 +8,7 @@
      Comment Tool (C) with edge-aware pins, and interactive Layer selection.
    ========================================================================== */
 
-import { ICON_ARROW_UP, ICON_ARROW_UP_RIGHT, ICON_CHECK, ICON_CLOSE, ICON_RESET } from "./icons.js?v=20261213-1500";
+import { ICON_ARROW_UP, ICON_ARROW_UP_RIGHT, ICON_CHECK, ICON_CLOSE, ICON_RESET } from "./icons.js?v=20261213-1515";
 
 const ASSET_V = "20261213-0932";
 
@@ -225,6 +225,52 @@ const FIGMA_TABS = [
       fillHex: "#7C3AED",
       fillName: "pulse/violet",
       tokenVar: "--brand-violet",
+    },
+  },
+  {
+    id: "gol-ya-pooch",
+    tabLabel: "Gol ya Pooch",
+    fileName: "Gol ya Pooch — 8 Game UI Screens",
+    fileSub: "Social Mobile Game · Full Flows (Unreleased)",
+    frameLabel: "❖ Gol ya Pooch / Main Screen, Matchmaking, Gameplay & Win/Lose",
+    image: `/assets/figma/gol-ya-pooch/01-main-screen.jpg?v=${ASSET_V}`,
+    aspect: "16 / 9",
+    defaultZoom: 0.42,
+    projectSlug: "gol-ya-pooch",
+    interactiveTargets: false,
+    rows: [
+      [
+        { id: "gyp-main", label: "01 / Main Screen", src: `/assets/figma/gol-ya-pooch/01-main-screen.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Main Screen", x: 0, y: 0, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#3E6E60", fillName: "game/teal", tokenVar: "--game-teal" } },
+        { id: "gyp-login", label: "02 / Login & Avatar Select", src: `/assets/figma/gol-ya-pooch/02-login-avatar.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Login & Avatar", x: 760, y: 0, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#E9DEC8", fillName: "game/parchment", tokenVar: "--surface-warm" } },
+        { id: "gyp-mode", label: "03 / Choose Mode (1v1 / 3v3)", src: `/assets/figma/gol-ya-pooch/03-choose-mode.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Choose Mode", x: 1520, y: 0, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#9C2F2B", fillName: "game/crimson", tokenVar: "--accent-red" } },
+        { id: "gyp-match", label: "04 / Find Competitor", src: `/assets/figma/gol-ya-pooch/04-matchmaking.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Matchmaking", x: 2280, y: 0, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#3E6E60", fillName: "game/teal", tokenVar: "--game-teal" } },
+      ],
+      [
+        { id: "gyp-play", label: "05 / Gameplay — Guesser Online", src: `/assets/figma/gol-ya-pooch/05-gameplay-online.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Gameplay Online", x: 0, y: 460, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#E9DEC8", fillName: "game/board", tokenVar: "--surface-warm" } },
+        { id: "gyp-hand", label: "06 / Gameplay — Select Hand", src: `/assets/figma/gol-ya-pooch/06-select-hand.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Select Hand", x: 760, y: 460, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#E9DEC8", fillName: "game/board", tokenVar: "--surface-warm" } },
+        { id: "gyp-win", label: "07 / Win State", src: `/assets/figma/gol-ya-pooch/07-win-state.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Win State", x: 1520, y: 460, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#3E6E60", fillName: "game/win", tokenVar: "--success" } },
+        { id: "gyp-lose", label: "08 / Lose State", src: `/assets/figma/gol-ya-pooch/08-lose-state.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Lose State", x: 2280, y: 460, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#9C2F2B", fillName: "game/lose", tokenVar: "--danger" } },
+      ],
+    ],
+    layers: [
+      { id: "gyp-l1", frameId: "gyp-main", label: "❖ 01 / Main Screen" },
+      { id: "gyp-l2", frameId: "gyp-mode", label: "❖ 03 / Choose Mode (1v1 / 3v3)" },
+      { id: "gyp-l3", frameId: "gyp-play", label: "❖ 05 / Gameplay — Guesser Online" },
+      { id: "gyp-l4", frameId: "gyp-hand", label: "❖ 06 / Gameplay — Select Hand" },
+      { id: "gyp-l5", frameId: "gyp-win", label: "❖ 07 / Win & Lose States" },
+    ],
+    defaultInspector: {
+      name: "Gol ya Pooch / Main Screen",
+      x: 0,
+      y: 0,
+      w: 1280,
+      h: 720,
+      r: 16,
+      gap: 16,
+      pad: 24,
+      fillHex: "#3E6E60",
+      fillName: "game/teal",
+      tokenVar: "--game-teal",
     },
   },
 ];

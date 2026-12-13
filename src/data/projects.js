@@ -7,7 +7,7 @@ export const PROJECTS = [
   {
     slug: "iranserver",
     featured: true,
-    cover: "/assets/project-iranserver.svg?v=20261213-1500",
+    cover: "/assets/project-iranserver.svg?v=20261213-1515",
     categories: ["Product Design", "Design Systems", "B2B"],
     protectedCaseStudy: true,
     en: {
@@ -56,7 +56,7 @@ export const PROJECTS = [
   {
     slug: "made-in-iran",
     featured: true,
-    cover: "/assets/project-madeiniran.svg?v=20261213-1500",
+    cover: "/assets/project-madeiniran.svg?v=20261213-1515",
     categories: ["Design Systems", "B2B", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -103,7 +103,7 @@ export const PROJECTS = [
   {
     slug: "farano",
     featured: true,
-    cover: "/assets/project-farano.svg?v=20261213-1500",
+    cover: "/assets/project-farano.svg?v=20261213-1515",
     categories: ["GovTech", "Product Design", "AI"],
     protectedCaseStudy: true,
     en: {
@@ -152,7 +152,7 @@ export const PROJECTS = [
   {
     slug: "word-plus",
     featured: true,
-    cover: "/assets/project-wordplus.svg?v=20261213-1500",
+    cover: "/assets/project-wordplus.svg?v=20261213-1515",
     categories: ["Product Design", "Design Systems"],
     protectedCaseStudy: true,
     liveLinks: [
@@ -207,7 +207,7 @@ export const PROJECTS = [
   {
     slug: "merat-ara",
     featured: false,
-    cover: "/assets/project-merat-ara.svg?v=20261213-1500",
+    cover: "/assets/project-merat-ara.svg?v=20261213-1515",
     categories: ["Fintech", "Design Systems", "B2B"],
     protectedCaseStudy: true,
     en: {
@@ -252,7 +252,7 @@ export const PROJECTS = [
   {
     slug: "part-design-system",
     featured: false,
-    cover: "/assets/project-part-design-system.svg?v=20261213-1500",
+    cover: "/assets/project-part-design-system.svg?v=20261213-1515",
     categories: ["Design Systems", "B2B"],
     protectedCaseStudy: true,
     en: {
@@ -299,7 +299,7 @@ export const PROJECTS = [
   {
     slug: "kanon-ghazaei",
     featured: false,
-    cover: "/assets/project-kanon-ghazaei.svg?v=20261213-1500",
+    cover: "/assets/project-kanon-ghazaei.svg?v=20261213-1515",
     categories: ["GovTech", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -342,7 +342,7 @@ export const PROJECTS = [
   {
     slug: "signal",
     featured: true,
-    cover: "/assets/project-signal.svg?v=20261213-1500",
+    cover: "/assets/project-signal.svg?v=20261213-1515",
     categories: ["Fintech", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -385,7 +385,7 @@ export const PROJECTS = [
   {
     slug: "avanegar-avasho",
     featured: false,
-    cover: "/assets/project-avanegar-avasho.svg?v=20261213-1500",
+    cover: "/assets/project-avanegar-avasho.svg?v=20261213-1515",
     categories: ["AI", "B2B", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -428,7 +428,7 @@ export const PROJECTS = [
   {
     slug: "dade-negar",
     featured: false,
-    cover: "/assets/project-dade-negar.svg?v=20261213-1500",
+    cover: "/assets/project-dade-negar.svg?v=20261213-1515",
     categories: ["B2B", "Product Design", "Design Systems"],
     protectedCaseStudy: true,
     liveLinks: [{ label: "Web App", url: "https://app.dnegar.ir/" }],
@@ -472,7 +472,7 @@ export const PROJECTS = [
   {
     slug: "val-e-asr",
     featured: false,
-    cover: "/assets/project-val-e-asr.svg?v=20261213-1500",
+    cover: "/assets/project-val-e-asr.svg?v=20261213-1515",
     categories: ["Product Design", "Design Systems"],
     protectedCaseStudy: true,
     liveLinks: [
@@ -521,7 +521,7 @@ export const PROJECTS = [
   {
     slug: "freedom-park",
     featured: false,
-    cover: "/assets/project-freedom-park.svg?v=20261213-1500",
+    cover: "/assets/project-freedom-park.svg?v=20261213-1515",
     categories: ["Product Design"],
     protectedCaseStudy: true,
     liveLinks: [
@@ -568,9 +568,55 @@ export const PROJECTS = [
     },
   },
   {
+    slug: "gol-ya-pooch",
+    featured: false,
+    cover: "/assets/project-gol-ya-pooch.svg?v=20261213-1515",
+    categories: ["Product Design"],
+    tags: ["Game UX", "Flow Design", "Mobile Game"],
+    protectedCaseStudy: true,
+    en: {
+      title: "Gol ya Pooch",
+      domain: "Social Mobile Game · Unreleased",
+      role: "Product & Game UX Designer",
+      timeline: "Game Design Project (Unreleased)",
+      scope: "Game UX Flows, Core Game Systems & Visual Collaboration",
+      shortDesc:
+        "Designed the end-to-end UX flows for Gol ya Pooch, collaborating closely with the graphic design team on visual stages and directly with the product team and game designer on core game mechanics.",
+      problem:
+        "Translating a fast-paced traditional Persian social guessing game into an engaging real-time multiplayer mobile experience required clear turn states, card/ability feedback, and seamless matchmaking flows.",
+      contributions: [
+        "Designed end-to-end player flows across login, avatar selection, mode selection, matchmaking, real-time Guesser/Holder gameplay, card actions, and win/lose states.",
+        "Collaborated closely with the graphic design team throughout the visual and art-direction stages to keep illustrated UI readable under match timers.",
+        "Worked directly with the product team and game designer to shape core game systems, role mechanics, and round progression.",
+      ],
+      outcomes: [
+        "Completed full playable flow specifications and UI screens; due to an investor decision, the game was not launched.",
+      ],
+    },
+    fa: {
+      title: "گل یا پوچ (Gol ya Pooch)",
+      domain: "بازی موبایل اجتماعی · منتشرنشده",
+      role: "طراح محصول و فلو بازی",
+      timeline: "پروژه بازی موبایل (لانچ‌نشده)",
+      scope: "دیزاین فلو بازی، سیستم بازی و همکاری بصری",
+      shortDesc:
+        "طراحی فلوهای سرتاسری بازی «گل یا پوچ»، همکاری نزدیک با تیم گرافیک در مراحل بصری و همکاری مستقیم با تیم محصول و گیم‌دیزاینر روی سیستم و مکانیک بازی.",
+      problem:
+        "تبدیل بازی سنتی و سریع «گل یا پوچ» به یک تجربه آنلاین موبایلی نیازمند طراحی شفاف نوبت‌ها، کارت‌ها، زمان‌بندی راندها و فلوهای بدون اصطکاک در لحظه بازی بود.",
+      contributions: [
+        "طراحی کامل دیزاین فلو بازی شامل ورود و انتخاب آواتار، انتخاب حالت بازی، یافتن حریف، گیم‌پلی آنلاین (حدس‌زننده و نگه‌دارنده)، اکشن کارت‌ها و صفحات برد و باخت.",
+        "همکاری نزدیک با تیم گرافیک دیزاین در مراحل بصری تا فضای تصویرسازی‌شده بازی با خوانایی و سرعت تصمیم‌گیری بازیکن هماهنگ باشد.",
+        "همکاری مستقیم با تیم محصول و گیم‌دیزاینر بازی در طراحی سیستم بازی، قوانین راندها و مکانیک‌های تعاملی.",
+      ],
+      outcomes: [
+        "طراحی کامل فلوها و صفحات بازی انجام شد، اما متأسفانه با تصمیم سرمایه‌گذار بازی لانچ نشد.",
+      ],
+    },
+  },
+  {
     slug: "khiaar",
     featured: false,
-    cover: "/assets/project-khiaar.svg?v=20261213-1500",
+    cover: "/assets/project-khiaar.svg?v=20261213-1515",
     categories: ["Product Design"],
     protectedCaseStudy: true,
     liveLinks: [
@@ -617,7 +663,7 @@ export const PROJECTS = [
   {
     slug: "pulse",
     featured: false,
-    cover: "/assets/project-pulse.svg?v=20261213-1500",
+    cover: "/assets/project-pulse.svg?v=20261213-1515",
     categories: ["Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -660,7 +706,7 @@ export const PROJECTS = [
   {
     slug: "nevise-negar",
     featured: false,
-    cover: "/assets/project-nevise-negar.svg?v=20261213-1500",
+    cover: "/assets/project-nevise-negar.svg?v=20261213-1515",
     categories: ["AI", "B2B", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -703,7 +749,7 @@ export const PROJECTS = [
   {
     slug: "deltafx",
     featured: false,
-    cover: "/assets/project-deltafx.svg?v=20261213-1500",
+    cover: "/assets/project-deltafx.svg?v=20261213-1515",
     categories: ["Fintech", "Product Design", "Design Systems"],
     tags: ["Trading Platforms", "Design Systems", "Fintech UX"],
     protectedCaseStudy: true,
@@ -749,7 +795,7 @@ export const PROJECTS = [
   {
     slug: "bejatoo",
     featured: false,
-    cover: "/assets/project-bejatoo.svg?v=20261213-1500",
+    cover: "/assets/project-bejatoo.svg?v=20261213-1515",
     categories: ["Product Design", "Consumer"],
     tags: ["Marketplace", "Freelance", "UX/UI"],
     protectedCaseStudy: true,
@@ -795,7 +841,7 @@ export const PROJECTS = [
   {
     slug: "accounting-software",
     featured: false,
-    cover: "/assets/project-accounting.svg?v=20261213-1500",
+    cover: "/assets/project-accounting.svg?v=20261213-1515",
     categories: ["B2B", "Product Design", "Fintech"],
     tags: ["Accounting UX", "Enterprise", "Freelance"],
     protectedCaseStudy: true,
