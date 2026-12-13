@@ -6,13 +6,13 @@
             with graceful email/Telegram fallback before Worker setup)
    ========================================================================== */
 
-import { PROFILE, CONTENT_EN } from "../data/content-en.js?v=20261213-1635";
-import { CONTENT_FA } from "../data/content-fa.js?v=20261213-1635";
-import { PROJECTS } from "../data/projects.js?v=20261213-1635";
-import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261213-1635";
-import { SITE_CONFIG } from "../config.js?v=20261213-1635";
-import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261213-1635";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1635";
+import { PROFILE, CONTENT_EN } from "../data/content-en.js?v=20261213-1655";
+import { CONTENT_FA } from "../data/content-fa.js?v=20261213-1655";
+import { PROJECTS } from "../data/projects.js?v=20261213-1655";
+import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261213-1655";
+import { SITE_CONFIG } from "../config.js?v=20261213-1655";
+import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261213-1655";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1655";
 
 const SESSION_KEY = "af-live-chat-session-v1";
 const HISTORY_KEY = "af-live-chat-history-v1";
@@ -53,6 +53,16 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function cleanSourceText(str) {
+  return String(str || "")
+    .replace(/<\s*(strong|b)\b[^>]*>/gi, "**")
+    .replace(/<\s*\/\s*(strong|b)\s*>/gi, "**")
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 /* --- Dynamic Live Portfolio Knowledge Indexer (RAG over live JS data) --- */
@@ -148,21 +158,23 @@ function buildLiveKnowledgeIndex() {
 
   // 2. All 4 IranServer UX Research Reports
   for (const r of IRANSERVER_REPORTS) {
-    const metricsTxt = (r.kpis || r.metrics || []).map((m) => `${m.label || m.title}: ${m.value}`).join(" | ");
+    const cleanTitle = cleanSourceText(r.title);
+    const cleanSummary = cleanSourceText(r.summary || r.subtitle || "");
+    const metricsTxt = (r.kpis || r.metrics || []).map((m) => `${cleanSourceText(m.label || m.title)}: ${cleanSourceText(m.value)}`).join(" | ");
     docs.push({
       id: `research:${r.slug}`,
       type: "research",
       slug: r.slug,
-      titleEn: `IranServer Research — ${r.titleEn || r.title}`,
-      titleFa: `گزارش پژوهش ایران‌سرور — ${r.title}`,
+      titleEn: `IranServer Research — ${cleanSourceText(r.titleEn || r.title)}`,
+      titleFa: `گزارش پژوهش ایران‌سرور — ${cleanTitle}`,
       urlEn: `/en/work/iranserver/research/${r.slug}/`,
       urlFa: `/fa/work/iranserver/research/${r.slug}/`,
       searchText: normalizeText([
-        "iranserver", "ایران سرور", "research", "پژوهش", r.slug, r.title, r.subtitle, r.summary, r.date, metricsTxt,
+        "iranserver", "ایران سرور", "research", "پژوهش", r.slug, cleanTitle, cleanSummary, r.date, metricsTxt,
         ...(r.tags || []),
       ].join(" ")),
-      summaryEn: `**${r.title}** (IranServer UX Research · ${r.date || ""}): ${r.summary || r.subtitle || ""} ${metricsTxt}`,
-      summaryFa: `**${r.title}** (پژوهش UX ایران‌سرور · ${r.date || ""}): ${r.summary || r.subtitle || ""} ${metricsTxt}`,
+      summaryEn: `**${cleanTitle}** (IranServer UX Research · ${r.date || ""}): ${cleanSummary} ${metricsTxt}`.trim(),
+      summaryFa: `**${cleanTitle}** (پژوهش UX ایران‌سرور · ${r.date || ""}): ${cleanSummary} ${metricsTxt}`.trim(),
     });
   }
 
@@ -400,13 +412,14 @@ export function renderAssistantAndChat(content) {
         </div>
 
         <form class="chat-composer" id="ai-form">
-          <input
-            type="text"
+          <textarea
             id="ai-input"
-            class="chat-composer__input"
+            class="chat-composer__input chat-composer__textarea"
+            rows="1"
+            dir="auto"
             placeholder="${isFa ? "سوالی درباره رزومه یا پروژه‌ها بپرسید..." : "Ask about experience, projects, skills..."}"
             autocomplete="off"
-          />
+          ></textarea>
           <button type="submit" class="btn btn--primary btn--sm">
             ${isFa ? "ارسال" : "Ask"}
           </button>
@@ -422,18 +435,20 @@ export function renderAssistantAndChat(content) {
             type="text"
             id="tg-name"
             class="chat-composer__input"
+            dir="auto"
             placeholder="${isFa ? "نام شما (اختیاری)" : "Your name (optional)"}"
             autocomplete="name"
           />
-          <div style="display:flex;gap:8px;width:100%;">
-            <input
-              type="text"
+          <div style="display:flex;align-items:flex-end;gap:8px;width:100%;">
+            <textarea
               id="tg-input"
-              class="chat-composer__input"
+              class="chat-composer__input chat-composer__textarea"
+              rows="1"
+              dir="auto"
               placeholder="${isFa ? "پیام خود را برای علیرضا بنویسید..." : "Write a message to Alireza..."}"
               autocomplete="off"
               required
-            />
+            ></textarea>
             <button type="submit" class="btn btn--primary btn--sm">
               ${isFa ? "ارسال" : "Send"}
             </button>
@@ -609,16 +624,40 @@ export function initAssistantAndChat(content) {
   const aiForm = document.getElementById("ai-form");
   const aiInput = document.getElementById("ai-input");
 
-  const appendAiMsg = (text, who) => {
+  const bindAutoGrow = (textarea, form) => {
+    if (!textarea) return;
+    const resize = () => {
+      textarea.style.height = "auto";
+      textarea.style.height = `${Math.min(textarea.scrollHeight, 124)}px`;
+    };
+    textarea.addEventListener("input", resize);
+    textarea.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        form?.requestSubmit();
+      }
+    });
+    textarea._resetHeight = () => {
+      textarea.style.height = "auto";
+    };
+  };
+  bindAutoGrow(aiInput, aiForm);
+
+  const appendAiMsg = (text, who, sourceTag = "") => {
     const div = document.createElement("div");
     div.className = `chat-msg chat-msg--${who}`;
-    div.innerHTML = escapeHtml(text)
+    div.setAttribute("dir", "auto");
+    const safeClean = cleanSourceText(text);
+    const bodyHtml = escapeHtml(safeClean)
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/\[([^\]]+)\]\((\/[^\s)]+)\)/g, '<a href="$2" style="color:var(--primary);font-weight:600;text-decoration:underline;">$1</a>')
       .replace(/\n\n/g, "<br/><br/>")
       .replace(/\n/g, "<br/>");
+    const tagHtml = sourceTag ? `<div class="chat-msg__source">${escapeHtml(sourceTag)}</div>` : "";
+    div.innerHTML = `${bodyHtml}${tagHtml}`;
     aiFeed.appendChild(div);
     aiFeed.scrollTop = aiFeed.scrollHeight;
+    return div;
   };
 
   const handleAiQuestion = async (question, source = "input") => {
@@ -627,12 +666,20 @@ export function initAssistantAndChat(content) {
     appendAiMsg(question, "user");
 
     // Retrieve top matching live portfolio context chunks for real grounded AI answering
-    const isFa = content.lang === "fa" || /[\u0600-\u06FF]/.test(question);
+    const qIsFa = content.lang === "fa" || /[\u0600-\u06FF]/.test(question);
     const contextChunks = retrieveTopChunks(question, 6).map((c) => ({
-      title: isFa ? c.titleFa : c.titleEn,
-      url: isFa ? c.urlFa : c.urlEn,
-      content: isFa ? c.summaryFa : c.summaryEn,
+      title: qIsFa ? c.titleFa : c.titleEn,
+      url: qIsFa ? c.urlFa : c.urlEn,
+      content: cleanSourceText(qIsFa ? c.summaryFa : c.summaryEn),
     }));
+
+    // Show thinking indicator while querying Gemini AI
+    const typingEl = document.createElement("div");
+    typingEl.className = "chat-msg chat-msg--bot chat-msg--typing";
+    typingEl.setAttribute("dir", qIsFa ? "rtl" : "ltr");
+    typingEl.innerHTML = `<span class="typing-dots"><i></i><i></i><i></i></span><span>${qIsFa ? "در حال بررسی پورتفولیو..." : "Thinking..."}</span>`;
+    aiFeed.appendChild(typingEl);
+    aiFeed.scrollTop = aiFeed.scrollHeight;
 
     // If Worker AI endpoint is configured with GEMINI_API_KEY, answer via real LLM grounded in live portfolio data
     if (SITE_CONFIG.WORKER_URL) {
@@ -640,12 +687,13 @@ export function initAssistantAndChat(content) {
         const res = await fetch(`${SITE_CONFIG.WORKER_URL.replace(/\/$/, "")}/api/ai`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question, lang: isFa ? "fa" : "en", context: contextChunks }),
+          body: JSON.stringify({ question, lang: qIsFa ? "fa" : "en", context: contextChunks }),
         });
         if (res.ok) {
           const data = await res.json();
           if (data.answer) {
-            appendAiMsg(data.answer, "bot");
+            typingEl.remove();
+            appendAiMsg(data.answer, "bot", qIsFa ? "✦ پاسخ زنده Gemini AI" : "✦ Live Gemini AI");
             return;
           }
         }
@@ -655,7 +703,12 @@ export function initAssistantAndChat(content) {
     }
 
     window.setTimeout(() => {
-      appendAiMsg(answerFromKnowledgeBase(question, content.lang), "bot");
+      typingEl.remove();
+      appendAiMsg(
+        answerFromKnowledgeBase(question, content.lang),
+        "bot",
+        qIsFa ? "⚡ پاسخ از ایندکس پورتفولیو" : "⚡ Portfolio Index"
+      );
     }, 220);
   };
 
@@ -664,6 +717,7 @@ export function initAssistantAndChat(content) {
     const q = aiInput.value.trim();
     if (!q) return;
     aiInput.value = "";
+    aiInput._resetHeight?.();
     handleAiQuestion(q);
   });
 
@@ -676,6 +730,7 @@ export function initAssistantAndChat(content) {
   const tgForm = document.getElementById("tg-form");
   const tgName = document.getElementById("tg-name");
   const tgInput = document.getElementById("tg-input");
+  bindAutoGrow(tgInput, tgForm);
   const sessionId = getOrCreateSessionId();
   let messages = loadChatHistory();
 
@@ -691,7 +746,7 @@ export function initAssistantAndChat(content) {
   const renderTgFeed = () => {
     if (!tgFeed) return;
     tgFeed.innerHTML = messages
-      .map((m) => `<div class="chat-msg chat-msg--${m.who}">${escapeHtml(m.text)}</div>`)
+      .map((m) => `<div class="chat-msg chat-msg--${m.who}" dir="auto">${escapeHtml(m.text).replace(/\n/g, "<br/>")}</div>`)
       .join("");
     tgFeed.scrollTop = tgFeed.scrollHeight;
   };
@@ -729,6 +784,7 @@ export function initAssistantAndChat(content) {
     if (!text) return;
 
     tgInput.value = "";
+    tgInput._resetHeight?.();
     messages.push({ who: "user", text });
     saveChatHistory(messages);
     renderTgFeed();

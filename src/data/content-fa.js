@@ -2,7 +2,7 @@
    Persian (Farsi) Content Module — Natural, Warm-Professional RTL Copy
    ========================================================================== */
 
-import { PROFILE } from "./content-en.js?v=20261213-1635";
+import { PROFILE } from "./content-en.js?v=20261213-1655";
 
 export const CONTENT_FA = {
   lang: "fa",

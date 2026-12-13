@@ -111,24 +111,43 @@ export default {
           `Never invent facts or metrics not present in the context. When relevant, include clickable markdown links like [Title](/path/).\n\n` +
           `PORTFOLIO CONTEXT:\n${ctxText || "General portfolio overview: Senior Product Designer with 5+ years of experience at DeltaFX, Farano, IranServer, Made In Iran, and Part Software Group."}`;
 
-        const geminiRes = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${String(env.GEMINI_API_KEY).trim()}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: systemPrompt }] },
-              contents: [{ role: "user", parts: [{ text: String(question).slice(0, 800) }] }],
-              generationConfig: { temperature: 0.4, maxOutputTokens: 450 },
-            }),
-          }
-        );
+        const apiKey = String(env.GEMINI_API_KEY).trim();
+        const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+        let lastStatus = 502;
+        let lastReason = "unknown";
 
-        if (!geminiRes.ok) return json(request, { fallback: true }, 502);
-        const data = await geminiRes.json();
-        const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        if (!answer) return json(request, { fallback: true }, 502);
-        return json(request, { answer });
+        for (const model of models) {
+          const geminiRes = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                contents: [{ role: "user", parts: [{ text: String(question).slice(0, 1200) }] }],
+                generationConfig: { temperature: 0.4, maxOutputTokens: 550 },
+              }),
+            }
+          );
+
+          if (geminiRes.ok) {
+            const data = await geminiRes.json();
+            const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            if (answer) return json(request, { answer, model });
+          } else {
+            lastStatus = geminiRes.status;
+            try {
+              const errJson = await geminiRes.json();
+              lastReason = errJson?.error?.message || `HTTP ${geminiRes.status}`;
+            } catch (_) {
+              lastReason = `HTTP ${geminiRes.status}`;
+            }
+            // If API key itself is invalid, stop retrying other models
+            if (lastStatus === 400 || lastStatus === 403) break;
+          }
+        }
+
+        return json(request, { fallback: true, debugStatus: lastStatus, debugReason: lastReason }, 502);
       } catch (_) {
         return json(request, { fallback: true }, 502);
       }

@@ -10,13 +10,13 @@
      galleries with lightbox, and Full-View Figma launcher for Gol ya Pooch.
    ========================================================================== */
 
-import { getProjectBySlug } from "../data/projects.js?v=20261213-1635";
-import { SITE_CONFIG } from "../config.js?v=20261213-1635";
-import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-1635";
-import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-1635";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1635";
+import { getProjectBySlug } from "../data/projects.js?v=20261213-1655";
+import { SITE_CONFIG } from "../config.js?v=20261213-1655";
+import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-1655";
+import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-1655";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1655";
 
-const ASSET_V = "20261213-1635";
+const ASSET_V = "20261213-1655";
 
 // SHA-256 hash of the portfolio case-study access code (no plaintext secret in JS)
 const PORTAL_ACCESS_HASH = "76a5283433fad9cdbd74ca5d21302dab8916bf7f441bbaa4ca46ac17db5edf56";
@@ -302,11 +302,13 @@ function getRichCaseStudyData(slug, lang) {
             { label: "Tools", value: "Figma · Illustrator · Notion" },
           ],
       partHrVisualBlocks: true,
-      galleryTitle: isFa ? "وایرفریم‌ها و طراحی نهایی رابط کاربری (برای بزرگ‌نمایی کلیک کنید)" : "Wireframes & Final Desktop UI Showcase (Click to Zoom)",
+      galleryTitle: isFa ? "مستندات کامل: دیاگرام‌ها، وایرفریم‌ها و طراحی نهایی رابط کاربری (برای بزرگ‌نمایی کلیک کنید)" : "Visual Artifacts: User Flow, Journey Map, Wireframes & Final Desktop UI (Click to Zoom)",
       gallery: [
-        { label: "01 / Part Employee Administration System — Overview UI", src: `/assets/case-studies/part-crm-hr/01-hero-ui.jpg?v=${ASSET_V}` },
-        { label: "02 / Wireframes & Information Architecture Flows", src: `/assets/case-studies/part-crm-hr/02-wireframes.jpg?v=${ASSET_V}` },
-        { label: "03 / Final High-Fidelity Desktop UI (Dashboard, Food & Leave)", src: `/assets/case-studies/part-crm-hr/03-final-ui.jpg?v=${ASSET_V}` },
+        { label: isFa ? "۰۱ / نمای کلی رابط کاربری سامانه اداری پارت" : "01 / Part Employee Administration System — Overview UI", src: `/assets/case-studies/part-crm-hr/01-hero-ui.jpg?v=${ASSET_V}` },
+        { label: isFa ? "۰۲ / نقشه سفر کاربر (ایمان و مریم)" : "02 / Full User Journey Maps (Iman & Maryam)", src: `/assets/case-studies/part-crm-hr/05-journey-map.jpg?v=${ASSET_V}` },
+        { label: isFa ? "۰۳ / فلو کاربری بخش مرخصی (User Flow)" : "03 / Leave Request End-to-End User Flow", src: `/assets/case-studies/part-crm-hr/04-user-flow.jpg?v=${ASSET_V}` },
+        { label: isFa ? "۰۴ / وایرفریم‌ها و چیدمان معماری اطلاعات" : "04 / Wireframes & Information Architecture Flows", src: `/assets/case-studies/part-crm-hr/02-wireframes.jpg?v=${ASSET_V}` },
+        { label: isFa ? "۰۵ / طراحی نهایی دسکتاپ (داشبورد، غذا و مرخصی)" : "05 / Final High-Fidelity Desktop UI (Dashboard, Food & Leave)", src: `/assets/case-studies/part-crm-hr/03-final-ui.jpg?v=${ASSET_V}` },
       ],
     };
   }
@@ -441,114 +443,595 @@ function renderSignalVisualBlocks(isFa) {
 }
 
 function renderPartHrVisualBlocks(isFa) {
+  const interviewQuestions = isFa
+    ? [
+        "آیا پیش از این تجربه کار با سامانه اداری دیگری داشته‌اید؟ تجربه شما چطور بود؟",
+        "کدام بخش‌های سامانه اداری برای شما بیشترین اهمیت و استفاده روزانه را دارد؟",
+        "در پیدا کردن بخش‌ها و ناوبری داخل سیستم چه چالش‌هایی داشته‌اید؟",
+        "در روزهای ابتدایی کار با سیستم (Onboarding) چه موانعی سر راهتان بود؟",
+        "چه نیازهایی دارید که سامانه فعلی هنوز پوشش نداده است؟",
+        "دوست دارید در صفحه اول داشبورد دقیقاً چه اطلاعاتی را همان لحظه ببینید؟",
+        "برای دور زدن محدودیت‌های فعلی سیستم از چه ترفند یا روش‌های شخصی (Workaround) استفاده می‌کنید؟",
+        "در استفاده از قابلیت رزرو خودکار غذا چه چالش‌هایی داشته‌اید؟",
+        "آخرین باری که از رزرو خودکار یا غذای اضافه روز استفاده کردید چه اتفاقی افتاد؟",
+        "فرایند ثبت و پیگیری درخواست مرخصی برای شما چگونه است؟",
+        "مهم‌ترین چالش‌ها یا ابهام‌های شما در بخش مرخصی (ثبت، تأیید یا قوانین) چیست؟",
+      ]
+    : [
+        "Have you used any other employee administration system before? How was your experience?",
+        "Which sections of the administration system are most important to your daily work?",
+        "Have you faced any challenges navigating or finding specific sections?",
+        "What onboarding difficulties did you experience when you first started using the system?",
+        "What unmet needs do you currently have that the system does not address?",
+        "What information do you most want to see immediately on the main Dashboard?",
+        "Do you use any personal workarounds to deal with current system limitations?",
+        "What challenges have you encountered with the automatic food reservation feature?",
+        "Walk us through your most recent experience with automatic lunch or extra-food booking.",
+        "How do you currently submit and track a leave request?",
+        "What are your biggest pain points or ambiguities in the leave module (rules, submission, approval)?",
+      ];
+
+  const insightQuotes = isFa
+    ? [
+        "قوانین و ضوابط مرخصی باید همه در یک جای مشخص و واحد در دسترس باشد.",
+        "تقویم داخل داشبورد عملاً هیچ استفاده‌ای برایم ندارد.",
+        "ترجیح می‌دهم لیست ناهار را دستی انتخاب کنم تا اینکه به رزرو خودکار اعتماد کنم.",
+        "عاشق قابلیت ثبت مرخصی فوری (Immediate Leave) هستم.",
+        "نسخه جدید بخش رزرو غذای اضافه روز نسبت به قبل بدتر و سخت‌تر شده است.",
+        "از قابلیت «مرخصی پیشنهادی» (Recommended Leave) به‌طور مرتب استفاده می‌کنم.",
+        "فرایند رزرو خودکار ناهار بیش از حد پیچیده و گنگ است.",
+        "سیستم غذای اضافه روز قبلاً خیلی بهتر و سریع‌تر کار می‌کرد.",
+      ]
+    : [
+        "Leave terms and rules should all be accessible in one single place.",
+        "I never actually use the calendar widget on the dashboard.",
+        "I prefer manually selecting my lunch list over trusting auto-reservation.",
+        "I love the immediate leave request option — it saves a lot of time.",
+        "The new extra-food reservation experience is worse than the previous version.",
+        "I regularly rely on the recommended leave feature.",
+        "The automatic lunch reservation workflow is overly complicated.",
+        "Extra food of the day used to work much better before the change.",
+      ];
+
+  const siteMapModules = isFa
+    ? [
+        { name: "قوانین و ضوابط (۷ زیرمجموعه)", items: ["قوانین مرخصی", "ضوابط ورود و خروج", "قوانین رزرو غذا", "شرایط اضافه‌کاری و کسری کار", "قوانین کارت سفید", "راهنمای فروشگاه داخلی", "قوانین اتاق جلسات و بازی"] },
+        { name: "داشبورد (۷ زیرمجموعه)", items: ["ساعت پیشنهادی ورود/خروج", "غذای امروز", "وضعیت اضافه‌کاری و کسری کار", "مانده مرخصی", "ترددهای ثبت‌نشده", "گزارش ماهانه", "اعلان‌ها و دسترسی سریع"] },
+        { name: "رزرو ناهار (۶ زیرمجموعه)", items: ["برنامه غذایی هفته", "رزرو دستی روزانه", "رزرو خودکار (Auto-Reserve)", "غذای اضافه روز", "انتقال یا لغو غذا", "ثبت بازخورد کیفیت غذا"] },
+        { name: "فروشگاه داخلی (۶ زیرمجموعه)", items: ["کاتالوگ محصولات", "سبد خرید", "مانده بدهی فروشگاه", "تاریخچه خریدها", "فاکتور ماهانه", "تنظیمات پرداخت"] },
+        { name: "اتاق بازی (۳ زیرمجموعه)", items: ["تقویم سانس‌ها", "رزرو سانس جدید", "لیست رزروهای من"] },
+        { name: "حضور و غیاب (۳ زیرمجموعه)", items: ["ثبت تردد روزانه", "ترددهای ثبت‌نشده / فراموش‌شده", "گزارش عملکرد ماهانه"] },
+        { name: "مرخصی (۳ زیرمجموعه)", items: ["ثبت درخواست مرخصی جدید", "مرخصی پیشنهادی (Recommended)", "مانده و سهمیه مرخصی"] },
+        { name: "تاریخچه درخواست غذا (۳ زیرمجموعه)", items: ["لیست سفارش‌های گذشته", "فیلتر تاریخ و وضعیت", "فاکتور و هزینه ناهار"] },
+        { name: "اطلاعات فردی (۲ زیرمجموعه)", items: ["پروفایل کارمند و سمت", "تنظیمات اعلان‌ها و حساب"] },
+        { name: "اتاق جلسات (۲ زیرمجموعه)", items: ["برنامه رزرو اتاق‌ها", "ثبت جلسه جدید"] },
+        { name: "تاریخچه مرخصی (۲ زیرمجموعه)", items: ["فهرست درخواست‌ها با فیلتر وضعیت", "دلیل تأیید / رد و جزئیات"] },
+        { name: "اموال شرکت (۱ زیرمجموعه)", items: ["لیست تجهیزات تحویلی به کارمند"] },
+      ]
+    : [
+        { name: "Terms & Conditions (7)", items: ["Leave policies", "Attendance rules", "Lunch reservation rules", "Overtime & undertime policy", "White-card rules", "Internal store terms", "Meeting & game room rules"] },
+        { name: "Dashboard (7)", items: ["Recommended entry/exit", "Today's lunch", "Overtime & undertime", "Remaining leave", "Unrecorded attendance", "Monthly report", "Notifications & quick actions"] },
+        { name: "Lunch Reservation (6)", items: ["Weekly meal plan", "Manual daily booking", "Automatic reservation", "Extra food of the day", "Transfer / cancel meal", "Food quality feedback"] },
+        { name: "Store (6)", items: ["Product catalog", "Shopping cart", "Store debit balance", "Purchase history", "Monthly invoice", "Payment settings"] },
+        { name: "Game Room (3)", items: ["Slot schedule", "Book a session", "My reservations"] },
+        { name: "Attendance (3)", items: ["Daily check-in/out log", "Unrecorded / missed entries", "Monthly summary report"] },
+        { name: "Leave (3)", items: ["Submit new leave request", "Recommended leave", "Remaining leave balance"] },
+        { name: "Lunch Request History (3)", items: ["Past orders list", "Date & status filters", "Billing & cost factor"] },
+        { name: "Personal Info (2)", items: ["Employee profile & role", "Notification & account settings"] },
+        { name: "Meeting Rooms (2)", items: ["Room availability schedule", "Book a meeting room"] },
+        { name: "Leave History (2)", items: ["Requests list with status filters", "Approval / rejection reason & details"] },
+        { name: "Company Property (1)", items: ["Assigned company equipment list"] },
+      ];
+
+  const cardSortItems = {
+    p1: [
+      { label: isFa ? "ساعت پیشنهادی ورود و خروج" : "Recommended entry/exit", pct: 73 },
+      { label: isFa ? "غذای امروز" : "Today's Lunch", pct: 61 },
+      { label: isFa ? "اضافه‌کاری (Overtime)" : "Overtime", pct: 53 },
+      { label: isFa ? "کسری کار (Undertime)" : "Undertime", pct: 53 },
+      { label: isFa ? "مانده مرخصی" : "Remaining Leave", pct: 46 },
+      { label: isFa ? "تردد ثبت‌نشده" : "Unrecorded entry/exit", pct: 40 },
+      { label: isFa ? "مرخصی استفاده‌شده" : "Used Leave", pct: 40 },
+      { label: isFa ? "مرخصی اعلام‌نشده" : "Unannounced Leave", pct: 40 },
+    ],
+    p2: [
+      { label: isFa ? "تقویم (Calendar)" : "Calendar", pct: 40 },
+      { label: isFa ? "کل مرخصی" : "Total Leave", pct: 40 },
+      { label: isFa ? "غیبت (Absence)" : "Absence", pct: 33 },
+    ],
+    p3: [
+      { label: isFa ? "میانگین ساعت ورود و خروج" : "Average entry/exit", pct: 66 },
+    ],
+    p4: [
+      { label: isFa ? "اعلان‌ها (Notification)" : "Notification", pct: 74 },
+      { label: isFa ? "مرخصی فوری (Immediate leave)" : "Immediate leave", pct: 41 },
+      { label: isFa ? "مدت زمان حضور" : "Attendance duration", pct: 40 },
+      { label: isFa ? "نمودار ماه جاری" : "Current month chart", pct: 33 },
+    ],
+  };
+
+  const userSuggestions = isFa
+    ? [
+        "نمایش غذای فردا",
+        "جلسات امروز",
+        "نوتیفیکیشن رسیدن ناهار",
+        "گزارش عملکرد ماهانه",
+        "مانده بدهی فروشگاه داخلی",
+        "برنامه هفتگی ناهار",
+        "یادآور روز آخر ماه برای سرپرستان",
+        "شمارنده تأخیرها",
+        "لینک مستقیم به قوانین مرخصی",
+        "دسترسی سریع به رزرو اتاق جلسه",
+        "نمایش وضعیت مرخصی اعضای تیم",
+      ]
+    : [
+        "Next-day lunch preview",
+        "Today's meetings & sessions",
+        "Lunch arrival notification",
+        "Monthly summary report",
+        "Internal store debit balance",
+        "Weekly lunch plan",
+        "End-of-month supervisor reminder",
+        "Late-arrival / delay counter",
+        "Direct link to leave terms",
+        "Quick meeting-room booking",
+        "Team leave visibility for leads",
+      ];
+
+  const renderBarList = (items, tone = "primary") =>
+    items
+      .map(
+        (it) => `
+      <div class="cs-bar-row">
+        <div class="cs-bar-row__head">
+          <span>${it.label}</span>
+          <strong>${it.valLabel || `${it.pct}%`}</strong>
+        </div>
+        <div class="cs-bar-track">
+          <span class="cs-bar-fill cs-bar-fill--${tone}" style="width:${Math.min(100, it.pct)}%;"></span>
+        </div>
+      </div>
+    `
+      )
+      .join("");
+
   return `
-    <!-- 1. Overview & 4 Goals -->
+    <!-- 01. Overview & 4 Core Goals -->
     <section class="overview-block cs-section">
-      <h2>${isFa ? "۰۱ · معرفی محصول و ۴ هدف اصلی بازطراحی" : "01 · Product Context & 4 Core Goals"}</h2>
-      <p style="color:var(--ink-muted);margin-bottom:18px;line-height:1.75;">
+      <h2>${isFa ? "۰۱ · معرفی محصول و ۴ هدف اصلی پروژه" : "01 · Product Overview & 4 Core Goals"}</h2>
+      <p style="color:var(--ink-muted);margin-bottom:18px;line-height:1.8;">
         ${
           isFa
-            ? "سامانه اتوماسیون اداری و منابع انسانی گروه نرم‌افزاری پارت (راه‌اندازی‌شده از سال ۱۳۹۷) برای مدیریت روزمره همکاران و مدیران شامل رزرو ناهار، ثبت ورود و خروج، درخواست مرخصی، و رزرو اتاق جلسات و اتاق بازی طراحی شده است. برای تمرکز حداکثری پژوهش، سه بخش پرکاربرد یعنی **رزرو غذا، درخواست مرخصی و داشبورد** انتخاب شدند."
-            : "Implemented in 2018 at Part Software Group, the Employee Administration System powers daily workflows for employees and managers — lunch reservations, check-in/out tracking, leave requests, and meeting/game room booking. To focus research depth, we scoped to the 3 highest-usage modules: **Food Reservation, Leave Requests, and Dashboard**."
+            ? "سامانه اتوماسیون اداری و منابع انسانی گروه نرم‌افزاری پارت از سال ۱۳۹۷ (2018) برای مدیریت فرایندهای روزمره کارمندان و مدیران راه‌اندازی شد؛ از جمله <strong>رزرو ناهار، ثبت ورود و خروج، درخواست مرخصی، و رزرو اتاق جلسات و اتاق بازی</strong>. دسترسی مستقیم به همکاران داخل سازمان این امکان را به تیم پژوهش ۱۲ نفره داد که یک پژوهش کاربری کامل و مبتنی بر رفتار واقعی اجرا کند."
+            : "Implemented in 2018 at Part Software Group, the Employee Administration System manages employees' and managers' daily workflows — including <strong>lunch reservations, check-in/out time tracking, leave requests, and meeting/game room booking</strong>. Direct access to internal employees allowed our 12-member research team to run an end-to-end, evidence-backed UX research study."
         }
       </p>
       <div class="cs-pillars">
         <div class="cs-pillar">
           <span class="cs-pillar__num">01</span>
           <h3>${isFa ? "بهینه‌سازی فلو کاربری" : "Optimizing User Flow"}</h3>
-          <p>${isFa ? "بهبود فلوهای کلیدی در بخش‌های «رزرو ناهار» و «درخواست مرخصی»." : "Streamlining end-to-end flows in the Lunch Reservation and Leave Request modules."}</p>
+          <p>${isFa ? "ساده‌سازی و بهبود فلوهای کلیدی در بخش‌های «رزرو ناهار» و «درخواست مرخصی»." : "Streamlining end-to-end user flows across Lunch Reservation and Leave Requests."}</p>
         </div>
         <div class="cs-pillar">
           <span class="cs-pillar__num">02</span>
           <h3>${isFa ? "شناسایی نقاط درد (Pain Points)" : "Identifying Pain Points"}</h3>
-          <p>${isFa ? "کشف نقاط اصطکاک و سردرگمی کاربران برای روان‌تر کردن فرایندهای اداری." : "Uncovering user frustration points to simplify daily administrative tasks."}</p>
+          <p>${isFa ? "کشف نقاط اصطکاک، خطاها و ابهام‌های روزمره کارمندان و سرپرستان در استفاده از سامانه." : "Uncovering daily friction, ambiguity, and frustration points for employees and leads."}</p>
         </div>
         <div class="cs-pillar">
           <span class="cs-pillar__num">03</span>
           <h3>${isFa ? "بهبود معماری اطلاعات (IA)" : "Improving Information Architecture"}</h3>
-          <p>${isFa ? "بازنگری چیدمان و اولویت‌بندی اطلاعات برای ارتقای کاربردپذیری کل سیستم." : "Refining dashboard & menu hierarchy to optimize scannability and usability."}</p>
+          <p>${isFa ? "بازنگری کامل ساختار منوها و اولویت‌بندی المان‌های داشبورد بر اساس مدل ذهنی کاربران." : "Restructuring navigation and dashboard widget hierarchy around real user mental models."}</p>
         </div>
         <div class="cs-pillar">
           <span class="cs-pillar__num">04</span>
-          <h3>${isFa ? "رفع باگ‌های رفتاری" : "Fixing Behavioral Bugs"}</h3>
-          <p>${isFa ? "بررسی و برطرف کردن باگ‌های عملکردی در بخش‌های حساس رزرو غذا و تردد." : "Investigating and resolving functional edge-case bugs across reservations and check-in/out."}</p>
+          <h3>${isFa ? "رفع باگ‌های رفتاری (Behavioral Bugs)" : "Fixing Behavioral Bugs"}</h3>
+          <p>${isFa ? "شناسایی و مستندسازی باگ‌های عملکردی در بخش‌های حساس رزرو غذا، فیلترها و تردد." : "Investigating and resolving functional edge-case bugs in reservations, filters, and check-in/out."}</p>
         </div>
       </div>
     </section>
 
-    <!-- 2. 3 Core Problems & Research Methods -->
+    <!-- 02. 3 Core Problems & Scope -->
     <section class="overview-block cs-section">
-      <h2>${isFa ? "۰۲ · مسائل کشف‌شده و فرایند ۵ هفته‌ای پژوهش" : "02 · Core Problems & 5-Week Research Process"}</h2>
-      <div class="cs-compare-grid" style="margin-bottom:20px;">
-        <div class="cs-compare-card is-before">
-          <span class="cs-compare-tag">${isFa ? "۳ چالش اصلی قبل از پژوهش" : "3 Core Problems Identified"}</span>
-          <ul>
-            <li><strong>${isFa ? "مستندسازی ناکافی:" : "Insufficient Documentation:"}</strong> ${isFa ? "نبود مستندات دقیق باعث کندی توسعه و تصمیم‌گیری محصول شده بود." : "Inadequate documentation hindered structured product iteration."}</li>
-            <li><strong>${isFa ? "کمبود دیتای پژوهشی:" : "Lack of Research Data:"}</strong> ${isFa ? "طراحی فیچرهای جدید بدون بازخورد سیستماتیک از کارمندان و مدیران انجام می‌شد." : "New features shipped without systematic feedback from employees and managers."}</li>
-            <li><strong>${isFa ? "باگ‌های عملکردی:" : "Functional Bugs:"}</strong> ${isFa ? "خطاهای رفتاری در بخش‌های حساس مانند رزرو غذا و ثبت ورود/خروج." : "Behavioral bugs in high-frequency flows like lunch reservations and attendance."}</li>
-          </ul>
+      <h2>${isFa ? "۰۲ · ۳ مسئله بنیادین و محدوده پژوهش (Scope)" : "02 · 3 Core Problems & Focused Research Scope"}</h2>
+      <div class="cs-pillars" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:18px;">
+        <div class="cs-pillar">
+          <span class="cs-pillar__num">01</span>
+          <h3>${isFa ? "مستندسازی ناکافی" : "Insufficient Documentation"}</h3>
+          <p>${isFa ? "نبود مستندات دقیق محصولی و فنی، تحلیل رفتار سیستم و توسعه قابلیت‌های جدید را کند و پرخطا کرده بود." : "Inadequate product documentation slowed down analysis, onboarding, and structured iteration."}</p>
         </div>
-        <div class="cs-compare-card is-after">
-          <span class="cs-compare-tag">${isFa ? "۴ متد پژوهش در ۵ هفته (Empathize → Test)" : "4 Research Methods Across 5 Weeks"}</span>
-          <ul>
-            <li><strong>${isFa ? "هفته ۱ تا ۳ — نظرسنجی (Survey):" : "Weeks 1–3 — Survey:"}</strong> ${isFa ? "آماده‌سازی، اجرا و تحلیل کمی دغدغه‌های کل شرکت." : "Preparation, rollout, and quantitative analysis across employees."}</li>
-            <li><strong>${isFa ? "هفته ۲ تا ۴ — ارزیابی هیوریستیک:" : "Weeks 2–4 — Heuristic Evaluation:"}</strong> ${isFa ? "ممیزی تخصصی صفحات کلیدی بر اساس اصول کاربردپذیری." : "Expert usability audit of core administrative screens."}</li>
-            <li><strong>${isFa ? "هفته ۱ تا ۴ — ۱۵ مصاحبه عمیق:" : "Weeks 1–4 — 15 User Interviews:"}</strong> ${isFa ? "مصاحبه با ۱۵ همکار با سابقه و سطوح دسترسی متفاوت." : "In-depth interviews across varied tenures and access roles."}</li>
-            <li><strong>${isFa ? "هفته ۳ و ۴ — Card Sorting:" : "Weeks 3–4 — Card Sorting:"}</strong> ${isFa ? "اولویت‌بندی اطلاعات داشبورد بر اساس مدل ذهنی کاربران." : "Empirical prioritization of dashboard widgets by real users."}</li>
-          </ul>
+        <div class="cs-pillar">
+          <span class="cs-pillar__num">02</span>
+          <h3>${isFa ? "کمبود دیتای پژوهشی" : "Lack of Research Data"}</h3>
+          <p>${isFa ? "تصمیم‌های قبلی بدون داده کمی و کیفی از کارمندان و مدیران گرفته شده بود و دید روشنی از رضایت کاربران وجود نداشت." : "Prior product changes lacked systematic quantitative or qualitative research data from real employees."}</p>
         </div>
+        <div class="cs-pillar">
+          <span class="cs-pillar__num">03</span>
+          <h3>${isFa ? "باگ‌های عملکردی" : "Functional Bugs"}</h3>
+          <p>${isFa ? "خطاهای مکرر در فلوهای پرتکرار روزانه مانند رزرو ناهار، رزرو خودکار و ثبت ورود و خروج." : "Recurring functional bugs in high-frequency flows including lunch reservations and check-in/out tracking."}</p>
+        </div>
+      </div>
+      <div class="cs-scope-callout">
+        <strong>${isFa ? "محدوده تمرکز پژوهش (Scope):" : "Focused Research Scope:"}</strong>
+        <span>${isFa ? "برای حفظ عمق تحلیل در بازه زمانی پروژه، تمرکز اصلی روی ۳ ماژول پرتکرار سیستم گذاشته شد: <strong>رزرو غذا (Food Reservation)</strong>، <strong>درخواست مرخصی (Leave Requests)</strong> و <strong>داشبورد (Dashboard)</strong>." : "To maximize research depth within the project window, the team focused on the 3 highest-frequency modules: <strong>Food Reservation</strong>, <strong>Leave Requests</strong>, and the <strong>Dashboard</strong>."}</span>
       </div>
     </section>
 
-    <!-- 3. User Personas -->
+    <!-- 03. 5-Week Timeline & Design Thinking Process -->
     <section class="overview-block cs-section">
-      <h2>${isFa ? "۰۳ · پرسوناهای اصلی (بر اساس ۱۵ مصاحبه)" : "03 · Research-Backed User Personas"}</h2>
-      <div class="cs-compare-grid">
-        <div class="cs-compare-card is-after">
-          <span class="cs-compare-tag">${isFa ? "پرسونای ۱ · ایمان (۳۲ ساله · لیدر تیم · ۳.۵ سال سابقه)" : "Persona 01 · Iman (Age 32 · Team Leader · 3.5 yrs)"}</span>
-          <h3>"${isFa ? "کاش قوانین و فرایندهای مربوط به مرخصی شفاف‌تر و ساده‌تر بود." : "I wish the rules and procedures related to leave were more transparent and simple."}"</h3>
-          <ul>
-            <li><strong>${isFa ? "نقاط درد:" : "Disappointments:"}</strong> ${isFa ? "نبود اطلاع‌رسانی اتمام مرخصی، پیام‌های زیاد و تکراری در RocketChat، سختی محاسبه مرخصی صبح و عصر، محدودیت تأیید مرخصی بین ساعت ۸ تا ۱۷." : "No leave-completion alerts, noisy RocketChat messages, hard to calculate combined morning/evening leave, 8–17 approval window limit."}</li>
-            <li><strong>${isFa ? "نیازها:" : "Needs:"}</strong> ${isFa ? "شفافیت وضعیت تأیید/رد مرخصی، مرجع واحد قوانین سیستم، یادآور پایان ماه برای تأیید مرخصی‌ها و افزایش سرعت فرایند تأیید." : "Transparent approval status, centralized rules reference, end-of-month approval reminders, and faster sign-off."}</li>
-          </ul>
-        </div>
-        <div class="cs-compare-card is-after">
-          <span class="cs-compare-tag">${isFa ? "پرسونای ۲ · مریم (۲۷ ساله · کارمند · ۲ سال سابقه)" : "Persona 02 · Maryam (Age 27 · Employee · 2 yrs)"}</span>
-          <h3>"${isFa ? "کاش خیالم راحت بود که هر روز در شرکت غذای باکیفیت و رزروشده دارم." : "I wish I could feel at ease that every day in the company, I have high-quality reserved food."}"</h3>
-          <ul>
-            <li><strong>${isFa ? "نقاط درد:" : "Disappointments:"}</strong> ${isFa ? "مراجعه مکرر به صفحه به خاطر عدم اطمینان از رزرو غذای امروز، شفاف نبودن فرایند رزرو خودکار، محدودیت رزرو یا انتقال غذا بعد از ساعت ۱۲." : "Repeatedly checking the page due to booking uncertainty, opaque automatic reservation rules, transfer restrictions after 12:00."}</li>
-            <li><strong>${isFa ? "نیازها:" : "Needs:"}</strong> ${isFa ? "شفافیت کامل در وضعیت رزرو خودکار، آگاهی دقیق از برنامه غذایی هفته و رزرو بدون خطا و دردسر." : "Full transparency on auto-booking status, clear weekly lunch plan visibility, and frictionless reservation."}</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Quantitative Card Sorting Matrix -->
-    <section class="overview-block cs-section">
-      <h2>${isFa ? "۰۴ · نتایج کمی Card Sorting (اولویت‌بندی داشبورد)" : "04 · Quantitative Card Sorting Results (Dashboard Priority)"}</h2>
-      <div class="cs-table-wrap">
-        <table class="cs-table">
+      <h2>${isFa ? "۰۳ · زمان‌بندی ۵ هفته‌ای پژوهش و فرایند طراحی" : "03 · 5-Week Project Timeline & Design Thinking Process"}</h2>
+      <div class="cs-table-wrap" style="margin-bottom:20px;">
+        <table class="cs-table cs-gantt">
           <thead>
             <tr>
-              <th>${isFa ? "سطح اولویت" : "Priority Tier"}</th>
-              <th>${isFa ? "ویجت‌ها و درصد توافق کاربران" : "Dashboard Elements & User Consensus"}</th>
+              <th>${isFa ? "متد / فاز" : "Method / Phase"}</th>
+              <th>${isFa ? "هفته ۱" : "Week 1"}</th>
+              <th>${isFa ? "هفته ۲" : "Week 2"}</th>
+              <th>${isFa ? "هفته ۳" : "Week 3"}</th>
+              <th>${isFa ? "هفته ۴" : "Week 4"}</th>
+              <th>${isFa ? "هفته ۵" : "Week 5"}</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><span class="cs-sev is-high">${isFa ? "اولویت اول" : "First Priority"}</span></td>
-              <td>${isFa ? "ساعت پیشنهادی ورود و خروج (۷۳٪) · غذای امروز (۶۱٪) · اضافه‌کاری (۵۳٪) · کسری کار (۵۳٪) · مانده مرخصی (۴۶٪) · تردد ثبت‌نشده (۴۰٪) · مرخصی استفاده‌شده (۴۰٪)" : "Recommended entry/exit time (73%) · Today's Lunch (61%) · Overtime (53%) · Undertime (53%) · Remaining Leave (46%) · Unrecorded entry/exit (40%) · Used Leave (40%)"}</td>
+              <td><strong>${isFa ? "نظرسنجی (Survey)" : "Survey (Porsline)"}</strong></td>
+              <td><span class="cs-gantt-pill is-prep">${isFa ? "آماده‌سازی" : "Preparation"}</span></td>
+              <td><span class="cs-gantt-pill is-run">${isFa ? "اجرا" : "Performing"}</span></td>
+              <td><span class="cs-gantt-pill is-ana">${isFa ? "تحلیل" : "Analysis"}</span></td>
+              <td></td>
+              <td></td>
             </tr>
             <tr>
-              <td><span class="cs-sev is-med">${isFa ? "اولویت دوم و سوم" : "2nd & 3rd Priority"}</span></td>
-              <td>${isFa ? "میانگین ساعت ورود و خروج (۶۶٪) · تقویم (۴۰٪) · کل مرخصی (۴۰٪) · غیبت (۳۳٪)" : "Average entry/exit time (66%) · Calendar (40%) · Total Leave (40%) · Absence (33%)"}</td>
+              <td><strong>${isFa ? "ارزیابی هیوریستیک" : "Heuristic Evaluation"}</strong></td>
+              <td></td>
+              <td><span class="cs-gantt-pill is-prep">${isFa ? "آماده‌سازی" : "Preparation"}</span></td>
+              <td><span class="cs-gantt-pill is-run">${isFa ? "اجرا" : "Performing"}</span></td>
+              <td><span class="cs-gantt-pill is-ana">${isFa ? "تحلیل" : "Analysis"}</span></td>
+              <td></td>
             </tr>
             <tr>
-              <td><strong>${isFa ? "پیشنهادهای جدید کاربران" : "Top User Suggestions"}</strong></td>
-              <td>${isFa ? "نمایش غذای فردا · جلسات امروز · نوتیفیکیشن رسیدن غذا · گزارش ماهانه · مانده بدهی فروشگاه داخلی · برنامه هفتگی ناهار · یادآور روز آخر ماه برای سرپرستان" : "Next-day lunch · Today's sessions · Lunch arrival notification · Monthly report · Store debit balance · Weekly lunch plan · Last-day-of-month supervisor reminder"}</td>
+              <td><strong>${isFa ? "مصاحبه کاربری (۱۵ نفر)" : "User Interviews (15)"}</strong></td>
+              <td><span class="cs-gantt-pill is-prep">${isFa ? "آماده‌سازی" : "Preparation"}</span></td>
+              <td><span class="cs-gantt-pill is-prep">${isFa ? "آماده‌سازی" : "Preparation"}</span></td>
+              <td><span class="cs-gantt-pill is-run">${isFa ? "اجرا" : "Performing"}</span></td>
+              <td><span class="cs-gantt-pill is-ana">${isFa ? "تحلیل" : "Analysis"}</span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>${isFa ? "مرتب‌سازی کارت (Card Sorting)" : "Card Sorting"}</strong></td>
+              <td></td>
+              <td></td>
+              <td><span class="cs-gantt-pill is-run">${isFa ? "اجرا" : "Performing"}</span></td>
+              <td><span class="cs-gantt-pill is-ana">${isFa ? "تحلیل" : "Analysis"}</span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>${isFa ? "ارائه نهایی" : "Final Presentation"}</strong></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td><span class="cs-gantt-pill is-final">${isFa ? "آماده‌سازی + روز ارائه" : "Prep + Presentation Day"}</span></td>
             </tr>
           </tbody>
         </table>
+      </div>
+      <div class="cs-process-strip" dir="ltr">
+        <div class="cs-process-step"><span>01</span><strong>Empathize</strong><small>${isFa ? "نظرسنجی، مصاحبه و هیوریستیک" : "Surveys, Interviews & Heuristics"}</small></div>
+        <div class="cs-process-step"><span>02</span><strong>Define</strong><small>${isFa ? "دیاگرام خویشاوندی، پرسونا و سفر" : "Affinity, Personas & Journey"}</small></div>
+        <div class="cs-process-step"><span>03</span><strong>Ideate</strong><small>${isFa ? "Card Sorting، سایت‌مپ و فلو" : "Card Sorting, Sitemap & Flow"}</small></div>
+        <div class="cs-process-step"><span>04</span><strong>Prototype</strong><small>${isFa ? "وایرفریم و رابط نهایی دسکتاپ" : "Wireframes & High-Fi Desktop UI"}</small></div>
+        <div class="cs-process-step"><span>05</span><strong>Test</strong><small>${isFa ? "بازخورد چرخشی و اصلاح" : "Iterative Feedback Loops"}</small></div>
+      </div>
+    </section>
+
+    <!-- 04. Quantitative Survey Results (Porsline) -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۴ · نتایج کمی نظرسنجی (Porsline — ۱۷۵ از ۲۵۲ کارمند)" : "04 · Quantitative Survey Results (Porsline — 175 / 252 Employees)"}</h2>
+      <div class="cs-kpi-grid">
+        <div class="cs-kpi-card">
+          <span class="cs-kpi-card__num">175 / 252</span>
+          <span class="cs-kpi-card__label">${isFa ? "پاسخ تکمیل‌شده (۱۷۲ تمام‌وقت · ۳ ساعتی)" : "Completed Surveys (172 Full-Time · 3 Hourly)"}</span>
+        </div>
+        <div class="cs-kpi-card">
+          <span class="cs-kpi-card__num">69% / 31%</span>
+          <span class="cs-kpi-card__label">${isFa ? "سابقه بیش از ۱ سال (۶۹٪) · ۴ تا ۱۲ ماه (۳۱٪)" : ">1 Year Tenure (69%) · 4–12 Months (31%)"}</span>
+        </div>
+        <div class="cs-kpi-card is-accent">
+          <span class="cs-kpi-card__num">7.5 / 10</span>
+          <span class="cs-kpi-card__label">${isFa ? "امتیاز کلی رضایت از سامانه اداری (۷.۵ ستاره)" : "Overall Office System Rating (7.5 / 10 Stars)"}</span>
+        </div>
+      </div>
+
+      <div class="cs-compare-grid" style="margin-top:18px;">
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "رضایت از بخش رزرو غذا" : "Food Reservation Satisfaction"}</span>
+          ${renderBarList(
+            [
+              { label: isFa ? "زیاد (High)" : "High", pct: 44 },
+              { label: isFa ? "خیلی زیاد (Very High)" : "Very High", pct: 28 },
+              { label: isFa ? "متوسط (Medium)" : "Medium", pct: 19 },
+              { label: isFa ? "استفاده نمی‌کنم" : "Don't Use", pct: 7 },
+              { label: isFa ? "کم (Low)" : "Low", pct: 1 },
+              { label: isFa ? "خیلی کم (Very Low)" : "Very Low", pct: 1 },
+            ],
+            "teal"
+          )}
+        </div>
+        <div class="cs-compare-card is-before">
+          <span class="cs-compare-tag">${isFa ? "تجربه‌های ناخوشایند در سیستم غذا (تعداد گزارش)" : "Unpleasant Experiences — Food System (Reports)"}</span>
+          ${renderBarList(
+            [
+              { label: isFa ? "رزرو غذا (بالاترین نقطه درد)" : "Food Reservation (Highest)", pct: 100, valLabel: "~120" },
+              { label: isFa ? "غذای اضافه روز" : "Extra Food of the Day", pct: 42, valLabel: "~50" },
+              { label: isFa ? "تاریخچه سفارش‌ها" : "Order History", pct: 33, valLabel: "~40" },
+              { label: isFa ? "فاکتور و صورت‌حساب" : "Factor / Billing", pct: 29, valLabel: "~35" },
+            ],
+            "warn"
+          )}
+        </div>
+      </div>
+
+      <div class="cs-compare-grid" style="margin-top:16px;">
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "رضایت از اعلان‌های تغییر/به‌روزرسانی غذا" : "Satisfaction with Food Update Notifications"}</span>
+          ${renderBarList(
+            [
+              { label: isFa ? "متوسط (Medium)" : "Medium", pct: 100, valLabel: "~125" },
+              { label: isFa ? "زیاد (High)" : "High", pct: 92, valLabel: "~115" },
+              { label: isFa ? "کم (Low)" : "Low", pct: 28, valLabel: "~35" },
+              { label: isFa ? "خیلی زیاد (Very High)" : "Very High", pct: 20, valLabel: "~25" },
+              { label: isFa ? "خیلی کم (Very Low)" : "Very Low", pct: 12, valLabel: "~15" },
+            ],
+            "primary"
+          )}
+        </div>
+        <div class="cs-compare-card is-before">
+          <span class="cs-compare-tag">${isFa ? "تجربه‌های ناخوشایند در سیستم مرخصی (تعداد گزارش)" : "Unpleasant Experiences — Leave System (Reports)"}</span>
+          ${renderBarList(
+            [
+              { label: isFa ? "هیچ‌کدام (بدون تجربه منفی)" : "Neither (No Negative Experience)", pct: 100, valLabel: "~130" },
+              { label: isFa ? "تاریخچه مرخصی (Leave History)" : "Leave History", pct: 29, valLabel: "~38" },
+              { label: isFa ? "ثبت مرخصی (Leave Registration)" : "Leave Registration", pct: 20, valLabel: "~26" },
+              { label: isFa ? "گزارش مرخصی (Leave Report)" : "Leave Report", pct: 19, valLabel: "~25" },
+              { label: isFa ? "مانده مرخصی (Leave Balance)" : "Leave Balance", pct: 11, valLabel: "~14" },
+            ],
+            "warn"
+          )}
+        </div>
+      </div>
+
+      <div class="cs-scope-callout" style="margin-top:16px;">
+        <strong>${isFa ? "پراستفاده‌ترین بخش‌های داشبورد در نظرسنجی:" : "Top Dashboard Features Used (Survey):"}</strong>
+        <span>${isFa ? "۱. ورود و خروج (Entry & Exit) · ۲. کسری کار و اضافه‌کاری (Undertime & Overtime) · ۳. وضعیت مرخصی (Leave Status) · ۴. وضعیت سفارش غذا (Food Order Status)." : "1. Entry & Exit · 2. Undertime & Overtime · 3. Leave Status · 4. Food Order Status."}</span>
+      </div>
+    </section>
+
+    <!-- 05. 15 User Interviews: 11 Questions + 8 Verbatim Quotes -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۵ · ۱۵ مصاحبه عمیق کاربری (۱۱ سوال اصلی و ۸ نقل‌قول کلیدی)" : "05 · 15 User Interviews — All 11 Questions & 8 Direct Insight Quotes"}</h2>
+      <div class="cs-compare-grid">
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "۱۱ محور و سوال مصاحبه با ۱۵ همکار" : "All 11 Interview Questions (15 Participants)"}</span>
+          <ol class="cs-numbered-list">
+            ${interviewQuestions.map((q) => `<li>${q}</li>`).join("")}
+          </ol>
+        </div>
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "۸ نقل‌قول مستقیم از مصاحبه‌ها" : "8 Direct Interview Insight Quotes"}</span>
+          <div class="cs-quotes-grid">
+            ${insightQuotes.map((q) => `<blockquote class="cs-quote-chip">“${q}”</blockquote>`).join("")}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Complete Affinity Diagram (3 Modules, 9 Sub-Clusters) -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۶ · دیاگرام خویشاوندی کامل (Affinity Diagram — ۳ ماژول)" : "06 · Complete Affinity Diagram (All 3 Modules & 9 Clusters)"}</h2>
+      <div class="cs-affinity-grid">
+        <div class="cs-affinity-col">
+          <div class="cs-affinity-col__head">${isFa ? "ماژول ۱ · بخش مرخصی (Leave Section)" : "Module 1 · Leave Section"}</div>
+          <div class="cs-affinity-group">
+            <h4>${isFa ? "باگ‌های عملکردی (Functional Bugs)" : "Functional Bugs"}</h4>
+            <ul>
+              <li>${isFa ? "بازه زمانی اشتباه در مرخصی روزانه" : "Wrong daily leave time period"}</li>
+              <li>${isFa ? "باگ فیلتر وضعیت مرخصی (نیازمند ۲ بار کلیک)" : "Vacation status filter bug requiring 2 clicks"}</li>
+              <li>${isFa ? "انتخاب‌گر ساعت (Time Picker) کند و سخت" : "Slow and difficult time picker"}</li>
+              <li>${isFa ? "دشواری در انتخاب تاریخ و ردیف‌ها" : "Hard date and row selection"}</li>
+            </ul>
+          </div>
+          <div class="cs-affinity-group">
+            <h4>${isFa ? "اعلان‌ها (Notifications)" : "Notifications"}</h4>
+            <ul>
+              <li>${isFa ? "نامشخص بودن دلیل رد شدن درخواست مرخصی" : "Unclear refusal / rejection reason"}</li>
+              <li>${isFa ? "نبود وضعیت کارت سفید در تاریخچه" : "White-card status missing in history"}</li>
+              <li>${isFa ? "برای بررسی کسری کار باید دستی به تقویم مراجعه شود" : "Checking deficit requires manually opening the calendar"}</li>
+            </ul>
+          </div>
+          <div class="cs-affinity-group">
+            <h4>${isFa ? "قوانین مرخصی (Leave Terms)" : "Leave Terms"}</h4>
+            <ul>
+              <li>${isFa ? "پراکنده بودن قوانین و ضوابط در کانال‌های مختلف" : "Rules scattered across disconnected sources"}</li>
+              <li>${isFa ? "ابهام در محدودیت ساعت ۸ تا ۱۷ برای ثبت/تأیید مرخصی" : "Unclear 8:00–17:00 leave approval window limit"}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cs-affinity-col">
+          <div class="cs-affinity-col__head">${isFa ? "ماژول ۲ · رزرو غذا (Food Reservation)" : "Module 2 · Food Reservation"}</div>
+          <div class="cs-affinity-group">
+            <h4>${isFa ? "رزرو ناهار (Lunch Reservation)" : "Lunch Reservation"}</h4>
+            <ul>
+              <li>${isFa ? "وجود دکمه‌های اضافی و شلوغی صفحه" : "Extra unnecessary buttons cluttering the UI"}</li>
+              <li>${isFa ? "عدم امکان رزرو یا انتقال غذا بعد از ساعت ۱۲ ظهر" : "No reservation or meal transfer allowed after 12:00 PM"}</li>
+            </ul>
+          </div>
+          <div class="cs-affinity-group">
+            <h4>${isFa ? "رزرو خودکار (Automatic Reservation)" : "Automatic Reservation"}</h4>
+            <ul>
+              <li>${isFa ? "گاهی فعال نمایش داده می‌شود اما عملاً غذا رزرو نشده است" : "Sometimes appears active yet fails to book lunch"}</li>
+              <li>${isFa ? "فرایند تنظیم و فعال‌سازی پیچیده" : "Overly complex setup procedure"}</li>
+              <li>${isFa ? "اضطراب و ترس کاربر از جا ماندن از یادآور رزرو" : "Anxiety over missing the reservation reminder"}</li>
+            </ul>
+          </div>
+          <div class="cs-affinity-group">
+            <h4>${isFa ? "غذای اضافه روز (Extra Food)" : "Extra Food for the Day"}</h4>
+            <ul>
+              <li>${isFa ? "نبود دکمه به‌روزرسانی (Refresh)" : "No refresh button to check live availability"}</li>
+              <li>${isFa ? "نبود اکشن و اطلاعات شفاف درباره موجودی" : "No clear action or availability info"}</li>
+              <li>${isFa ? "به‌دلیل پیچیدگی عملاً بدون استفاده مانده است" : "Largely unused due to workflow complexity"}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cs-affinity-col">
+          <div class="cs-affinity-col__head">${isFa ? "ماژول ۳ · داشبورد (Dashboard)" : "Module 3 · Dashboard"}</div>
+          <div class="cs-affinity-group">
+            <h4>${isFa ? "تقویم (Calendar)" : "Calendar"}</h4>
+            <ul>
+              <li>${isFa ? "قرارگیری زیر خط اسکرول (Below the fold) و دیده‌نشدن" : "Hidden below the scroll fold"}</li>
+              <li>${isFa ? "کارکردهای نامشخص و گنگ" : "Unclear functions and interactions"}</li>
+            </ul>
+          </div>
+          <div class="cs-affinity-group">
+            <h4>${isFa ? "نمودار (Chart)" : "Chart"}</h4>
+            <ul>
+              <li>${isFa ? "دیتای نمایش‌داده‌شده کاربردی و عملیاتی نیست" : "Displayed data is not actionable or useful"}</li>
+              <li>${isFa ? "امکان برگشت و مشاهده ماه قبل وجود ندارد" : "Cannot navigate back to the previous month"}</li>
+            </ul>
+          </div>
+          <div class="cs-affinity-group">
+            <h4>${isFa ? "گزارش ماهانه (Monthly Report)" : "Monthly Report"}</h4>
+            <ul>
+              <li>${isFa ? "ساعات ورود و خروج روزانه در آن نمایش داده نمی‌شود" : "Daily check-in/out times are not shown"}</li>
+              <li>${isFa ? "قابل کلیک بودن ترددهای ثبت‌نشده مشخص نیست" : "Clickability of unrecorded entry/exit is unclear"}</li>
+              <li>${isFa ? "دکمه ثبت سریع مرخصی به چشم نمی‌آید" : "Quick leave request control is easily missed"}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. 2 Complete User Personas -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۷ · پرسوناهای کامل کاربری (ایمان و مریم)" : "07 · Complete User Personas (Iman & Maryam)"}</h2>
+      <div class="cs-compare-grid">
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "پرسونای ۱ · ایمان — ۳۲ ساله · متأهل · لیدر تیم · ۳.۵ سال سابقه" : "Persona 01 · Iman — Age 32 · Married · Team Leader · 3.5 yrs"}</span>
+          <p class="cs-persona-sub">${isFa ? "کارشناسی ارشد مهندسی نرم‌افزار · ویژگی‌ها: پرمشغله، دقیق و سخت‌گیر، عجول، منطقی" : "M.S. Software Engineering · Traits: Free/Busy, Strict, Hasty, Rational"}</p>
+          <h3>“${isFa ? "کاش قوانین و فرایندهای مربوط به مرخصی شفاف‌تر و ساده‌تر بود." : "I wish the rules and procedures related to leave were more transparent and simple."}”</h3>
+          <ul>
+            <li><strong>${isFa ? "نارضایتی‌ها (Disappointments):" : "Disappointments:"}</strong> ${isFa ? "نبود اطلاع‌رسانی اتمام سقف مرخصی، پیام‌های زیاد و شلوغ در RocketChat، سختی محاسبه مرخصی ترکیبی صبح و عصر، محدودیت ساعت ۸ تا ۱۷ برای تأیید مرخصی، نامشخص بودن دلیل رد درخواست." : "No notification when leave ends, noisy RocketChat messages, hard to calculate combined morning+evening leave, 8–17 approval window limit, hidden rejection reason."}</li>
+            <li><strong>${isFa ? "نیازها (Needs):" : "Needs:"}</strong> ${isFa ? "شفافیت کامل وضعیت تأیید/رد، یک مرجع واحد برای قوانین سیستم، یادآور پایان ماه برای تأیید مرخصی‌های تیم و افزایش سرعت فرایند تأیید." : "Full transparency on approval/rejection status, one centralized rules hub, end-of-month reminder to approve team leaves, and faster sign-off."}</li>
+          </ul>
+        </div>
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "پرسونای ۲ · مریم — ۲۷ ساله · متأهل · کارمند · ۲ سال سابقه" : "Persona 02 · Maryam — Age 27 · Married · Employee · 2 yrs"}</span>
+          <p class="cs-persona-sub">${isFa ? "کارشناسی ارشد مهندسی نرم‌افزار · کاربر روزانه رزرو ناهار و داشبورد" : "M.S. Software Engineering · Daily Lunch Reservation & Dashboard User"}</p>
+          <h3>“${isFa ? "کاش خیالم راحت بود که هر روز در شرکت غذای باکیفیت و رزروشده دارم." : "I wish I could feel at ease that every day in the company, I have high-quality reserved food."}”</h3>
+          <ul>
+            <li><strong>${isFa ? "نارضایتی‌ها (Disappointments):" : "Disappointments:"}</strong> ${isFa ? "مراجعه مکرر به صفحه برای اطمینان از رزرو غذای امروز، شفاف نبودن سازوکار رزرو خودکار، محدودیت رزرو یا انتقال غذا بعد از ساعت ۱۲ ظهر، نبود امکان ثبت بازخورد درباره افت کیفیت/حجم غذا." : "Repeatedly checking the page due to booking uncertainty, opaque auto-reservation logic, no reserve/transfer after 12:00 PM, no channel to report food quality/portion decline."}</li>
+            <li><strong>${isFa ? "نیازها (Needs):" : "Needs:"}</strong> ${isFa ? "شفافیت کامل در وضعیت رزرو خودکار، مشاهده دقیق برنامه غذایی هفته آینده، صف شفاف برای غذای اضافه روز و تجربه رزرو بی‌دغدغه." : "Full clarity on auto-booking status, clear view of next week's reserved meals, fair queue for today's extra food, and worry-free booking."}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. Full Empathy Maps (Says / Thinks / Does / Feels) -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۸ · نقشه همدلی (Empathy Maps — ایمان و مریم)" : "08 · Empathy Maps (Says · Thinks · Does · Feels)"}</h2>
+      <div class="cs-compare-grid">
+        <div class="cs-empathy-card">
+          <div class="cs-empathy-card__head">${isFa ? "نقشه همدلی · ایمان (لیدر تیم)" : "Empathy Map · Iman (Team Leader)"}</div>
+          <div class="cs-empathy-quads">
+            <div><strong>${isFa ? "می‌گوید (Says)" : "Says"}</strong><p>${isFa ? "کاش نسخه موبایل هم داشت؛ حجم پیام‌های RocketChat برای تأییدها خیلی زیاد و آزاردهنده است." : "Wishes for mobile access; RocketChat notification overload makes tracking requests frustrating."}</p></div>
+            <div><strong>${isFa ? "فکر می‌کند (Thinks)" : "Thinks"}</strong><p>${isFa ? "اگر آخر ماه یادم برود مرخصی بچه‌ها را تأیید کنم در حقوقشان مشکل می‌خورد؛ قوانین کجا نوشته شده؟" : "Worries about missing team leave approvals before month-end payroll; wonders where the exact rules live."}</p></div>
+            <div><strong>${isFa ? "انجام می‌دهد (Does)" : "Does"}</strong><p>${isFa ? "بعضی پیگیری‌ها را تفویض می‌کند، مدام بین RocketChat و پنل جابه‌جا می‌شود و دستی ساعت صبح و عصر را جمع می‌زند." : "Delegates follow-ups, switches back and forth between RocketChat and the portal, manually sums morning/evening leave."}</p></div>
+            <div><strong>${isFa ? "احساس می‌کند (Feels)" : "Feels"}</strong><p>${isFa ? "اضطراب از تأخیر در تأییدها و کلافگی از قوانین پراکنده و محدودیت ساعت ۸ تا ۱۷." : "Anxious about being late on approvals; frustrated by scattered policies and the strict 8–17 window."}</p></div>
+          </div>
+        </div>
+        <div class="cs-empathy-card">
+          <div class="cs-empathy-card__head">${isFa ? "نقشه همدلی · مریم (کارمند)" : "Empathy Map · Maryam (Employee)"}</div>
+          <div class="cs-empathy-quads">
+            <div><strong>${isFa ? "می‌گوید (Says)" : "Says"}</strong><p>${isFa ? "کیفیت و حجم بعضی غذاها افت کرده؛ باز هم یادم رفت برای فردا غذا رزرو کنم!" : "Food quality and portion size have dropped; complains about forgetting next-day lunch reservations."}</p></div>
+            <div><strong>${isFa ? "فکر می‌کند (Thinks)" : "Thinks"}</strong><p>${isFa ? "مطمئن نیستم رزرو خودکار واقعاً برای امروز غذا ثبت کرده یا نه؛ نکند بعد از ساعت ۱۲ بدون ناهار بمانم." : "Doubts whether auto-reservation actually booked today's meal; fears being stuck without lunch after 12:00 PM."}</p></div>
+            <div><strong>${isFa ? "انجام می‌دهد (Does)" : "Does"}</strong><p>${isFa ? "بارها صفحه را Refresh می‌کند تا ببیند غذای اضافه موجود شده یا نه و دستی وضعیت رزرو را چک می‌کند." : "Refreshes the extra-food page repeatedly and manually double-checks reservation status."}</p></div>
+            <div><strong>${isFa ? "احساس می‌کند (Feels)" : "Feels"}</strong><p>${isFa ? "بی‌اطمینانی نسبت به رزرو خودکار و استرس از دست دادن ناهار یا انتقال آن." : "Uncertain about auto-booking reliability and stressed about missing or failing to transfer a meal."}</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. 5-Stage User Journey Maps -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۹ · نقشه سفر ۵ مرحله‌ای کاربر (Journey Maps & Opportunities)" : "09 · 5-Stage User Journey Maps (Initiation → Resolution)"}</h2>
+      <p style="color:var(--ink-muted);margin-bottom:16px;font-size:0.9rem;">
+        ${isFa ? "هر دو نقشه سفر در ۵ مرحله <strong>شروع (Initiation) ← بررسی (Checking) ← رد/خطا (Rejection) ← آزمایش/تلاش مجدد (Testing) ← حل مسئله (Resolution)</strong> تحلیل شدند:" : "Both personas were mapped across 5 stages: <strong>Initiation → Checking → Rejection → Testing → Resolution</strong>:"}
+      </p>
+      <div class="cs-compare-grid">
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "سفر ۱ · ایمان (تأیید مرخصی و دلیل پنهان رد درخواست)" : "Journey 01 · Iman (Leave Approval & Hidden Rejection Reason)"}</span>
+          <ul>
+            <li><strong>${isFa ? "نقاط تماس (Touchpoints):" : "Touchpoints:"}</strong> ${isFa ? "پنل اداری، پیام‌های RocketChat، فرم ثبت/تأیید مرخصی، تاریخچه مرخصی." : "Admin portal, RocketChat alerts, Leave approval form, Leave history."}</li>
+            <li><strong>${isFa ? "نقاط درد (Painpoints):" : "Painpoints:"}</strong> ${isFa ? "نبود دلیل مشخص هنگام رد شدن مرخصی، تفکیک‌نشدن اعلان‌ها، محدودیت ساعت ۸ تا ۱۷ و نبود دید یکپارچه از مرخصی تیم." : "Hidden rejection reason, uncategorized notifications, strict 8–17 limit, no unified view of team leaves."}</li>
+            <li><strong>${isFa ? "فرصت‌های طراحی (Opportunities):" : "Design Opportunities:"}</strong> ${isFa ? "شمارنده و اعلان تأخیر، اعلان‌های دسته‌بندی‌شده داخل سیستم، محاسبه خودکار مرخصی صبح+عصر، نمایش مرخصی اعضای تیم برای سرپرست، ثبت یادداشت دلیل رد توسط ادمین، و تمدید بازه ۸ تا ۱۷ به اندازه ۱ ساعت." : "Delay counter & alerts, in-system categorized notifications, auto-calculate morning+evening leave, visible team leaves for supervisors, admin rejection notes, and extending the 8–17 window by 1 hour."}</li>
+          </ul>
+        </div>
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "سفر ۲ · مریم (جا ماندن از رزرو ناهار و ابهام رزرو خودکار)" : "Journey 02 · Maryam (Missed Lunch & Opaque Auto-Booking)"}</span>
+          <ul>
+            <li><strong>${isFa ? "نقاط تماس (Touchpoints):" : "Touchpoints:"}</strong> ${isFa ? "صفحه رزرو ناهار، تنظیمات رزرو خودکار، صفحه غذای اضافه روز، یادآورهای RocketChat." : "Lunch reservation screen, Auto-booking settings, Extra food page, RocketChat reminders."}</li>
+            <li><strong>${isFa ? "نقاط درد (Painpoints):" : "Painpoints:"}</strong> ${isFa ? "نامشخص بودن وضعیت واقعی رزرو خودکار، قفل شدن انتقال غذا بعد از ساعت ۱۲، نبود صف عادلانه برای غذای اضافه و نبود بازخورد کیفیت." : "Uncertain auto-booking status, rigid 12:00 PM transfer lock, no fair queue for extra food, no quality feedback."}</li>
+            <li><strong>${isFa ? "فرصت‌های طراحی (Opportunities):" : "Design Opportunities:"}</strong> ${isFa ? "انعطاف در قانون انتقال بعد از ساعت ۱۲، ارائه گزینه‌های چند رستورانی + بخش ثبت بازخورد کیفیت، سیستم صف برای غذای اضافه روز، اعلان هم‌زمان داخل اپ + RocketChat، و نمایش غذاهای رزروشده هفته آینده." : "Relax 12:00 PM transfer rule, multi-restaurant options + feedback section, fair queue for today's extra food, dual in-app + RocketChat alerts, and clear display of next week's reserved dishes."}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Full Quantitative Card Sorting Matrix (16 Items + 11 Suggestions) -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۱۰ · نتایج کامل Card Sorting (تمام ۱۶ آیتم داشبورد + ۱۱ پیشنهاد کاربران)" : "10 · Full Quantitative Card Sorting Matrix (All 16 Items + 11 User Suggestions)"}</h2>
+      <div class="cs-compare-grid">
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "اولویت اول (۸ آیتم حیاتی بالای داشبورد)" : "1st Priority (8 Core Above-the-Fold Items)"}</span>
+          ${renderBarList(cardSortItems.p1, "primary")}
+        </div>
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "اولویت دوم، سوم و چهارم (۸ آیتم تکمیلی)" : "2nd, 3rd & 4th Priority (8 Secondary Items)"}</span>
+          <div class="cs-sub-tier-label">${isFa ? "اولویت دوم (2nd Priority)" : "2nd Priority"}</div>
+          ${renderBarList(cardSortItems.p2, "teal")}
+          <div class="cs-sub-tier-label">${isFa ? "اولویت سوم (3rd Priority)" : "3rd Priority"}</div>
+          ${renderBarList(cardSortItems.p3, "teal")}
+          <div class="cs-sub-tier-label">${isFa ? "اولویت چهارم (4th Priority)" : "4th Priority"}</div>
+          ${renderBarList(cardSortItems.p4, "muted")}
+        </div>
+      </div>
+      <div class="cs-suggestions-box">
+        <div class="cs-suggestions-box__title">${isFa ? "۱۱ پیشنهاد جدید کاربران برای داشبورد (User Suggestions):" : "All 11 User Suggestions for the Dashboard:"}</div>
+        <div class="cs-chip-list">
+          ${userSuggestions.map((s) => `<span class="cs-chip">${s}</span>`).join("")}
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Complete Site Map (12 Modules) & User Flow -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۱۱ · نقشه سایت کامل (۱۲ ماژول اصلی) و فلو کاربری مرخصی" : "11 · Complete Site Map (12 Top-Level Modules) & Leave User Flow"}</h2>
+      <div class="cs-sitemap-grid">
+        ${siteMapModules
+          .map(
+            (m) => `
+          <div class="cs-sitemap-card">
+            <h4>${m.name}</h4>
+            <ul>${m.items.map((it) => `<li>${it}</li>`).join("")}</ul>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+      <div class="cs-scope-callout" style="margin-top:18px;">
+        <strong>${isFa ? "خلاصه مسیر فلو کاربری مرخصی (User Flow):" : "Leave Request User Flow Summary:"}</strong>
+        <span>${isFa ? "ورود (Login) ← داشبورد / منو ← بخش مرخصی (مانده مرخصی · تاریخچه مرخصی با فیلترها · ثبت درخواست مرخصی) ← انتخاب مرخصی پیشنهادی یا ثبت دستی تاریخ و ساعت ← بررسی کفایت مانده مرخصی ← ارسال برای تأیید سرپرست ← تأیید (Approved) یا رد به همراه دلیل شفاف (Denied)." : "Login → Dashboard / Menu → Leave (Remaining Leave · Leave History + Filters · Leave Request) → Recommended Leave or Manual Time & Date → Sufficient Balance Check → Supervisor Approval → Approved / Denied with explicit reason."}</span>
       </div>
     </section>
   `;

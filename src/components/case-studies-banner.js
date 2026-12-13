@@ -8,9 +8,9 @@
    all flagship case studies, pause-on-hover, click dots, arrows & swipe.
    ========================================================================== */
 
-import { dirArrow } from "./icons.js?v=20261213-1635";
+import { dirArrow } from "./icons.js?v=20261213-1655";
 
-const ASSET_V = "20261213-1635";
+const ASSET_V = "20261213-1655";
 
 export const CASE_STUDY_SLIDES = [
   {
@@ -273,88 +273,146 @@ export function initCaseStudiesPromoBanners() {
     const nextBtn = promo.querySelector("[data-promo-next]");
     if (!slides.length) return;
 
-    const DURATION = 5000;
+    const DURATION = 6800;
+    const LEAVE_MS = 620;
     let active = 0;
+    let remaining = DURATION;
+    let startedAt = 0;
     let timer = null;
+    let paused = false;
 
-    const restartProgress = () => {
+    const restartProgress = (ms = DURATION) => {
       if (!progress) return;
-      progress.style.transition = "none";
-      progress.style.transform = "scaleX(0)";
+      progress.style.animation = "none";
       void progress.offsetWidth;
-      progress.style.transition = `transform ${DURATION}ms linear`;
-      progress.style.transform = "scaleX(1)";
+      progress.style.animation = `workPromoProgress ${ms}ms linear forwards`;
+      progress.style.animationPlayState = paused ? "paused" : "running";
     };
 
-    const pauseProgress = () => {
+    const setProgressPaused = (isPaused) => {
       if (!progress) return;
-      const cs = getComputedStyle(progress);
-      progress.style.transition = "none";
-      progress.style.transform = cs.transform;
+      progress.style.animationPlayState = isPaused ? "paused" : "running";
     };
 
-    const show = (nextIdx) => {
+    const show = (nextIdx, explicitDir = null) => {
       const prev = active;
-      active = (nextIdx + slides.length) % slides.length;
-      if (prev === active) return;
+      const target = (nextIdx + slides.length) % slides.length;
+      if (prev === target) return;
 
-      slides.forEach((s, i) => {
-        const isOn = i === active;
-        s.classList.toggle("is-active", isOn);
-        s.setAttribute("aria-hidden", String(!isOn));
-        const link = s.querySelector("a");
-        if (link) link.tabIndex = isOn ? 0 : -1;
+      const dir =
+        explicitDir ||
+        ((target > prev && !(prev === 0 && target === slides.length - 1)) ||
+        (prev === slides.length - 1 && target === 0)
+          ? "next"
+          : "prev");
+
+      const prevSlide = slides[prev];
+      const nextSlide = slides[target];
+      active = target;
+
+      // Reset any stale transition classes
+      slides.forEach((s) => {
+        if (s !== prevSlide && s !== nextSlide) {
+          s.classList.remove("is-active", "is-leaving-next", "is-leaving-prev", "is-prep-next", "is-prep-prev");
+          s.setAttribute("aria-hidden", "true");
+          const link = s.querySelector("a");
+          if (link) link.tabIndex = -1;
+        }
       });
+
+      // Stage incoming slide at its directional start offset (without transition)
+      nextSlide.classList.remove("is-active", "is-leaving-next", "is-leaving-prev", "is-prep-next", "is-prep-prev");
+      nextSlide.classList.add(dir === "next" ? "is-prep-next" : "is-prep-prev");
+      void nextSlide.offsetWidth;
+
+      // Animate outgoing slide away & incoming slide in on the next frame
+      requestAnimationFrame(() => {
+        prevSlide.classList.remove("is-active", "is-prep-next", "is-prep-prev");
+        prevSlide.classList.add(dir === "next" ? "is-leaving-next" : "is-leaving-prev");
+        prevSlide.setAttribute("aria-hidden", "true");
+        const prevLink = prevSlide.querySelector("a");
+        if (prevLink) prevLink.tabIndex = -1;
+
+        nextSlide.classList.remove("is-prep-next", "is-prep-prev");
+        nextSlide.classList.add("is-active");
+        nextSlide.setAttribute("aria-hidden", "false");
+        const nextLink = nextSlide.querySelector("a");
+        if (nextLink) nextLink.tabIndex = 0;
+
+        setTimeout(() => {
+          prevSlide.classList.remove("is-leaving-next", "is-leaving-prev");
+        }, LEAVE_MS);
+      });
+
       dots.forEach((d, i) => d.classList.toggle("is-active", i === active));
       if (counter) {
         counter.textContent = `${String(active + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
       }
     };
 
-    const stop = () => {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-      pauseProgress();
+    const scheduleNext = (delay) => {
+      if (timer) clearTimeout(timer);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      startedAt = Date.now();
+      remaining = delay;
+      timer = setTimeout(() => {
+        show(active + 1, "next");
+        restartProgress(DURATION);
+        scheduleNext(DURATION);
+      }, delay);
     };
 
-    const start = () => {
-      stop();
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      restartProgress();
-      timer = setInterval(() => {
-        show(active + 1);
-        restartProgress();
-      }, DURATION);
+    const pause = () => {
+      if (paused) return;
+      paused = true;
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+        remaining = Math.max(400, remaining - (Date.now() - startedAt));
+      }
+      setProgressPaused(true);
+    };
+
+    const resume = () => {
+      if (!paused) return;
+      paused = false;
+      setProgressPaused(false);
+      scheduleNext(remaining);
+    };
+
+    const resetAndPlay = () => {
+      paused = false;
+      remaining = DURATION;
+      restartProgress(DURATION);
+      scheduleNext(DURATION);
     };
 
     prevBtn?.addEventListener("click", () => {
-      show(active - 1);
-      start();
+      show(active - 1, "prev");
+      resetAndPlay();
     });
     nextBtn?.addEventListener("click", () => {
-      show(active + 1);
-      start();
+      show(active + 1, "next");
+      resetAndPlay();
     });
     dots.forEach((d, i) =>
       d.addEventListener("click", () => {
-        show(i);
-        start();
+        show(i, i > active ? "next" : "prev");
+        resetAndPlay();
       })
     );
 
-    promo.addEventListener("mouseenter", stop);
-    promo.addEventListener("mouseleave", start);
-    promo.addEventListener("focusin", stop);
-    promo.addEventListener("focusout", start);
+    promo.addEventListener("mouseenter", pause);
+    promo.addEventListener("mouseleave", resume);
+    promo.addEventListener("focusin", pause);
+    promo.addEventListener("focusout", resume);
 
     let touchX = 0;
     promo.addEventListener(
       "touchstart",
       (e) => {
         touchX = e.touches[0]?.clientX || 0;
-        stop();
+        pause();
       },
       { passive: true }
     );
@@ -362,12 +420,16 @@ export function initCaseStudiesPromoBanners() {
       "touchend",
       (e) => {
         const dx = (e.changedTouches[0]?.clientX || 0) - touchX;
-        if (Math.abs(dx) > 40) show(active + (dx < 0 ? 1 : -1));
-        start();
+        if (Math.abs(dx) > 40) {
+          show(active + (dx < 0 ? 1 : -1), dx < 0 ? "next" : "prev");
+          resetAndPlay();
+        } else {
+          resume();
+        }
       },
       { passive: true }
     );
 
-    start();
+    resetAndPlay();
   });
 }
