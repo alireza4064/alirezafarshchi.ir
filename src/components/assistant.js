@@ -6,13 +6,13 @@
             with graceful email/Telegram fallback before Worker setup)
    ========================================================================== */
 
-import { PROFILE, CONTENT_EN } from "../data/content-en.js?v=20261213-1655";
-import { CONTENT_FA } from "../data/content-fa.js?v=20261213-1655";
-import { PROJECTS } from "../data/projects.js?v=20261213-1655";
-import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261213-1655";
-import { SITE_CONFIG } from "../config.js?v=20261213-1655";
-import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261213-1655";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1655";
+import { PROFILE, CONTENT_EN } from "../data/content-en.js?v=20261213-1705";
+import { CONTENT_FA } from "../data/content-fa.js?v=20261213-1705";
+import { PROJECTS } from "../data/projects.js?v=20261213-1705";
+import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261213-1705";
+import { SITE_CONFIG } from "../config.js?v=20261213-1705";
+import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261213-1705";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1705";
 
 const SESSION_KEY = "af-live-chat-session-v1";
 const HISTORY_KEY = "af-live-chat-history-v1";
@@ -59,9 +59,9 @@ function cleanSourceText(str) {
   return String(str || "")
     .replace(/<\s*(strong|b)\b[^>]*>/gi, "**")
     .replace(/<\s*\/\s*(strong|b)\s*>/gi, "**")
-    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<[^>]+>/g, "")
-    .replace(/\s+/g, " ")
+    .replace(/[ \t]+/g, " ")
     .trim();
 }
 
@@ -643,16 +643,82 @@ export function initAssistantAndChat(content) {
   };
   bindAutoGrow(aiInput, aiForm);
 
+  const formatChatMarkdown = (rawText) => {
+    const clean = cleanSourceText(rawText)
+      .replace(/\r\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+
+    const formatInline = (line) =>
+      escapeHtml(line)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, '<code class="chat-md-code">$1</code>')
+        .replace(
+          /\[([^\]]+)\]\((\/[^\s)]+)\)/g,
+          '<a href="$2" class="chat-md-link">$1</a>'
+        );
+
+    const blocks = clean.split(/\n\n+/);
+    const out = [];
+
+    for (const block of blocks) {
+      const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) continue;
+
+      let listType = null;
+      let listItems = [];
+      let paraLines = [];
+
+      const flushList = () => {
+        if (!listItems.length) return;
+        const tag = listType === "ol" ? "ol" : "ul";
+        out.push(`<${tag} class="chat-md-list">${listItems.map((it) => `<li>${formatInline(it)}</li>`).join("")}</${tag}>`);
+        listItems = [];
+        listType = null;
+      };
+
+      const flushPara = () => {
+        if (!paraLines.length) return;
+        out.push(`<p class="chat-md-p">${paraLines.map(formatInline).join("<br/>")}</p>`);
+        paraLines = [];
+      };
+
+      for (const line of lines) {
+        const hMatch = line.match(/^#{1,4}\s+(.+)$/);
+        const ulMatch = line.match(/^(?:[-*•])\s+(.+)$/);
+        const olMatch = line.match(/^\d+[.)]\s+(.+)$/);
+
+        if (hMatch) {
+          flushList();
+          flushPara();
+          out.push(`<div class="chat-md-h">${formatInline(hMatch[1])}</div>`);
+        } else if (ulMatch) {
+          flushPara();
+          if (listType && listType !== "ul") flushList();
+          listType = "ul";
+          listItems.push(ulMatch[1]);
+        } else if (olMatch) {
+          flushPara();
+          if (listType && listType !== "ol") flushList();
+          listType = "ol";
+          listItems.push(olMatch[1]);
+        } else {
+          flushList();
+          paraLines.push(line);
+        }
+      }
+      flushList();
+      flushPara();
+    }
+
+    return out.join("");
+  };
+
   const appendAiMsg = (text, who, sourceTag = "") => {
     const div = document.createElement("div");
     div.className = `chat-msg chat-msg--${who}`;
     div.setAttribute("dir", "auto");
-    const safeClean = cleanSourceText(text);
-    const bodyHtml = escapeHtml(safeClean)
-      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/\[([^\]]+)\]\((\/[^\s)]+)\)/g, '<a href="$2" style="color:var(--primary);font-weight:600;text-decoration:underline;">$1</a>')
-      .replace(/\n\n/g, "<br/><br/>")
-      .replace(/\n/g, "<br/>");
+    const bodyHtml = who === "bot" ? formatChatMarkdown(text) : escapeHtml(text).replace(/\n/g, "<br/>");
     const tagHtml = sourceTag ? `<div class="chat-msg__source">${escapeHtml(sourceTag)}</div>` : "";
     div.innerHTML = `${bodyHtml}${tagHtml}`;
     aiFeed.appendChild(div);

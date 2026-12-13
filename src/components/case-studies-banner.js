@@ -8,9 +8,9 @@
    all flagship case studies, pause-on-hover, click dots, arrows & swipe.
    ========================================================================== */
 
-import { dirArrow } from "./icons.js?v=20261213-1655";
+import { dirArrow } from "./icons.js?v=20261213-1705";
 
-const ASSET_V = "20261213-1655";
+const ASSET_V = "20261213-1705";
 
 export const CASE_STUDY_SLIDES = [
   {
