@@ -9,14 +9,14 @@
    - Practical Contact with Subtle Mouse-Reactive Dot Field Canvas
    ========================================================================== */
 
-import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-0855";
-import { PROFILE } from "../data/content-en.js?v=20261213-0855";
-import { SITE_CONFIG } from "../config.js?v=20261213-0855";
-import { renderProjectCard } from "../components/project-card.js?v=20261213-0855";
-import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-0855";
-import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-0855";
-import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-0855";
-import { trackEvent } from "../lib/analytics.js?v=20261213-0855";
+import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-0901";
+import { PROFILE } from "../data/content-en.js?v=20261213-0901";
+import { SITE_CONFIG } from "../config.js?v=20261213-0901";
+import { renderProjectCard } from "../components/project-card.js?v=20261213-0901";
+import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-0901";
+import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-0901";
+import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-0901";
+import { trackEvent } from "../lib/analytics.js?v=20261213-0901";
 
 /* Curated Flagship Products & Companies in Strategic Impact Order */
 const MARQUEE_BRANDS = [

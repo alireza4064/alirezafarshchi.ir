@@ -4,11 +4,11 @@
    Zero confidential content or passwords exist in public source code.
    ========================================================================== */
 
-import { getProjectBySlug } from "../data/projects.js?v=20261213-0855";
-import { PROFILE } from "../data/content-en.js?v=20261213-0855";
-import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-0855";
-import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-0855";
-import { trackEvent } from "../lib/analytics.js?v=20261213-0855";
+import { getProjectBySlug } from "../data/projects.js?v=20261213-0901";
+import { PROFILE } from "../data/content-en.js?v=20261213-0901";
+import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-0901";
+import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-0901";
+import { trackEvent } from "../lib/analytics.js?v=20261213-0901";
 
 function escapeHtml(str) {
   return String(str)

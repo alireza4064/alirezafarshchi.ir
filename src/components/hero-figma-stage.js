@@ -8,7 +8,7 @@
      Comment Tool (C) with edge-aware pins, and interactive Layer selection.
    ========================================================================== */
 
-import { ICON_ARROW_UP, ICON_ARROW_UP_RIGHT, ICON_CHECK, ICON_CLOSE, ICON_RESET } from "./icons.js?v=20261213-0855";
+import { ICON_ARROW_UP, ICON_ARROW_UP_RIGHT, ICON_CHECK, ICON_CLOSE, ICON_RESET } from "./icons.js?v=20261213-0901";
 
 const FIGMA_TABS = [
   {
@@ -17,7 +17,7 @@ const FIGMA_TABS = [
     fileName: "Signal — Web & Landing",
     fileSub: "5M+ Users · 4 Frames",
     frameLabel: "❖ Signal / Watchlist, Search & Responsive Landing",
-    image: "/assets/figma-signal.png",
+    image: "/assets/figma-signal.png?v=20261213-0901",
     aspect: "2560 / 1480",
     projectSlug: "signal",
     interactiveTargets: true,
@@ -47,7 +47,7 @@ const FIGMA_TABS = [
     fileName: "IranServer — Web Ecosystem",
     fileSub: "Senior Product Designer · 6 Pages",
     frameLabel: "❖ IranServer / Home, Domain AI, Cloud, VPS & Managed Apps",
-    image: "/assets/figma-iranserver.png",
+    image: "/assets/figma-iranserver.png?v=20261213-0901",
     aspect: "2560 / 1220",
     projectSlug: "iranserver",
     interactiveTargets: false,
@@ -77,7 +77,7 @@ const FIGMA_TABS = [
     fileName: "Made In Iran — B2B Ecosystem",
     fileSub: "26 Components · 5 Surfaces",
     frameLabel: "❖ Made In Iran / Dashboard, Chat, Website, Supplier & Blog",
-    image: "/assets/figma-madeiniran.png",
+    image: "/assets/figma-madeiniran.png?v=20261213-0901",
     aspect: "2560 / 1540",
     projectSlug: "made-in-iran",
     interactiveTargets: false,
@@ -107,7 +107,7 @@ const FIGMA_TABS = [
     fileName: "Word+ — Mobile Flows",
     fileSub: "Material 3 · 6 Core Screens",
     frameLabel: "❖ Word+ / Study Home, Flashcards, Review, Paywall & Settings",
-    image: "/assets/figma-wordplus.png",
+    image: "/assets/figma-wordplus.png?v=20261213-0901",
     aspect: "2560 / 1120",
     projectSlug: "word-plus",
     interactiveTargets: false,
@@ -137,7 +137,7 @@ const FIGMA_TABS = [
     fileName: "Pulse — Sports & Fitness",
     fileSub: "Responsive Web · 3 Pages",
     frameLabel: "❖ Pulse / Landing Hero, Blog Portal & Search Results",
-    image: "/assets/figma-pulse.png",
+    image: "/assets/figma-pulse.png?v=20261213-0901",
     aspect: "2560 / 1480",
     projectSlug: "pulse",
     interactiveTargets: false,
