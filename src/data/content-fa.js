@@ -2,7 +2,7 @@
    Persian (Farsi) Content Module — Natural, Warm-Professional RTL Copy
    ========================================================================== */
 
-import { PROFILE } from "./content-en.js?v=20261213-1435";
+import { PROFILE } from "./content-en.js?v=20261213-1450";
 
 export const CONTENT_FA = {
   lang: "fa",
@@ -254,12 +254,12 @@ export const CONTENT_FA = {
           "طراحی پورتال عمومی خدمات قضایی شامل صفحه اصلی، فهرست خدمات، فلو نوبت‌دهی، جست‌وجوگر دفاتر خدمات الکترونیک و نسخه‌های ریسپانسیو موبایل.",
       },
       {
-        company: "Hulo & Parmis (اپلیکیشن‌های حسابداری)",
+        company: "پلتفرم نرم‌افزار حسابداری",
         role: "طراح محصول (فریلنس)",
         period: "شهریور ۱۴۰۱ — فروردین ۱۴۰۲",
         domain: "حسابداری · نرم‌افزار B2B",
         overlapNote: "همکاری فریلنسری هم‌زمان با دوره فعالیت در Part Software Group",
-        summary: "طراحی رابط کاربری و پروتوتایپ اپلیکیشن‌های حسابداری از جمله Hulo و Parmis.",
+        summary: "طراحی رابط کاربری و پروتوتایپ یک نرم‌افزار حسابداری B2B با تمرکز بر جدول‌های مالی، ثبت فاکتور و گزارش‌گیری.",
       },
       {
         company: "Bejatoo",
@@ -300,7 +300,7 @@ export const CONTENT_FA = {
   },
 
   footer: {
-    tagline: "طراحی‌شده با کنجکاوی، شفافیت و تفکر سیستمی.",
+    tagline: "طراحی شده توسط علیرضا فرشچی.",
     copyright: `© ${new Date().getFullYear()} علیرضا محمدزاده فرشچی`,
   },
 

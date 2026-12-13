@@ -263,12 +263,12 @@ export const CONTENT_EN = {
           "Designed the public-facing portal including homepage, services directory, appointment booking flow, service center locator, and responsive mobile views.",
       },
       {
-        company: "Accounting Applications (Hulo & Parmis)",
+        company: "Enterprise Accounting Software",
         role: "Freelance Product Designer",
         period: "Sep 2022 — Apr 2023",
         domain: "Accounting · B2B Software",
         overlapNote: "Freelance engagement alongside employment at Part Software Group.",
-        summary: "Designed and prototyped accounting applications including Hulo and Parmis.",
+        summary: "Designed and prototyped a B2B accounting software platform covering financial tables, invoicing, and reporting flows.",
       },
       {
         company: "Bejatoo",
@@ -309,7 +309,7 @@ export const CONTENT_EN = {
   },
 
   footer: {
-    tagline: "Designed with curiosity, clarity, and a systems mindset.",
+    tagline: "Designed by Alireza Farshchi.",
     copyright: `© ${new Date().getFullYear()} Alireza Mohammadzade Farshchi`,
   },
 

@@ -2,9 +2,9 @@
    Work Archive Page (/en/work and /fa/work) with Category Filtering
    ========================================================================== */
 
-import { PROJECTS } from "../data/projects.js?v=20261213-1435";
-import { renderProjectCard } from "../components/project-card.js?v=20261213-1435";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1435";
+import { PROJECTS } from "../data/projects.js?v=20261213-1450";
+import { renderProjectCard } from "../components/project-card.js?v=20261213-1450";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1450";
 
 function getCategoryLabel(cat, content) {
   if (content.lang === "fa" && content.workPage.categoryLabels?.[cat]) {
