@@ -8,34 +8,34 @@
      Comment Tool (C) with edge-aware pins, and interactive Layer selection.
    ========================================================================== */
 
-import { ICON_ARROW_UP, ICON_ARROW_UP_RIGHT, ICON_CHECK, ICON_CLOSE, ICON_RESET } from "./icons.js?v=20261213-0845";
+import { ICON_ARROW_UP, ICON_ARROW_UP_RIGHT, ICON_CHECK, ICON_CLOSE, ICON_RESET } from "./icons.js?v=20261213-0855";
 
 const FIGMA_TABS = [
   {
     id: "signal",
-    tabLabel: "Signal — Watchlist",
-    fileName: "Signal — Web Watchlist",
-    fileSub: "5M+ Users · Fintech UI",
-    frameLabel: "❖ Signal / Web Watchlist — Desktop 1920",
+    tabLabel: "Signal — Canvas",
+    fileName: "Signal — Web & Landing",
+    fileSub: "5M+ Users · 4 Frames",
+    frameLabel: "❖ Signal / Watchlist, Search & Responsive Landing",
     image: "/assets/figma-signal.png",
-    aspect: "1271 / 780",
+    aspect: "2560 / 1480",
     projectSlug: "signal",
     interactiveTargets: true,
     layers: [
-      { id: "layer-chart", targetId: "sig-chart", label: "❖ Chart / Candlestick" },
-      { id: "layer-watchlist", targetId: "sig-watchlist", label: "❖ Table / Watchlist" },
-      { id: "layer-orderbook", targetId: "sig-orderbook", label: "❖ Grid / Order Book" },
-      { id: "layer-symbol", targetId: "sig-symbol", label: "❖ Card / Symbol Info" },
+      { id: "layer-chart", targetId: "sig-chart", label: "❖ Frame / Web Watchlist & Chart" },
+      { id: "layer-watchlist", targetId: "sig-watchlist", label: "❖ Frame / Quick Symbol Search" },
+      { id: "layer-orderbook", targetId: "sig-orderbook", label: "❖ Frame / Responsive Landing" },
+      { id: "layer-symbol", targetId: "sig-symbol", label: "❖ Frame / News & Codal Feed" },
     ],
     defaultInspector: {
-      name: "Chart / Candlestick",
-      x: 96,
-      y: 192,
-      w: 624,
-      h: 324,
+      name: "Frame / Web Watchlist & Chart",
+      x: 70,
+      y: 85,
+      w: 1160,
+      h: 1320,
       r: 12,
       gap: 16,
-      pad: 16,
+      pad: 20,
       fillHex: "#00B59D",
       fillName: "signal/teal",
       tokenVar: "--signal-primary",
@@ -43,29 +43,29 @@ const FIGMA_TABS = [
   },
   {
     id: "iranserver",
-    tabLabel: "IranServer — Home",
-    fileName: "IranServer — Ecosystem",
-    fileSub: "Senior Product Designer · Public Web",
-    frameLabel: "❖ IranServer / Homepage & AI Domain Search",
+    tabLabel: "IranServer — 6 Pages",
+    fileName: "IranServer — Web Ecosystem",
+    fileSub: "Senior Product Designer · 6 Pages",
+    frameLabel: "❖ IranServer / Home, Domain AI, Cloud, VPS & Managed Apps",
     image: "/assets/figma-iranserver.png",
-    aspect: "1440 / 900",
+    aspect: "2560 / 1220",
     projectSlug: "iranserver",
     interactiveTargets: false,
     layers: [
-      { id: "is-1", label: "❖ Hero / AI Domain Search", inspector: { name: "Hero / AI Domain Search", x: 340, y: 260, w: 760, h: 124, r: 16, gap: 12, pad: 16, fillHex: "#165EF6", fillName: "brand/primary", tokenVar: "--primary" } },
-      { id: "is-2", label: "❖ Cards / Core Infrastructure", inspector: { name: "Cards / Core Infrastructure", x: 64, y: 690, w: 1312, h: 210, r: 20, gap: 20, pad: 24, fillHex: "#FFFFFF", fillName: "surface/card", tokenVar: "--surface" } },
-      { id: "is-3", label: "❖ Modal / Advanced Search", inspector: { name: "Modal / Advanced Search", x: 320, y: 80, w: 800, h: 740, r: 16, gap: 16, pad: 24, fillHex: "#1048C4", fillName: "brand/deep", tokenVar: "--primary-deep" } },
-      { id: "is-4", label: "❖ Audit / GA4 + Clarity", inspector: { name: "Audit / GA4 + Clarity", x: 0, y: 0, w: 1440, h: 900, r: 14, gap: 12, pad: 16, fillHex: "#0F172A", fillName: "ink/heading", tokenVar: "--ink" } },
+      { id: "is-1", label: "❖ 01 / Homepage & AI Search", inspector: { name: "01 / Homepage & AI Search", x: 70, y: 85, w: 1440, h: 900, r: 16, gap: 16, pad: 24, fillHex: "#165EF6", fillName: "brand/primary", tokenVar: "--primary" } },
+      { id: "is-2", label: "❖ 02 / Domain Advanced Search", inspector: { name: "02 / Domain Advanced Search", x: 895, y: 85, w: 1440, h: 900, r: 16, gap: 16, pad: 24, fillHex: "#1048C4", fillName: "brand/deep", tokenVar: "--primary-deep" } },
+      { id: "is-3", label: "❖ 03 / Cloud & Iran VPS", inspector: { name: "03 / Cloud & Iran VPS", x: 1720, y: 85, w: 1440, h: 900, r: 20, gap: 20, pad: 24, fillHex: "#57C1FF", fillName: "cloud/sky", tokenVar: "--accent-sky" } },
+      { id: "is-4", label: "❖ 04 / Managed Apps & n8n", inspector: { name: "04 / Managed Apps & n8n", x: 1720, y: 660, w: 1440, h: 900, r: 16, gap: 16, pad: 24, fillHex: "#0F172A", fillName: "ink/heading", tokenVar: "--ink" } },
     ],
     defaultInspector: {
-      name: "Hero / AI Domain Search",
-      x: 340,
-      y: 260,
-      w: 760,
-      h: 124,
+      name: "01 / Homepage & AI Search",
+      x: 70,
+      y: 85,
+      w: 1440,
+      h: 900,
       r: 16,
-      gap: 12,
-      pad: 16,
+      gap: 16,
+      pad: 24,
       fillHex: "#165EF6",
       fillName: "brand/primary",
       tokenVar: "--primary",
@@ -73,29 +73,29 @@ const FIGMA_TABS = [
   },
   {
     id: "made-in-iran",
-    tabLabel: "Made In Iran — B2B",
-    fileName: "Made In Iran — B2B DS",
-    fileSub: "26 Components · 4 Surfaces",
-    frameLabel: "❖ Made In Iran / Buyer Dashboard & Tokens",
+    tabLabel: "Made In Iran — 5 Pages",
+    fileName: "Made In Iran — B2B Ecosystem",
+    fileSub: "26 Components · 5 Surfaces",
+    frameLabel: "❖ Made In Iran / Dashboard, Chat, Website, Supplier & Blog",
     image: "/assets/figma-madeiniran.png",
-    aspect: "1800 / 1125",
+    aspect: "2560 / 1540",
     projectSlug: "made-in-iran",
     interactiveTargets: false,
     layers: [
-      { id: "mi-1", label: "❖ Sidebar / Navigation", inspector: { name: "Sidebar / Navigation", x: 0, y: 0, w: 280, h: 1125, r: 0, gap: 8, pad: 20, fillHex: "#0B6E5C", fillName: "b2b/emerald", tokenVar: "--b2b-primary" } },
-      { id: "mi-2", label: "❖ KPI / Inquiry Metrics", inspector: { name: "KPI / Inquiry Metrics", x: 320, y: 112, w: 1420, h: 132, r: 16, gap: 20, pad: 20, fillHex: "#FFFFFF", fillName: "surface/card", tokenVar: "--surface" } },
-      { id: "mi-3", label: "❖ Table / Product Catalog", inspector: { name: "Table / Product Catalog", x: 320, y: 284, w: 1420, h: 360, r: 14, gap: 12, pad: 24, fillHex: "#F8FAF9", fillName: "surface/table", tokenVar: "--surface-subtle" } },
-      { id: "mi-4", label: "❖ Tokens / Material + Tailwind", inspector: { name: "Tokens / Material + Tailwind", x: 320, y: 672, w: 1420, h: 360, r: 14, gap: 12, pad: 24, fillHex: "#0B6E5C", fillName: "b2b/emerald", tokenVar: "--b2b-primary" } },
+      { id: "mi-1", label: "❖ 01 / Buyer Dashboard", inspector: { name: "01 / Buyer Dashboard", x: 70, y: 85, w: 1920, h: 1398, r: 16, gap: 20, pad: 24, fillHex: "#0B6E5C", fillName: "b2b/emerald", tokenVar: "--b2b-primary" } },
+      { id: "mi-2", label: "❖ 02 / Inquiries Chat", inspector: { name: "02 / Inquiries Chat", x: 1310, y: 85, w: 1920, h: 1080, r: 16, gap: 16, pad: 24, fillHex: "#0B6E5C", fillName: "b2b/emerald", tokenVar: "--b2b-primary" } },
+      { id: "mi-3", label: "❖ 03 / Public Marketplace", inspector: { name: "03 / Public Marketplace", x: 70, y: 835, w: 1920, h: 4900, r: 14, gap: 16, pad: 24, fillHex: "#111827", fillName: "surface/dark", tokenVar: "--surface-900" } },
+      { id: "mi-4", label: "❖ 04 / Supplier & Blog", inspector: { name: "04 / Supplier & Blog", x: 900, y: 835, w: 1920, h: 3765, r: 14, gap: 16, pad: 20, fillHex: "#C93B43", fillName: "blog/crimson", tokenVar: "--danger" } },
     ],
     defaultInspector: {
-      name: "KPI / Inquiry Metrics",
-      x: 320,
-      y: 112,
-      w: 1420,
-      h: 132,
+      name: "01 / Buyer Dashboard",
+      x: 70,
+      y: 85,
+      w: 1920,
+      h: 1398,
       r: 16,
       gap: 20,
-      pad: 20,
+      pad: 24,
       fillHex: "#0B6E5C",
       fillName: "b2b/emerald",
       tokenVar: "--b2b-primary",
@@ -103,27 +103,27 @@ const FIGMA_TABS = [
   },
   {
     id: "word-plus",
-    tabLabel: "Word+ — Mobile",
-    fileName: "Word+ — Mobile App",
-    fileSub: "Material 3 · 40 Interviews",
-    frameLabel: "❖ Word+ / Home, Flashcard & Review",
+    tabLabel: "Word+ — 6 Screens",
+    fileName: "Word+ — Mobile Flows",
+    fileSub: "Material 3 · 6 Core Screens",
+    frameLabel: "❖ Word+ / Study Home, Flashcards, Review, Paywall & Settings",
     image: "/assets/figma-wordplus.png",
-    aspect: "1600 / 960",
+    aspect: "2560 / 1120",
     projectSlug: "word-plus",
     interactiveTargets: false,
     layers: [
-      { id: "wp-1", label: "❖ Screen / Dual Study Home", inspector: { name: "Screen / Dual Study Home", x: 188, y: 90, w: 360, h: 780, r: 28, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
-      { id: "wp-2", label: "❖ Screen / Video Flashcard", inspector: { name: "Screen / Video Flashcard", x: 620, y: 90, w: 360, h: 780, r: 28, gap: 12, pad: 16, fillHex: "#1E293B", fillName: "m3/media", tokenVar: "--surface-900" } },
-      { id: "wp-3", label: "❖ Screen / Review Result", inspector: { name: "Screen / Review Result", x: 1052, y: 90, w: 360, h: 780, r: 28, gap: 12, pad: 20, fillHex: "#27AE60", fillName: "m3/success", tokenVar: "--success" } },
-      { id: "wp-4", label: "❖ System / Material 3 Tokens", inspector: { name: "System / Material 3 Tokens", x: 0, y: 0, w: 1600, h: 960, r: 24, gap: 16, pad: 24, fillHex: "#0E121C", fillName: "canvas/dark", tokenVar: "--surface-950" } },
+      { id: "wp-1", label: "❖ 01 / Dual Study Home", inspector: { name: "01 / Dual Study Home", x: 70, y: 110, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
+      { id: "wp-2", label: "❖ 02–03 / Video Flashcard", inspector: { name: "02–03 / Video Flashcard", x: 480, y: 110, w: 360, h: 810, r: 24, gap: 12, pad: 16, fillHex: "#1E293B", fillName: "m3/media", tokenVar: "--surface-900" } },
+      { id: "wp-3", label: "❖ 04 / Review Result", inspector: { name: "04 / Review Result", x: 1300, y: 110, w: 360, h: 780, r: 24, gap: 12, pad: 20, fillHex: "#27AE60", fillName: "m3/success", tokenVar: "--success" } },
+      { id: "wp-4", label: "❖ 05–06 / Paywall & Settings", inspector: { name: "05–06 / Paywall & Settings", x: 1710, y: 110, w: 360, h: 780, r: 24, gap: 16, pad: 20, fillHex: "#2F80ED", fillName: "m3/primary", tokenVar: "--primary" } },
     ],
     defaultInspector: {
-      name: "Screen / Dual Study Home",
-      x: 188,
-      y: 90,
+      name: "01 / Dual Study Home",
+      x: 70,
+      y: 110,
       w: 360,
       h: 780,
-      r: 28,
+      r: 24,
       gap: 16,
       pad: 20,
       fillHex: "#2F80ED",
@@ -133,26 +133,25 @@ const FIGMA_TABS = [
   },
   {
     id: "pulse",
-    tabLabel: "Pulse — Web",
+    tabLabel: "Pulse — 3 Pages",
     fileName: "Pulse — Sports & Fitness",
-    fileSub: "Responsive Website UI",
-    frameLabel: "❖ Pulse / Landing Hero — Desktop 1920",
+    fileSub: "Responsive Web · 3 Pages",
+    frameLabel: "❖ Pulse / Landing Hero, Blog Portal & Search Results",
     image: "/assets/figma-pulse.png",
-    aspect: "1800 / 895",
+    aspect: "2560 / 1480",
     projectSlug: "pulse",
     interactiveTargets: false,
     layers: [
-      { id: "pl-1", label: "❖ Hero / Typography & CTA", inspector: { name: "Hero / Typography & CTA", x: 1040, y: 290, w: 660, h: 420, r: 16, gap: 20, pad: 24, fillHex: "#7C3AED", fillName: "pulse/violet", tokenVar: "--brand-violet" } },
-      { id: "pl-2", label: "❖ Visual / Athlete Mask", inspector: { name: "Visual / Athlete Mask", x: 260, y: 110, w: 460, h: 710, r: 230, gap: 0, pad: 0, fillHex: "#18181B", fillName: "surface/dark", tokenVar: "--ink" } },
-      { id: "pl-3", label: "❖ Widget / Heart Rate Glass", inspector: { name: "Widget / Heart Rate Glass", x: 252, y: 174, w: 204, h: 86, r: 18, gap: 10, pad: 14, fillHex: "#A78BFA", fillName: "glass/tint", tokenVar: "--accent-lavender" } },
-      { id: "pl-4", label: "❖ Widget / Calorie Tracker", inspector: { name: "Widget / Calorie Tracker", x: 170, y: 676, w: 274, h: 112, r: 20, gap: 12, pad: 16, fillHex: "#7C3AED", fillName: "pulse/violet", tokenVar: "--brand-violet" } },
+      { id: "pl-1", label: "❖ 01 / Landing Hero", inspector: { name: "01 / Landing Hero", x: 70, y: 85, w: 1920, h: 954, r: 16, gap: 20, pad: 24, fillHex: "#7C3AED", fillName: "pulse/violet", tokenVar: "--brand-violet" } },
+      { id: "pl-2", label: "❖ 02 / Blog & Articles", inspector: { name: "02 / Blog & Articles", x: 1550, y: 85, w: 1920, h: 4192, r: 16, gap: 20, pad: 24, fillHex: "#18181B", fillName: "surface/dark", tokenVar: "--ink" } },
+      { id: "pl-3", label: "❖ 03 / Search Results", inspector: { name: "03 / Search Results", x: 70, y: 860, w: 1920, h: 1334, r: 16, gap: 16, pad: 24, fillHex: "#A78BFA", fillName: "pulse/lavender", tokenVar: "--accent-lavender" } },
     ],
     defaultInspector: {
-      name: "Hero / Typography & CTA",
-      x: 1040,
-      y: 290,
-      w: 660,
-      h: 420,
+      name: "01 / Landing Hero",
+      x: 70,
+      y: 85,
+      w: 1920,
+      h: 954,
       r: 16,
       gap: 20,
       pad: 24,
@@ -167,85 +166,85 @@ const DASHIFY_TARGETS = [
   {
     id: "sig-chart",
     layerId: "layer-chart",
-    name: "Chart / Candlestick",
-    box: { left: 7.5, top: 24.5, width: 49.0, height: 41.5 },
-    cursorAim: { x: 31.5, y: 44.0 },
+    name: "Frame / Web Watchlist & Chart",
+    box: { left: 2.7, top: 5.7, width: 45.3, height: 89.2 },
+    cursorAim: { x: 25.0, y: 46.0 },
     inspector: {
-      x: 96,
-      y: 192,
-      w: 624,
-      h: 324,
+      x: 70,
+      y: 85,
+      w: 1160,
+      h: 1320,
       r: 12,
       gap: 16,
-      pad: 16,
+      pad: 20,
       fillHex: "#00B59D",
       fillName: "signal/teal",
       tokenVar: "--signal-primary",
     },
-    dim: "624 × 324",
+    dim: "1160 × 1320",
     showGuide: false,
   },
   {
     id: "sig-watchlist",
     layerId: "layer-watchlist",
-    name: "Table / Watchlist",
-    box: { left: 57.5, top: 31.0, width: 35.5, height: 57.0 },
-    cursorAim: { x: 75.0, y: 54.0 },
+    name: "Frame / Quick Symbol Search",
+    box: { left: 50.4, top: 5.7, width: 46.9, height: 45.6 },
+    cursorAim: { x: 73.0, y: 28.0 },
     inspector: {
-      x: 730,
-      y: 242,
-      w: 452,
-      h: 444,
+      x: 1290,
+      y: 85,
+      w: 1200,
+      h: 675,
       r: 12,
-      gap: 8,
+      gap: 12,
       pad: 16,
       fillHex: "#00C4A7",
-      fillName: "signal/table-head",
+      fillName: "signal/accent",
       tokenVar: "--signal-accent",
     },
-    dim: "452 × 444",
+    dim: "1200 × 675",
     showGuide: true,
   },
   {
     id: "sig-orderbook",
     layerId: "layer-orderbook",
-    name: "Grid / Order Book",
-    box: { left: 7.5, top: 67.5, width: 27.5, height: 20.5 },
-    cursorAim: { x: 21.0, y: 77.5 },
+    name: "Frame / Responsive Landing",
+    box: { left: 50.4, top: 56.4, width: 22.3, height: 38.5 },
+    cursorAim: { x: 61.5, y: 74.0 },
     inspector: {
-      x: 96,
-      y: 526,
-      w: 350,
-      h: 160,
-      r: 10,
+      x: 1290,
+      y: 835,
+      w: 570,
+      h: 570,
+      r: 12,
       gap: 12,
-      pad: 14,
+      pad: 16,
       fillHex: "#FFFFFF",
       fillName: "surface/card",
       tokenVar: "--surface",
     },
-    dim: "350 × 160",
+    dim: "570 × 570",
     showGuide: false,
   },
   {
     id: "sig-symbol",
     layerId: "layer-symbol",
-    name: "Card / Symbol Info",
-    box: { left: 36.0, top: 67.5, width: 20.5, height: 20.5 },
-    cursorAim: { x: 46.0, y: 77.5 },
+    name: "Frame / News & Codal Feed",
+    box: { left: 74.6, top: 56.4, width: 22.7, height: 38.5 },
+    cursorAim: { x: 85.5, y: 74.0 },
     inspector: {
-      x: 458,
-      y: 526,
-      w: 260,
-      h: 160,
-      r: 10,
+      x: 1910,
+      y: 835,
+      w: 580,
+      h: 570,
+      r: 12,
       gap: 12,
       pad: 16,
       fillHex: "#1E293B",
       fillName: "ink/primary",
       tokenVar: "--ink",
     },
-    dim: "260 × 160",
+    dim: "580 × 570",
     showGuide: false,
   },
 ];
@@ -493,9 +492,12 @@ export function renderHeroFigmaStage(lang = "en") {
                 <span aria-hidden="true">▾</span>
               </button>
               <div class="fg-zoom-menu" id="fg-zoom-menu" role="menu" hidden>
+                <button type="button" class="fg-zoom-opt" data-zoom="0.5" role="menuitem">Zoom to 50%</button>
                 <button type="button" class="fg-zoom-opt" data-zoom="0.75" role="menuitem">Zoom to 75%</button>
                 <button type="button" class="fg-zoom-opt is-active" data-zoom="1" role="menuitem">Zoom to 100%</button>
-                <button type="button" class="fg-zoom-opt" data-zoom="1.25" role="menuitem">Zoom to 125%</button>
+                <button type="button" class="fg-zoom-opt" data-zoom="1.5" role="menuitem">Zoom to 150%</button>
+                <button type="button" class="fg-zoom-opt" data-zoom="2" role="menuitem">Zoom to 200%</button>
+                <button type="button" class="fg-zoom-opt" data-zoom="2.5" role="menuitem">Zoom to 250%</button>
                 <div class="fg-zoom-divider"></div>
                 <button type="button" class="fg-zoom-opt" id="fg-zoom-reset" role="menuitem"><span>Reset view</span> ${ICON_RESET}</button>
               </div>
@@ -528,7 +530,7 @@ export function renderHeroFigmaStage(lang = "en") {
 
             <div class="fg-insp-block" id="fg-project-link-wrap" hidden>
               <a class="fg-open-project-btn" id="fg-open-project-btn" href="/${lang}/work/">
-                <span>${lang === "fa" ? "مشاهده معرفی پروژه" : "Open project overview"}</span> ${ICON_ARROW_UP_RIGHT}
+                <span>${lang === "fa" ? "بررسی پروژه" : "Open project overview"}</span> ${ICON_ARROW_UP_RIGHT}
               </a>
             </div>
 
@@ -583,9 +585,12 @@ export function renderHeroFigmaStage(lang = "en") {
 
           <!-- Quick Zoom Cycle Pill inside Bottom Dock (accessible on all viewports) -->
           <div class="fg-dock-zoom" role="group" aria-label="Zoom">
+            <button type="button" class="fg-dz-btn" id="fg-zoom-out" title="Zoom Out (-)" aria-label="Zoom out">−</button>
             <button type="button" class="fg-dz-btn" data-zoom="0.75">75%</button>
             <button type="button" class="fg-dz-btn is-active" data-zoom="1">100%</button>
-            <button type="button" class="fg-dz-btn" data-zoom="1.25">125%</button>
+            <button type="button" class="fg-dz-btn" data-zoom="1.5">150%</button>
+            <button type="button" class="fg-dz-btn" data-zoom="2">200%</button>
+            <button type="button" class="fg-dz-btn" id="fg-zoom-in" title="Zoom In (+)" aria-label="Zoom in">+</button>
           </div>
 
           <span class="fg-dock-sep" aria-hidden="true"></span>
@@ -838,13 +843,21 @@ export function initHeroFigmaStage() {
     });
   }
 
-  function setZoom(nextZoom) {
-    zoom = nextZoom;
-    const limitX = 160 * zoom;
-    const limitY = 120 * zoom;
+  function getPanLimits() {
+    const abW = artboard?.offsetWidth || 760;
+    const abH = artboard?.offsetHeight || 460;
+    return {
+      limitX: Math.max(240, abW * zoom * 0.65),
+      limitY: Math.max(180, abH * zoom * 0.65),
+    };
+  }
+
+  function setZoom(nextZoom, animate = true) {
+    zoom = Math.max(0.5, Math.min(3.0, Math.round(nextZoom * 100) / 100));
+    const { limitX, limitY } = getPanLimits();
     panX = Math.max(-limitX, Math.min(limitX, panX));
     panY = Math.max(-limitY, Math.min(limitY, panY));
-    applyTransform(true);
+    applyTransform(animate);
     closeZoomMenu();
   }
 
@@ -1161,7 +1174,7 @@ export function initHeroFigmaStage() {
     if (mobileProjectBtn && mobileProjectLabel) {
       if (tab.projectSlug) {
         mobileProjectBtn.href = `/${lang}/work/${tab.projectSlug}/`;
-        mobileProjectLabel.textContent = lang === "fa" ? "مشاهده معرفی پروژه" : "Open Project Overview";
+        mobileProjectLabel.textContent = lang === "fa" ? "بررسی پروژه" : "Open Project Overview";
       } else {
         mobileProjectBtn.href = `/${lang}/work/`;
         mobileProjectLabel.textContent = lang === "fa" ? "مشاهده همه پروژه‌ها" : "Explore All Projects";
@@ -1213,7 +1226,23 @@ export function initHeroFigmaStage() {
   stage.querySelectorAll("[data-zoom]").forEach((btn) => {
     btn.addEventListener("click", () => setZoom(parseFloat(btn.getAttribute("data-zoom"))));
   });
+  stage.querySelector("#fg-zoom-in")?.addEventListener("click", () => setZoom(zoom + 0.25));
+  stage.querySelector("#fg-zoom-out")?.addEventListener("click", () => setZoom(zoom - 0.25));
   zoomResetBtn?.addEventListener("click", resetView);
+
+  // Authentic Figma Ctrl+Wheel / Trackpad Pinch Zoom directly on Canvas
+  canvas.addEventListener(
+    "wheel",
+    (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.18 : -0.18;
+        setZoom(zoom + delta, false);
+        guestOverrideUntil = Date.now() + 6000;
+      }
+    },
+    { passive: false }
+  );
 
   const handleCopyCss = async (btn) => {
     const css = buildCssSnippet(currentInspectorData);
@@ -1295,6 +1324,15 @@ export function initHeroFigmaStage() {
     if (e.shiftKey && key === "d") {
       e.preventDefault();
       setDevMode(!isDevMode);
+    } else if (key === "=" || key === "+") {
+      e.preventDefault();
+      setZoom(zoom + 0.25);
+    } else if (key === "-" || key === "_") {
+      e.preventDefault();
+      setZoom(zoom - 0.25);
+    } else if (key === "0") {
+      e.preventDefault();
+      resetView();
     } else if (key === "v") {
       setTool("move");
     } else if (key === "h") {
@@ -1321,8 +1359,7 @@ export function initHeroFigmaStage() {
     if (!isPanning) return;
     const dx = e.clientX - panStartX;
     const dy = e.clientY - panStartY;
-    const limitX = 160 * zoom;
-    const limitY = 120 * zoom;
+    const { limitX, limitY } = getPanLimits();
     panX = Math.max(-limitX, Math.min(limitX, panOriginX + dx));
     panY = Math.max(-limitY, Math.min(limitY, panOriginY + dy));
     applyTransform(false);
@@ -1361,7 +1398,7 @@ export function initHeroFigmaStage() {
   canvas.addEventListener("pointerdown", (e) => {
     if (e.target.closest(".fg-bottom-dock, .fg-island, .fg-comment-composer, .fg-comment-pin")) return;
 
-    if (activeTool === "hand") {
+    if (activeTool === "hand" || activeTool === "move") {
       isPanning = true;
       panStartX = e.clientX;
       panStartY = e.clientY;
