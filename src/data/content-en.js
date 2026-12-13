@@ -39,7 +39,7 @@ export const CONTENT_EN = {
 
   hero: {
     eyebrow: "PRODUCT DESIGNER · PROBLEM DISCOVERY & SYSTEMS THINKING",
-    headline: "I uncover the real problem first — then design products that feel effortless.",
+    headline: "Behind every effortless experience is a complex problem clearly understood.",
     intro: [
       "I'm Alireza, a Product Designer with 5+ years of experience across B2B, B2C, fintech, gaming, AI, and digital services.",
       "My work starts with deep problem discovery — uniting user research, product thinking, and design systems to turn complex challenges into clear, scalable experiences.",
@@ -150,7 +150,7 @@ export const CONTENT_EN = {
         num: "01",
         title: "Problem Discovery & Framing",
         description:
-          "Question assumptions early. Combine qualitative interviews, behavioral analytics, and stakeholder alignment to separate root causes from surface symptoms before committing to a solution.",
+          "Question assumptions early. Combine qualitative interviews, cross-platform data monitoring (GA4, Clarity, Metabase, Firebase), and stakeholder alignment to separate root causes from surface symptoms before committing to a solution.",
       },
       {
         num: "02",
@@ -172,9 +172,9 @@ export const CONTENT_EN = {
       },
       {
         num: "05",
-        title: "Co-Delivery & Post-Launch Iteration",
+        title: "Co-Delivery & Post-Launch Data Tracking",
         description:
-          "Stay close through engineering QA and launch. Track real funnel metrics, heatmaps, and user feedback to measure impact and fuel the next discovery cycle.",
+          "Stay close through engineering QA and launch. Continuously monitor funnel metrics, heatmaps, and behavioral signals across analytics platforms to measure real impact and fuel the next discovery cycle.",
       },
     ],
   },

@@ -9,14 +9,14 @@
    - Practical Contact with Subtle Mouse-Reactive Dot Field Canvas
    ========================================================================== */
 
-import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-0747";
-import { PROFILE } from "../data/content-en.js?v=20261213-0747";
-import { SITE_CONFIG } from "../config.js?v=20261213-0747";
-import { renderProjectCard } from "../components/project-card.js?v=20261213-0747";
-import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-0747";
-import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-0747";
-import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-0747";
-import { trackEvent } from "../lib/analytics.js?v=20261213-0747";
+import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-0801";
+import { PROFILE } from "../data/content-en.js?v=20261213-0801";
+import { SITE_CONFIG } from "../config.js?v=20261213-0801";
+import { renderProjectCard } from "../components/project-card.js?v=20261213-0801";
+import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-0801";
+import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-0801";
+import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-0801";
+import { trackEvent } from "../lib/analytics.js?v=20261213-0801";
 
 /* Curated Flagship Products & Companies in Strategic Impact Order */
 const MARQUEE_BRANDS = [
@@ -403,10 +403,11 @@ export function renderHomePage(content) {
             <div class="cz-step ${i % 2 === 0 ? "cz-step--right" : "cz-step--left"}" data-cz-step="${i}">
               <span class="cz-step__dot" aria-hidden="true"></span>
               <article class="cz-card">
-                <div class="cz-card__icon" aria-hidden="true">${PRINCIPLE_GLYPHS[i]}</div>
-                <p class="cz-card__body">
-                  <strong>${p.title}.</strong> ${p.description}
-                </p>
+                <div class="cz-card__head">
+                  <div class="cz-card__icon" aria-hidden="true">${PRINCIPLE_GLYPHS[i]}</div>
+                  <h3 class="cz-card__title">${p.title}</h3>
+                </div>
+                <p class="cz-card__body">${p.description}</p>
               </article>
             </div>
           `

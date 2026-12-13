@@ -1105,8 +1105,8 @@ html[dir="rtl"] .exp-detail__meta .pill {
 
 .cz-card {
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
+  flex-direction: column;
+  gap: 12px;
   padding: 20px 22px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1160,15 +1160,24 @@ html[dir="rtl"] .cz-step--left .cz-card {
   color: var(--accent-sky);
 }
 
-.cz-card__body {
-  font-size: 0.92rem;
-  color: var(--ink-muted);
-  line-height: 1.65;
+.cz-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.cz-card__body strong {
+.cz-card__title {
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--ink);
-  font-weight: 600;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.cz-card__body {
+  font-size: 0.91rem;
+  color: var(--ink-muted);
+  line-height: 1.75;
 }
 
 /* --- 06. Interactive 2-Column Experience Split View (Flush Height, Zero Dead Space) --- */
