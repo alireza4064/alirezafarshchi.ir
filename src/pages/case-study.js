@@ -10,13 +10,13 @@
      galleries with lightbox, and Full-View Figma launcher for Gol ya Pooch.
    ========================================================================== */
 
-import { getProjectBySlug } from "../data/projects.js?v=20261213-1540";
-import { SITE_CONFIG } from "../config.js?v=20261213-1540";
-import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-1540";
-import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-1540";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1540";
+import { getProjectBySlug } from "../data/projects.js?v=20261213-1552";
+import { SITE_CONFIG } from "../config.js?v=20261213-1552";
+import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-1552";
+import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-1552";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1552";
 
-const ASSET_V = "20261213-1540";
+const ASSET_V = "20261213-1552";
 
 // SHA-256 hash of the portfolio case-study access code (no plaintext secret in JS)
 const PORTAL_ACCESS_HASH = "76a5283433fad9cdbd74ca5d21302dab8916bf7f441bbaa4ca46ac17db5edf56";
@@ -123,55 +123,41 @@ function getRichCaseStudyData(slug, lang) {
     return {
       title: isFa ? "کیس‌استادی اپلیکیشن Signal" : "Signal Application — Product Design Case Study",
       subtitle: isFa
-        ? "مروری ساختارمند بر اقدامات یک‌ساله تیم محصول Signal در توسعه دیزاین سیستم، بهبود کاربردپذیری، دسترس‌پذیری و تصمیم‌گیری داده‌محور."
-        : "A structured look at one year of product design initiatives on Signal (5M+ users): Design System, Usability, Accessibility, and Analytics.",
+        ? "مروری ساختارمند بر یک سال بهبود دیزاین سیستم، کاربردپذیری، UX Writing، دسترس‌پذیری و تصمیم‌گیری داده‌محور در اپلیکیشن Signal."
+        : "A structured breakdown of one year of product design improvements on Signal (5M+ users): Design System, Usability, UX Writing, Accessibility, and Analytics.",
       meta: isFa
         ? [
             { label: "محصول", value: "Signal (دستیار بورس و رمزارز)" },
+            { label: "بازه بررسی", value: "فروردین ۱۴۰۱ — فروردین ۱۴۰۲" },
             { label: "مقیاس", value: "+۵ میلیون کاربر" },
-            { label: "محورها", value: "دیزاین سیستم · Usability · Accessibility" },
             { label: "ابزارهای دیتا", value: "Clarity · Firebase · Analytics" },
           ]
         : [
             { label: "Product", value: "Signal Financial Assistant" },
+            { label: "Period", value: "Farvardin 1401 — Farvardin 1402" },
             { label: "Scale", value: "5M+ Users" },
-            { label: "Core Pillars", value: "Design System · Usability · Accessibility" },
             { label: "Analytics Stack", value: "Clarity · Firebase · Analytics" },
           ],
+      signalVisualBlocks: true,
       sections: isFa
         ? [
             {
-              heading: "۴ محور اصلی تیم محصول در یک سال گذشته",
+              heading: "جمع‌بندی و نقش تیم محصول",
               bullets: [
-                "توسعه و یکپارچه‌سازی دیزاین سیستم Signal برای تسریع تحویل و حفظ انسجام در بازارها و خدمات متعدد.",
-                "بهبود کاربردپذیری (Usability) در مسیرهای کلیدی بررسی بازارها، دارایی‌ها و خدمات مالی.",
-                "ارتقای دسترس‌پذیری (Accessibility)، کنتراست و خوانایی در تم تیره و روشن.",
-                "استفاده مستمر از ابزارهای تحلیل رفتار کاربر مانند Microsoft Clarity، Firebase و Google Analytics برای کشف مسئله و ارزیابی تغییرات.",
+                "بخش عمده این بهبودها به پیشنهاد مستقیم تیم محصول و بر پایه تحلیل رفتار واقعی کاربران در Clarity، Firebase و Google Analytics تعریف و اجرا شد.",
+                "موارد ارائه‌شده در این کیس‌استادی تنها بخش کوچکی از اقدامات یک‌ساله تیم طراحی و محصول Signal است.",
               ],
             },
           ]
         : [
             {
-              heading: "4 Core Product Team Initiatives",
+              heading: "Team Impact & Context",
               bullets: [
-                "Developed and scaled the Signal Design System across markets, portfolio, and financial services.",
-                "Improved core Usability across market discovery, watchlists, and high-frequency financial journeys.",
-                "Elevated Accessibility, visual contrast, and legibility across dark and light interfaces.",
-                "Expanded behavioral data monitoring with Microsoft Clarity, Firebase, and Analytics to guide iterations.",
+                "Most of these improvements were initiated and recommended directly by the product team, backed by behavioral analysis in Microsoft Clarity, Firebase, and Analytics.",
+                "These highlights represent a focused selection from a full year of continuous iteration across Signal.",
               ],
             },
           ],
-      galleryTitle: isFa ? "ارائه کامل کیس‌استادی Signal (۸ اسلاید)" : "Signal Case Study Presentation (8 Slides)",
-      gallery: [
-        { label: "01 / Introduction to Signal Application", src: `/assets/case-studies/signal/01-intro.jpg?v=${ASSET_V}` },
-        { label: "02 / Product Team Focus Areas", src: `/assets/case-studies/signal/02-goals.jpg?v=${ASSET_V}` },
-        { label: "03 / Signal Case Study — Part 3", src: `/assets/case-studies/signal/03-slide.jpg?v=${ASSET_V}` },
-        { label: "04 / Signal Case Study — Part 4", src: `/assets/case-studies/signal/04-slide.jpg?v=${ASSET_V}` },
-        { label: "05 / Signal Case Study — Part 5", src: `/assets/case-studies/signal/05-slide.jpg?v=${ASSET_V}` },
-        { label: "06 / Signal Case Study — Part 6", src: `/assets/case-studies/signal/06-slide.jpg?v=${ASSET_V}` },
-        { label: "07 / Signal Case Study — Part 7", src: `/assets/case-studies/signal/07-slide.jpg?v=${ASSET_V}` },
-        { label: "08 / Signal Case Study — Part 8", src: `/assets/case-studies/signal/08-slide.jpg?v=${ASSET_V}` },
-      ],
     };
   }
 
@@ -299,6 +285,132 @@ function getRichCaseStudyData(slug, lang) {
   return null;
 }
 
+function renderSignalVisualBlocks(isFa) {
+  return `
+    <!-- 1. Hero Achievement Metric -->
+    <section class="cs-impact-hero">
+      <div class="cs-impact-hero__eyebrow">${isFa ? "دستاورد کلیدی · فروردین ۱۴۰۱ تا فروردین ۱۴۰۲" : "KEY ACHIEVEMENT · FARVARDIN 1401 – FARVARDIN 1402"}</div>
+      <div class="cs-impact-hero__title">${isFa ? "میانگین زمان تعامل کاربران (Average Engagement Time)" : "Average User Engagement Time"}</div>
+      <div class="cs-impact-hero__flow" dir="ltr">
+        <span class="cs-impact-hero__before">2m 08s</span>
+        <span class="cs-impact-hero__arrow" aria-hidden="true">→</span>
+        <span class="cs-impact-hero__after">18m 07s</span>
+        <span class="cs-impact-hero__badge">~8.5×</span>
+      </div>
+    </section>
+
+    <!-- 2. Four Core Pillars -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۱ · چهار محور اصلی تیم محصول در یک سال گذشته" : "01 · Four Core Product Team Initiatives"}</h2>
+      <div class="cs-pillars">
+        <div class="cs-pillar">
+          <span class="cs-pillar__num">01</span>
+          <h3>${isFa ? "توسعه دیزاین سیستم" : "Develop the Design System"}</h3>
+          <p>${isFa ? "ساخت و یکپارچه‌سازی کامپوننت‌ها و توکن‌های بصری برای حفظ انسجام در تمام بازارها و سرویس‌های اپلیکیشن." : "Unified components and visual tokens to maintain consistency across markets, portfolios, and services."}</p>
+        </div>
+        <div class="cs-pillar">
+          <span class="cs-pillar__num">02</span>
+          <h3>${isFa ? "بهبود کاربردپذیری (Usability)" : "Improve Usability"}</h3>
+          <p>${isFa ? "بازطراحی فلوهای کلیدی، اصلاح معماری صفحه اصلی و بهبود میکروکپی‌ها بر اساس تست کاربردپذیری." : "Streamlined core user flows, restructured homepage hierarchy, and refined UX writing via content testing."}</p>
+        </div>
+        <div class="cs-pillar">
+          <span class="cs-pillar__num">03</span>
+          <h3>${isFa ? "ارتقای دسترس‌پذیری (Accessibility)" : "Improve Accessibility"}</h3>
+          <p>${isFa ? "اصلاح نسبت کنتراست رنگ‌ها، استانداردسازی سایز تایپوگرافی، چیدمان شفاف و افزودن Alt تصاویر در وب‌سایت." : "Fixed WCAG contrast ratios, standardized text sizes, clarified layouts, and added website image alt attributes."}</p>
+        </div>
+        <div class="cs-pillar">
+          <span class="cs-pillar__num">04</span>
+          <h3>${isFa ? "تحلیل داده‌محور رفتار کاربر" : "Behavioral Analytics Stack"}</h3>
+          <p>${isFa ? "بهره‌گیری مستمر از Microsoft Clarity، Firebase و Google Analytics برای کشف گلوگاه‌ها و سنجش اثر تغییرات." : "Embedded Microsoft Clarity, Firebase, and Analytics into design decisions to measure real behavioral impact."}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Usability: Homepage Redesign (Before / After) -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۲ · بازطراحی صفحه اصلی (User Flow & Layout)" : "02 · Homepage Redesign (User Flow & Layout)"}</h2>
+      <div class="cs-compare-grid">
+        <div class="cs-compare-card is-before">
+          <span class="cs-compare-tag">${isFa ? "قبل از بازطراحی (Before)" : "Before"}</span>
+          <h3>${isFa ? "گرید یکنواخت ۱۲ تایی بدون تفکیک اولویت" : "Flat 12-Tile Grid Without Clear Hierarchy"}</h3>
+          <ul>
+            <li>${isFa ? "قرارگیری هم‌سطح ۱۲ بخش مختلف (سهام، ارز دیجیتال، بیمه، مسکن، کارگزاری، بانک و...) در یک گرید شلوغ." : "12 diverse categories (stocks, crypto, insurance, real estate, banking, etc.) packed into one undifferentiated grid."}</li>
+            <li>${isFa ? "نبود مرزبندی روشن بین «بازارها» و «خدمات مالی» که زمان یافتن هدف کاربر را بالا می‌برد." : "No visual separation between Markets and Financial Services, increasing scan time and cognitive load."}</li>
+            <li>${isFa ? "سه بنر سنگین و هم‌وزن در پایین صفحه بدون مسیر سرمایه‌گذاری یکپارچه." : "Three heavy stacked banners at the bottom with no unified primary investment entry point."}</li>
+          </ul>
+        </div>
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "بعد از بازطراحی (After)" : "After"}</span>
+          <h3>${isFa ? "معماری لایه‌بندی‌شده: بازارها، سرمایه‌گذاری و خدمات" : "Structured Hierarchy: Markets, Investing & Services"}</h3>
+          <ul>
+            <li>${isFa ? "تفکیک واضح بخش «بازارها» به ۶ بازار پرکاربرد (ارز دیجیتال، سهام، طلا و ارز، بازار جهانی، خودرو، صندوق‌ها) + لینک «مشاهده همه»." : "Focused 6-card Markets section (Crypto, Stocks, Gold & FX, Global, Auto, Funds) with a clean 'View All' action."}</li>
+            <li>${isFa ? "قرارگیری دکمه شفاف «سرمایه‌گذاری» به‌عنوان مسیر اصلی تبدیل در مرکز صفحه." : "Prominent dedicated 'Invest' CTA anchored cleanly between markets and services."}</li>
+            <li>${isFa ? "بخش مجزای «خدمات» (احراز هویت سجام، امور بانکی، ثبت‌نام کارگزاری، درخواست سبدگردانی) با دسترسی سریع." : "Dedicated Services strip (Sejam Auth, Banking, Brokerage Signup, Portfolio Request) for fast task access."}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. UX Writing (Content User Testing) -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۳ · بهبود UX Writing (مبتنی بر Content User Testing)" : "03 · UX Writing & Content User Testing"}</h2>
+      <p style="color:var(--ink-muted);margin-bottom:18px;">
+        ${
+          isFa
+            ? "گاهی ریشه مشکل در طراحی پیچیده نیست؛ در تست محتوای صفحه «طلا و ارز» مشخص شد کاربران با دیدن دکمه مبهم «بیشتر» متوجه نمی‌شدند نرخ صرافی ملی، سنا و نیما کجاست. یک تغییر کوچک در میکروکپی، مسیر را کاملاً شفاف کرد:"
+            : "Sometimes the usability friction is small and lives in the copy. Content user testing on the Gold & Currency screen revealed that a generic 'More' button hid official exchange rates (National Exchange, Sana, Nima):"
+        }
+      </p>
+      <div class="cs-compare-grid">
+        <div class="cs-compare-card is-before">
+          <span class="cs-compare-tag">${isFa ? "میکروکپی قبلی (مبهم)" : "Before (Ambiguous)"}</span>
+          <div class="cs-copy-demo" dir="rtl">
+            <span class="cs-copy-pill is-old">بیشتر</span>
+          </div>
+          <p class="cs-compare-note">${isFa ? "کاربر حدس نمی‌زند پشت این دکمه نرخ ارزهای صرافی ملی، سنا و نیما قرار دارد." : "Generic label gives zero scent of information about Sana, Nima, or National Exchange rates."}</p>
+        </div>
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "میکروکپی جدید (شفاف و راهنما)" : "After (Clear & Contextual)"}</span>
+          <div class="cs-copy-demo" dir="rtl">
+            <span class="cs-copy-pill is-new">سایر ارزها (صرافی ملی، سنا، نیما و ...)</span>
+          </div>
+          <p class="cs-compare-note">${isFa ? "کاربر بلافاصله می‌فهمد دقیقاً چه نرخ‌هایی با کلیک روی این بخش نمایش داده می‌شود." : "Specific, scannable microcopy immediately tells users which official rates live behind the button."}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Accessibility & WCAG Contrast Ratio -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۴ · دسترس‌پذیری و اصلاح نسبت کنتراست (WCAG Accessibility)" : "04 · Accessibility & WCAG Contrast Ratio Audit"}</h2>
+      <div class="cs-compare-grid">
+        <div class="cs-wcag-card is-fail">
+          <div class="cs-wcag-card__head">
+            <span class="cs-compare-tag">${isFa ? "قبل (Before)" : "Before"}</span>
+            <span class="cs-wcag-badge is-fail">2.12 · ${isFa ? "ضعیف (Fail)" : "Very Poor"}</span>
+          </div>
+          <div class="cs-wcag-btn-preview" style="background:#00C8B5;color:#FFFFFF;">ذخیره</div>
+          <div class="cs-wcag-swatches" dir="ltr">
+            <span><i style="background:#FFFFFF;border:1px solid #cbd5e1;"></i> Text: #FFFFFF</span>
+            <span><i style="background:#00C8B5;"></i> Bg: #00C8B5</span>
+          </div>
+        </div>
+
+        <div class="cs-wcag-card is-pass">
+          <div class="cs-wcag-card__head">
+            <span class="cs-compare-tag">${isFa ? "بعد (After)" : "After"}</span>
+            <span class="cs-wcag-badge is-pass">7.94 · ${isFa ? "عالی (WCAG AAA)" : "Very Good · AAA"}</span>
+          </div>
+          <div class="cs-wcag-btn-preview" style="background:#00C8B5;color:#1B1E1D;">ذخیره</div>
+          <div class="cs-wcag-swatches" dir="ltr">
+            <span><i style="background:#1B1E1D;"></i> Text: #1B1E1D</span>
+            <span><i style="background:#00C8B5;"></i> Bg: #00C8B5</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 function renderRichCaseStudy(data, project, content, unlockedKey = "") {
   const isFa = content.lang === "fa";
   const prefix = `/${content.lang}`;
@@ -415,7 +527,7 @@ function renderRichCaseStudy(data, project, content, unlockedKey = "") {
       }
 
       ${metaHtml ? `<div class="cs-meta-grid">${metaHtml}</div>` : ""}
-      <div class="overview-content">${sectionsHtml}${tableHtml}${galleryHtml}</div>
+      <div class="overview-content">${data.signalVisualBlocks ? renderSignalVisualBlocks(isFa) : ""}${sectionsHtml}${tableHtml}${galleryHtml}</div>
 
       <div class="ff-lightbox" id="cs-lightbox" hidden>
         <div class="ff-lightbox__backdrop" id="cs-lb-close"></div>

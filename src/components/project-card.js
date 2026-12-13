@@ -2,7 +2,7 @@
    Uniform Clean Project Card Component (4:3 Ratio, Consistent Grid)
    ========================================================================== */
 
-import { dirArrow } from "./icons.js?v=20261213-1540";
+import { dirArrow } from "./icons.js?v=20261213-1552";
 
 export function renderAbstractVisualSvg(seedIndex = 0) {
   const variants = [
