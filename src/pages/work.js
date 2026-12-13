@@ -3,13 +3,13 @@
    & Compact Auto-Rotating Case Studies Promo Banner
    ========================================================================== */
 
-import { PROJECTS } from "../data/projects.js?v=20261213-1630";
-import { renderProjectCard } from "../components/project-card.js?v=20261213-1630";
+import { PROJECTS } from "../data/projects.js?v=20261213-1635";
+import { renderProjectCard } from "../components/project-card.js?v=20261213-1635";
 import {
   renderCaseStudiesPromoBanner,
   initCaseStudiesPromoBanners,
-} from "../components/case-studies-banner.js?v=20261213-1630";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1630";
+} from "../components/case-studies-banner.js?v=20261213-1635";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1635";
 
 function getCategoryLabel(cat, content) {
   if (content.lang === "fa" && content.workPage.categoryLabels?.[cat]) {

@@ -6,10 +6,10 @@
      corner popup with direct Telegram delivery!
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261213-1630";
-import { SITE_CONFIG } from "../config.js?v=20261213-1630";
-import { ICON_CLOSE, ICON_ARROW_UP_RIGHT, dirArrow } from "./icons.js?v=20261213-1630";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1630";
+import { PROFILE } from "../data/content-en.js?v=20261213-1635";
+import { SITE_CONFIG } from "../config.js?v=20261213-1635";
+import { ICON_CLOSE, ICON_ARROW_UP_RIGHT, dirArrow } from "./icons.js?v=20261213-1635";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1635";
 
 export function renderContactPopup(content) {
   const isFa = content.lang === "fa";

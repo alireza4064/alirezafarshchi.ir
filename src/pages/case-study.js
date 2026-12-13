@@ -10,13 +10,13 @@
      galleries with lightbox, and Full-View Figma launcher for Gol ya Pooch.
    ========================================================================== */
 
-import { getProjectBySlug } from "../data/projects.js?v=20261213-1630";
-import { SITE_CONFIG } from "../config.js?v=20261213-1630";
-import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-1630";
-import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-1630";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1630";
+import { getProjectBySlug } from "../data/projects.js?v=20261213-1635";
+import { SITE_CONFIG } from "../config.js?v=20261213-1635";
+import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-1635";
+import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-1635";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1635";
 
-const ASSET_V = "20261213-1630";
+const ASSET_V = "20261213-1635";
 
 // SHA-256 hash of the portfolio case-study access code (no plaintext secret in JS)
 const PORTAL_ACCESS_HASH = "76a5283433fad9cdbd74ca5d21302dab8916bf7f441bbaa4ca46ac17db5edf56";
@@ -284,7 +284,7 @@ function getRichCaseStudyData(slug, lang) {
 
   if (slug === "part-crm-hr") {
     return {
-      title: isFa ? "کیس‌استادی سیستم اتوماسیون اداری و منابع انسانی پارت (نورپیما)" : "Part Employee Administration System (Noorpeyma) — UX Research & Redesign",
+      title: isFa ? "کیس‌استادی سیستم اتوماسیون اداری و منابع انسانی پارت" : "Part Employee Administration System — UX Research & Redesign",
       subtitle: isFa
         ? "پژوهش جامع ۴ هفته‌ای در تیم ۱۲ نفره برای بازطراحی ماژول‌های کلیدی سامانه اداری و HR پارت (رزرو غذا، درخواست مرخصی و داشبورد) با نظرسنجی، ارزیابی هیوریستیک، ۱۵ مصاحبه عمیق و Card Sorting."
         : "A 4-week UX research & redesign case study with a 12-member team on Part Software Group's Employee Administration System (Food Reservation, Leave Requests & Dashboard) using Surveys, Heuristics, 15 Interviews & Card Sorting.",

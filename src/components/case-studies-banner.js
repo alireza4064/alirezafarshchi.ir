@@ -8,9 +8,9 @@
    all flagship case studies, pause-on-hover, click dots, arrows & swipe.
    ========================================================================== */
 
-import { dirArrow } from "./icons.js?v=20261213-1630";
+import { dirArrow } from "./icons.js?v=20261213-1635";
 
-const ASSET_V = "20261213-1630";
+const ASSET_V = "20261213-1635";
 
 export const CASE_STUDY_SLIDES = [
   {
@@ -64,7 +64,7 @@ export const CASE_STUDY_SLIDES = [
     protected: true,
     en: {
       tag: "CASE STUDY · UX RESEARCH",
-      title: "Part Employee Administration (Noorpeyma)",
+      title: "Part Employee Administration System",
       desc: "4-week research with 12 members: 15 interviews, personas, card sorting & desktop UI redesign.",
       metric: "15 Interviews · Card Sorting · 4 Weeks",
       cta: "Read Case Study",
@@ -72,7 +72,7 @@ export const CASE_STUDY_SLIDES = [
     },
     fa: {
       tag: "کیس‌استادی · پژوهش UX سازمانی",
-      title: "اتوماسیون اداری و منابع انسانی پارت (نورپیما)",
+      title: "اتوماسیون اداری و منابع انسانی پارت",
       desc: "پژوهش ۴ هفته‌ای در تیم ۱۲ نفره: ۱۵ مصاحبه، پرسونا، Card Sorting و بازطراحی داشبورد و غذا/مرخصی.",
       metric: "۱۵ مصاحبه · Card Sorting · ۴ هفته",
       cta: "مشاهده کیس‌استادی",

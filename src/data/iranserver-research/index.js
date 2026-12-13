@@ -2,10 +2,10 @@
    IranServer UX Research Archive — Central Index (Sorted Newest-First)
    ========================================================================== */
 
-import { REPORT_DOMAIN_BENCHMARK } from "./domain-benchmark.js?v=20261213-1630";
-import { REPORT_CLOUD_SERVICES } from "./cloud-services.js?v=20261213-1630";
-import { REPORT_CART_CHECKOUT } from "./cart-checkout.js?v=20261213-1630";
-import { REPORT_HOMEPAGE_QUARTERLY } from "./homepage-quarterly.js?v=20261213-1630";
+import { REPORT_DOMAIN_BENCHMARK } from "./domain-benchmark.js?v=20261213-1635";
+import { REPORT_CLOUD_SERVICES } from "./cloud-services.js?v=20261213-1635";
+import { REPORT_CART_CHECKOUT } from "./cart-checkout.js?v=20261213-1635";
+import { REPORT_HOMEPAGE_QUARTERLY } from "./homepage-quarterly.js?v=20261213-1635";
 
 export const IRANSERVER_REPORTS = [
   REPORT_DOMAIN_BENCHMARK,
