@@ -19,7 +19,7 @@ export const SITE_CONFIG = {
     ASSETS_HOST: "https://eu-assets.i.posthog.com",
     UI_HOST: "https://eu.posthog.com",
     // Set to true after deploying the updated cloudflare-worker/telegram-chat-worker.js
-    USE_PROXY: false,
+    USE_PROXY: true,
     PROXY_PATH: "/m",
   },
 };

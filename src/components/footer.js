@@ -2,7 +2,7 @@
    Site Footer Component
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261210-1338";
+import { PROFILE } from "../data/content-en.js?v=20261213-0527";
 
 export function renderFooter(content) {
   return `

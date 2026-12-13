@@ -6,7 +6,7 @@
    - Tracks Scroll Depth milestones & Outbound Link clicks automatically
    ========================================================================== */
 
-import { SITE_CONFIG } from "../config.js?v=20261210-1338";
+import { SITE_CONFIG } from "../config.js?v=20261213-0527";
 
 const pendingEvents = [];
 let initialized = false;
