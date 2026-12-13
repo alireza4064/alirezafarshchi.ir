@@ -1323,6 +1323,14 @@ html[dir="rtl"] .project-card:hover .project-card__cta-arrow {
   color: var(--ink-subtle);
 }
 
+html[dir="rtl"] .resume-sheet__period {
+  font-family: var(--font-fa);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
 .resume-sheet__domain {
   font-size: 0.78rem;
   color: var(--ink-muted);

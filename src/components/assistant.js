@@ -6,10 +6,10 @@
             with graceful email/Telegram fallback before Worker setup)
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261213-0727";
-import { SITE_CONFIG } from "../config.js?v=20261213-0727";
-import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261213-0727";
-import { trackEvent } from "../lib/analytics.js?v=20261213-0727";
+import { PROFILE } from "../data/content-en.js?v=20261213-0747";
+import { SITE_CONFIG } from "../config.js?v=20261213-0747";
+import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261213-0747";
+import { trackEvent } from "../lib/analytics.js?v=20261213-0747";
 
 const SESSION_KEY = "af-live-chat-session-v1";
 const HISTORY_KEY = "af-live-chat-history-v1";
@@ -67,56 +67,56 @@ function answerFromKnowledgeBase(query, lang) {
   // IranServer
   if (/(iranserver|hosting|vps|bounce|clarity|ga4|ایران\s?سرور|هاست|پرش)/.test(q)) {
     return isFa
-      ? "در **ایران‌سرور** (اردیبهشت تا اسفند ۱۴۰۴ — طراح ارشد محصول)، علیرضا مالکیت کامل دیزاین سیستم (کامپوننت‌ها، توکن‌ها و استایل‌ها) و بازطراحی پنل کاربری و وب‌سایت را در کل محصولات (هاستینگ، دامنه، VPS و سرور اختصاصی) بر عهده داشت. در بازبینی فصلی صفحه اصلی با GA4 و کلاریتی: **۲۲٪ رشد کاربر، ۱۸.۵ واحد درصد کاهش نرخ پرش و ۶.۷ واحد کاهش کلیک‌های بی‌نتیجه** ثبت شد."
+      ? "در **IranServer** (اردیبهشت تا اسفند ۱۴۰۴ — طراح ارشد محصول)، علیرضا مالکیت کامل دیزاین سیستم (کامپوننت‌ها، توکن‌ها و استایل‌ها) و بازطراحی پنل کاربری و وب‌سایت را در کل محصولات (هاستینگ، دامنه، VPS و سرور اختصاصی) بر عهده داشت. در بازبینی فصلی صفحه اصلی با GA4 و Clarity: **۲۲٪ رشد کاربر، ۱۸.۵ واحد درصد کاهش نرخ پرش و ۶.۷ واحد کاهش کلیک‌های بی‌نتیجه** ثبت شد."
       : "At **IranServer** (May 2025 – Mar 2026, Senior Product Designer), Alireza owned the design system end-to-end and redesigned core portal & website flows across hosting, domains, VPS, and dedicated servers. His quarterly UX review (GA4 + Microsoft Clarity) reported **+22% users, an 18.5pt reduction in bounce rate, and -6.7pts dead clicks**.";
   }
 
   // Farano / AI workflow / GovTech
   if (/(farano|govtech|digital console|prd|ai|هوش مصنوعی|فرانو|دولتی)/.test(q)) {
     return isFa
-      ? "در **فرانو** (اسفند ۱۴۰۴ تا اکنون — طراح ارشد محصول روی کنسول دیجیتال ایران)، علیرضا نیازمندی‌های مبهم ذی‌نفعان را با تحقیق شفاف می‌کند و معماری اطلاعات را بر پایه امنیت، حریم خصوصی و سطح دسترسی می‌چیند. او از **هوش مصنوعی** مستقیماً برای تست A/B فلوها، شبیه‌سازی پرسونا، پالایش PRD و نوشتن تست‌کیس استفاده می‌کند."
+      ? "در **Farano** (اسفند ۱۴۰۴ تا اکنون — طراح ارشد محصول روی Iran Digital Console)، علیرضا با کشف دقیق مسئله، نیازمندی‌های مبهم ذی‌نفعان را شفاف می‌کند و معماری اطلاعات را بر پایه امنیت، حریم خصوصی و سطح دسترسی می‌چیند. او از **هوش مصنوعی** مستقیماً برای تست A/B فلوها، شبیه‌سازی پرسونا، پالایش PRD و نوشتن تست‌کیس استفاده می‌کند."
       : "At **Farano** (Mar 2026 – Present, Senior Product Designer on the Iran Digital Console), Alireza resolves conflicting stakeholder requirements through research and designs IA around security, privacy, and access control from day one. He embeds **AI** directly into his workflow for A/B flow testing, persona simulations, PRD refinement, and test-case writing.";
   }
 
   // Made In Iran / Design Systems
   if (/(made in iran|design system|token|tailwind|material|26|مید این ایران|سیستم طراحی|دیزاین سیستم|توکن)/.test(q)) {
     return isFa
-      ? "تجربه دیزاین سیستم علیرضا شامل ۳ محور اصلی است: ۱) ساخت اولین دیزاین سیستم **مید این ایران** از صفر با **۲۶ کامپوننت** در ۴ بستر (خریدار، تأمین‌کننده، ادمین و وب‌سایت) بر پایه Material و Tailwind؛ ۲) مالکیت کامل دیزاین سیستم **ایران‌سرور**؛ ۳) همکاری در ساخت **دیزاین سیستم پارت** با تیم ۱۱ نفره و راه‌اندازی پایپ‌لاین توکن با پلاگین فیگما قبل از پشتیبانی بومی فیگما."
+      ? "تجربه دیزاین سیستم علیرضا شامل ۳ محور اصلی است: ۱) ساخت اولین دیزاین سیستم **Made In Iran** از صفر با **۲۶ کامپوننت** در ۴ بستر (خریدار، تأمین‌کننده، ادمین و وب‌سایت) بر پایه Material و Tailwind؛ ۲) مالکیت کامل دیزاین سیستم **IranServer**؛ ۳) همکاری در ساخت **Part Design System** با تیم ۱۱ نفره و راه‌اندازی پایپ‌لاین توکن با پلاگین Figma قبل از پشتیبانی بومی."
       : "Alireza's design systems experience spans: (1) independently building **Made In Iran's** first design system from scratch (**26 components** across 4 surfaces with Material & Tailwind tokens), (2) owning the **IranServer** design system end-to-end, and (3) co-building **Part Design System** with an 11-person team plus a Figma plugin token workflow ahead of native support.";
   }
 
   // Word+ / Research / PM
   if (/(word\+|word plus|interview|research|pm|product manager|وردپلاس|مصاحبه|تحقیق|مدیر محصول)/.test(q)) {
     return isFa
-      ? "در اپلیکیشن **Word+**، علیرضا هم‌زمان نقش طراح محصول و مدیر محصول را داشت: دیزاین سیستم Material 3 را ساخت، ۴۰ مصاحبه تلفنی برای شخصی‌سازی و ۸ مصاحبه عمیق تبدیل انجام داد، مطالعه را به دو حالت روزانه تفکیک کرد، گیمیفیکیشن و ASMR اضافه کرد و مانع اصلی خرید اشتراک (ابهام پیام نسخه ویژه) را پیدا کرد."
+      ? "در اپلیکیشن **Word+**، علیرضا هم‌زمان نقش طراح محصول و مدیر محصول را داشت: دیزاین سیستم Material 3 را ساخت، ۴۰ مصاحبه تلفنی برای شخصی‌سازی و ۸ مصاحبه عمیق تبدیل انجام داد، مطالعه را به دو حالت روزانه تفکیک کرد، گیمیفیکیشن و ASMR اضافه کرد و مانع اصلی خرید اشتراک (ابهام پیام نسخه ویژه) را کشف کرد."
       : "On **Word+**, Alireza worked dual-hatted as Product Designer and Product Manager: he owned the Material 3 design system, ran 40 structured phone interviews plus 8 in-depth conversion interviews, split study into two daily modes, added gamification/ASMR mechanics, and uncovered the core premium conversion blocker.";
   }
 
   // Merat / Fintech / Signal
   if (/(merat|ara|signal|fintech|bank|heuristic|nielsen|مرآت|سیگنال|فینتک|نیلسن|بانک)/.test(q)) {
     return isFa
-      ? "در حوزه **فینتک**، علیرضا روی **سیگنال** (بیش از ۵ میلیون کاربر — بخش سهام، دیده‌بان، انتخاب بانک و لندینگ‌پیج) و **مرآت/آرا** (محصول بانکی رسالت — ارزیابی کامل ۱۰ اصل نیلسن، بازطراحی دوگانه متقاضی و کارشناس اعتبارسنجی و ساخت دیزاین سیستم اختصاصی) کار کرده است."
+      ? "در حوزه **فینتک**، علیرضا روی **Signal** (بیش از ۵ میلیون کاربر — بخش سهام، دیده‌بان، انتخاب بانک و لندینگ‌پیج) و **Merat (Ara)** (محصول بانکی Resalat Bank — ارزیابی کامل ۱۰ اصل نیلسن، بازطراحی دوگانه متقاضی و کارشناس اعتبارسنجی و ساخت دیزاین سیستم اختصاصی) کار کرده است."
       : "In **Fintech**, Alireza designed for **Signal** (5M+ users: stock viewing, Watchlist, bank selection, and responsive landing page) and led a full **Nielsen 10-heuristic evaluation** & dual-user redesign for **Merat (Ara)** alongside a custom product design system.";
   }
 
   // Games
   if (/(game|khiaar|freedom park|shah gol|unity|بازی|خیار|پارک آزادی|شاه گل)/.test(q)) {
     return isFa
-      ? "علیرضا ۳ بازی موبایل منتشرشده در کافه‌بازار و مایکت دارد: **شاه‌گل** (گل یا پوچ آنلاین چندنفره با چت زنده و همکاری با یونیتی)، **پارک آزادی** (لید طراحی محصول، چیدمان نقشه و منتورینگ ۲ طراح جونیور) و **خیار** (بازی معمایی کلمات با چرخه‌های پلی‌تست)."
+      ? "علیرضا ۳ بازی موبایل منتشرشده در Cafe Bazaar و Myket دارد: **Shah Gol** (بازی آنلاین چندنفره با چت زنده و همکاری با Unity)، **Freedom Park** (لید طراحی محصول، چیدمان نقشه و منتورینگ ۲ طراح جونیور) و **Khiaar** (بازی معمایی کلمات با چرخه‌های پلی‌تست)."
       : "Alireza shipped 3 mobile games live on Café Bazaar and Myket: **Shah Gol** (real-time multiplayer card game with live chat & Unity handoff), **Freedom Park** (Product Design Lead, map layout, MVP scoping & mentoring 2 juniors), and **Khiaar** (word puzzle game refined through playtesting).";
   }
 
   // Skills / Tools / Leadership / Mentoring
   if (/(skill|tool|figma|mentor|teach|leader|مهارت|ابزار|فیگما|منتور|تدریس)/.test(q)) {
     return isFa
-      ? "مهارت‌های اصلی علیرضا در ۴ حوزه است: **طراحی و یوزر ریسرچ** (تست کاربردپذیری، معماری اطلاعات، دیزاین سیستم)، **گردش‌کار با AI** (تست A/B فلوها، شبیه‌سازی پرسونا، پالایش PRD)، **ابزارها** (Figma، Design Tokens، Material، Tailwind، UIKit) و **رهبری** (منتورینگ ۲ طراح جونیور و تدریس معماری اطلاعات و دیزاین سیستم در کالج پارت)."
+      ? "مهارت‌های اصلی علیرضا در ۴ حوزه است: **کشف مسئله، طراحی و یوزر ریسرچ** (تست کاربردپذیری، معماری اطلاعات، دیزاین سیستم)، **گردش‌کار با AI** (تست A/B فلوها، شبیه‌سازی پرسونا، پالایش PRD)، **ابزارها** (Figma، Design Tokens، Material، Tailwind، UIKit) و **رهبری** (منتورینگ ۲ طراح جونیور و تدریس معماری اطلاعات و دیزاین سیستم در Part College)."
       : "Alireza's core capabilities span 4 pillars: **Design & Research** (UX research, usability testing, IA, design systems), **AI-Augmented Workflow** (A/B flow testing, persona simulation, PRD refinement), **Technical** (Figma, Design Tokens, Material/Tailwind, UIKit libraries), and **Leadership** (mentoring 2 juniors & teaching IA and Design Systems at Part College).";
   }
 
   // Education / Certifications
   if (/(education|university|degree|ibm|cert|تحصیل|دانشگاه|فردوسی|مدرک|گواهینامه)/.test(q)) {
     return isFa
-      ? "علیرضا فارغ‌التحصیل **کارشناسی مهندسی کامپیوتر از دانشگاه فردوسی مشهد** (۱۳۹۶–۱۴۰۲) است و گواهینامه‌های **IBM Enterprise Design Thinking (Co-Creator & Practitioner)**، دوره تخصصی **you.I کالج پارت** (۱ نفر از ۱۷ نفر میان ۳۰۰ متقاضی) و لوح تقدیر مدرس UI/UX از کالج پارت را دارد."
+      ? "علیرضا فارغ‌التحصیل **کارشناسی مهندسی کامپیوتر از دانشگاه فردوسی مشهد** (۱۳۹۶–۱۴۰۲) است و گواهینامه‌های **IBM Enterprise Design Thinking (Co-Creator & Practitioner)**، دوره تخصصی **you.I در Part College** (۱ نفر از ۱۷ نفر میان ۳۰۰ متقاضی) و لوح تقدیر مدرس UI/UX از Part College را دارد."
       : "Alireza holds a **B.S. in Computer Engineering from Ferdowsi University of Mashhad** (2017–2023), **IBM Enterprise Design Thinking Co-Creator & Practitioner** certifications, and graduated from Part Software Group's **you.I** program (1 of 17 selected from 300 applicants), later earning a Certificate of Appreciation as a UI/UX instructor.";
   }
 
@@ -129,8 +129,8 @@ function answerFromKnowledgeBase(query, lang) {
 
   // Default balanced overview
   return isFa
-    ? "علیرضا محمدزاده فرشچی طراح ارشد محصول با **بیش از ۵ سال تجربه** در حوزه‌های B2B، B2C، GovTech، فینتک، بازی و هوش مصنوعی است (دلتا اف‌ایکس، فرانو، ایران‌سرور، مید این ایران، گروه نرم‌افزاری پارت). درباره هر پروژه (مثل ایران‌سرور، فرانو، مید این ایران، Word+، مرآت)، دیزاین سیستم، مهارت‌ها یا تحصیلاتش می‌توانید بپرسید."
-    : "Alireza Mohammadzade Farshchi is a **Product Designer with 5+ years of experience** and strong systems thinking across B2B, B2C, GovTech, fintech, gaming, and AI (Farano, IranServer, Made In Iran, Part Software Group). Ask me about any specific project, his design systems work, AI workflow, research process, or credentials!";
+    ? "علیرضا محمدزاده فرشچی طراح ارشد محصول با **بیش از ۵ سال تجربه** و تمرکز ویژه بر کشف مسئله و تفکر سیستمی در حوزه‌های B2B، B2C، GovTech، فینتک، بازی و هوش مصنوعی است (DeltaFX، Farano، IranServer، Made In Iran، Part Software Group). درباره هر پروژه (مثل IranServer، Farano، Made In Iran، Word+، Merat)، دیزاین سیستم، مهارت‌ها یا تحصیلاتش می‌توانید بپرسید."
+    : "Alireza Mohammadzade Farshchi is a **Product Designer with 5+ years of experience** and strong problem discovery & systems thinking across B2B, B2C, GovTech, fintech, gaming, and AI (DeltaFX, Farano, IranServer, Made In Iran, Part Software Group). Ask me about any specific project, his design systems work, AI workflow, research process, or credentials!";
 }
 
 export function renderAssistantAndChat(content) {
@@ -138,7 +138,7 @@ export function renderAssistantAndChat(content) {
 
   const quickPrompts = isFa
     ? [
-        "نتایج پروژه ایران‌سرور چه بود؟",
+        "نتایج پروژه IranServer چه بود؟",
         "تجربه دیزاین سیستم علیرضا چطور بوده؟",
         "چطور از AI در طراحی استفاده می‌کند؟",
         "تحصیلات و گواهینامه‌هایش چیست؟",
@@ -169,7 +169,7 @@ export function renderAssistantAndChat(content) {
       <button type="button" class="assistant-bar__pill" id="assistant-bar-open" aria-controls="assistant-drawer">
         <span class="assistant-bar__sparkle" aria-hidden="true">${ICON_SPARKLE}</span>
         <span class="assistant-bar__prompt" id="assistant-bar-prompt">
-          ${isFa ? "درباره کار علیرضا در DeltaFX و ایران‌سرور بپرسید..." : "Ask about Alireza's work at DeltaFX & IranServer..."}
+          ${isFa ? "درباره کار علیرضا در DeltaFX و IranServer بپرسید..." : "Ask about Alireza's work at DeltaFX & IranServer..."}
         </span>
         <span class="assistant-bar__send" aria-hidden="true">${ICON_ARROW_UP}</span>
       </button>
@@ -315,8 +315,8 @@ export function initAssistantAndChat(content) {
 
   const rotatingPrompts = isFa
     ? [
-        "درباره کار علیرضا در DeltaFX و ایران‌سرور بپرسید...",
-        "دیزاین سیستم مید این ایران چطور ساخته شد؟",
+        "درباره کار علیرضا در DeltaFX و IranServer بپرسید...",
+        "دیزاین سیستم Made In Iran چطور ساخته شد؟",
         "می‌خواهید مستقیم در تلگرام با علیرضا چت کنید؟",
         "بیش از ۵ سال تجربه در فینتک، GovTech و دیزاین سیستم",
       ]

@@ -4,10 +4,10 @@
    Active Section Scroll-Spy, Metadata Strip, and Prev/Next Project Navigation.
    ========================================================================== */
 
-import { PROJECTS, getProjectBySlug } from "../data/projects.js?v=20261213-0727";
-import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261213-0727";
-import { PROFILE } from "../data/content-en.js?v=20261213-0727";
-import { renderAbstractVisualSvg } from "../components/project-card.js?v=20261213-0727";
+import { PROJECTS, getProjectBySlug } from "../data/projects.js?v=20261213-0747";
+import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261213-0747";
+import { PROFILE } from "../data/content-en.js?v=20261213-0747";
+import { renderAbstractVisualSvg } from "../components/project-card.js?v=20261213-0747";
 import {
   ICON_LOCK,
   ICON_ARROW_LEFT,
@@ -15,7 +15,7 @@ import {
   ICON_ARROW_UP_RIGHT,
   dirArrow,
   backDirArrow,
-} from "../components/icons.js?v=20261213-0727";
+} from "../components/icons.js?v=20261213-0747";
 
 export function renderProjectOverviewPage(content, slug) {
   const project = getProjectBySlug(slug);
@@ -84,10 +84,10 @@ export function renderProjectOverviewPage(content, slug) {
     ? `
       <section class="proj-section" id="sec-research">
         <div class="proj-section__num">05</div>
-        <h2>${isFa ? "گزارش‌های تحقیق و تحلیل UX ایران‌سرور" : "Interactive UX Research Reports (FA)"}</h2>
+        <h2>${isFa ? "گزارش‌های تحقیق و تحلیل UX در IranServer" : "Interactive UX Research Reports (FA)"}</h2>
         <p>${
           isFa
-            ? "چهار پژوهش مستند انجام‌شده روی صفحه اصلی، قیف سبد خرید، فلو سرورهای ابری و فرآیند خرید دامنه ایران‌سرور در صفحات اختصاصی و تعاملی قابل بررسی هستند."
+            ? "چهار پژوهش مستند انجام‌شده روی صفحه اصلی، قیف سبد خرید، فلو سرورهای ابری و فرآیند خرید دامنه IranServer در صفحات اختصاصی و تعاملی قابل بررسی هستند."
             : "Four documented UX research reports conducted at IranServer — covering Homepage quarterly analytics, Cart & Checkout funnel, Cloud Services discovery, and a 16-brand Domain purchase benchmark — available in interactive dedicated report pages (authored in Persian)."
         }</p>
         <div class="proj-research-grid">
@@ -106,7 +106,7 @@ export function renderProjectOverviewPage(content, slug) {
         </div>
         <div style="margin-top:16px;">
           <a class="btn btn--primary btn--sm" href="/fa/work/iranserver/research/">
-            <span>${isFa ? "مشاهده آرشیو کامل گزارش‌های ایران‌سرور" : "Open Full IranServer Research Hub"}</span>
+            <span>${isFa ? "مشاهده آرشیو کامل گزارش‌های IranServer" : "Open Full IranServer Research Hub"}</span>
             <span class="btn__arrow" aria-hidden="true">${dirArrow(content.lang)}</span>
           </a>
         </div>

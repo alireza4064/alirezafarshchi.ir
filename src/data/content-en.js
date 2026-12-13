@@ -38,11 +38,11 @@ export const CONTENT_EN = {
   },
 
   hero: {
-    eyebrow: "PRODUCT DESIGNER · SYSTEMS THINKER",
-    headline: "Genius is in simplicity. I design products that feel effortless.",
+    eyebrow: "PRODUCT DESIGNER · PROBLEM DISCOVERY & SYSTEMS THINKING",
+    headline: "I uncover the real problem first — then design products that feel effortless.",
     intro: [
       "I'm Alireza, a Product Designer with 5+ years of experience across B2B, B2C, fintech, gaming, AI, and digital services.",
-      "I bring product thinking, research, and systems design together to turn complex problems into thoughtful, scalable experiences.",
+      "My work starts with deep problem discovery — uniting user research, product thinking, and design systems to turn complex challenges into clear, scalable experiences.",
     ],
     primaryCta: "Explore my work",
     secondaryCta: "More about me",
@@ -59,9 +59,9 @@ export const CONTENT_EN = {
         id: "hiring-managers",
         title: "Hiring Managers",
         shortDesc: "See how I take ownership, navigate complexity, and contribute to product outcomes.",
-        headline: "Ownership from ambiguous problem framing to measurable product outcomes.",
+        headline: "Ownership from deep problem discovery to measurable product outcomes.",
         summary:
-          "Over 5+ years across GovTech, IT infrastructure, B2B commerce, fintech, and mobile products, I have operated as a hands-on designer who owns design systems, research, and cross-functional delivery.",
+          "Over 5+ years across GovTech, IT infrastructure, B2B commerce, fintech, and mobile products, I have operated as a hands-on designer who owns problem discovery, design systems, research, and cross-functional delivery.",
         points: [
           "Led a quarterly UX review of the redesigned IranServer homepage using GA4, Microsoft Clarity, and heatmaps — reporting +22% users and an 18.5 percentage-point reduction in bounce rate.",
           "Owned both product design and PRD/test-writing responsibilities at Farano, shortening the path from spec to testable flow with AI-assisted flow testing.",
@@ -79,7 +79,7 @@ export const CONTENT_EN = {
         shortDesc: "Explore how I approach ambiguous problems, shape user flows, and collaborate across teams.",
         headline: "Turning conflicting requirements and funnel drop-offs into validated product flows.",
         summary:
-          "I work upstream of screens — partnering in retrospectives, refining PRDs, running heuristic evaluations, and aligning business constraints with real user behavior.",
+          "I work upstream of screens — leading problem discovery, partnering in retrospectives, refining PRDs, running heuristic evaluations, and aligning business constraints with real user behavior.",
         points: [
           "At Farano, I surface and resolve conflicting stakeholder requirements through research and shape IA around privacy, security, and access control from day one.",
           "At IranServer, I ran Nielsen heuristic evaluations, competitive benchmarking, and GA4 purchase-funnel analysis across cart, checkout, and cloud-service flows.",
@@ -132,9 +132,9 @@ export const CONTENT_EN = {
 
   selectedWork: {
     eyebrow: "SELECTED WORK",
-    heading: "A closer look at the problems I've worked on.",
+    heading: "A closer look at the problems I've uncovered and solved.",
     description:
-      "From digital services to complex platforms, these projects reflect how I approach different product challenges through research, design, and systems thinking.",
+      "From digital services to complex platforms, these projects reflect how I start with rigorous problem discovery and carry it through research, systems design, and execution.",
     cardCta: "View project overview",
     closingCta: "Explore all projects",
     protectedBadge: "Full case study protected",
@@ -142,39 +142,39 @@ export const CONTENT_EN = {
 
   approach: {
     eyebrow: "DESIGN APPROACH",
-    heading: "Good design starts with understanding the system behind the problem.",
+    heading: "Great products aren't built by jumping to UI — they start with discovering the right problem.",
     description:
-      "I don't see design as a series of isolated screens. I look at the relationships between users, business goals, product logic, and the systems that bring everything together.",
+      "Before opening Figma, I dig into why a problem exists, where user behavior and business constraints collide, and what system needs to hold the solution together. Each stage below feeds directly into the next.",
     principles: [
       {
         num: "01",
-        title: "Understand the context",
+        title: "Problem Discovery & Framing",
         description:
-          "Explore user needs, business constraints, and the environment in which the product operates.",
+          "Question assumptions early. Combine qualitative interviews, behavioral analytics, and stakeholder alignment to separate root causes from surface symptoms before committing to a solution.",
       },
       {
         num: "02",
-        title: "Make complexity visible",
+        title: "Systems Mapping & Architecture",
         description:
-          "Break down ambiguous problems, uncover dependencies, and create a shared understanding across teams.",
+          "Turn ambiguity into structure. Map end-to-end user journeys, edge cases, access rules, and technical dependencies so product, design, and engineering share one mental model.",
       },
       {
         num: "03",
-        title: "Build with consistency",
+        title: "Exploration, Simulation & Validation",
         description:
-          "Use clear patterns, thoughtful interactions, and scalable design systems to create cohesive experiences.",
+          "Prototype fast and stress-test before dev handoff. Use usability testing, AI-assisted persona simulations, and A/B flow comparisons to catch friction while changes are still cheap.",
       },
       {
         num: "04",
-        title: "Collaborate to move forward",
+        title: "Tokenized Craft & Design Systems",
         description:
-          "Work closely with product and engineering to turn decisions into practical, implementable solutions.",
+          "Translate validated flows into crisp, reusable interfaces. Build token-driven components and clear interaction specs that scale across surfaces without slowing delivery.",
       },
       {
         num: "05",
-        title: "Learn and evolve",
+        title: "Co-Delivery & Post-Launch Iteration",
         description:
-          "Use research, feedback, and product signals to improve what has been built.",
+          "Stay close through engineering QA and launch. Track real funnel metrics, heatmaps, and user feedback to measure impact and fuel the next discovery cycle.",
       },
     ],
   },
@@ -287,8 +287,8 @@ export const CONTENT_EN = {
     eyebrow: "ABOUT",
     heading: "Curious by nature. Structured by design.",
     paragraphs: [
-      "I'm interested in understanding how things work — not just how they look.",
-      "My journey in product design has taken me across different industries, product types, and team structures. Along the way, I've worked on user research, product flows, design systems, and cross-functional collaboration.",
+      "I'm interested in uncovering the real problem behind how things work — not just polishing how they look.",
+      "My journey in product design has taken me across different industries, product types, and team structures. Along the way, I've focused on problem discovery, user research, product flows, design systems, and cross-functional collaboration.",
       "I enjoy bringing structure to ambiguity, connecting details to the bigger picture, and helping teams move from ideas to well-considered solutions.",
       "Outside individual projects, I'm also interested in improving the way design work happens — from shared systems and documentation to AI-assisted workflows.",
     ],
@@ -329,7 +329,7 @@ export const CONTENT_EN = {
     role: "Role",
     timeline: "Timeline",
     scope: "Scope",
-    problemTitle: "Problem Overview",
+    problemTitle: "Problem Discovery & Framing",
     contributionTitle: "My Contribution",
     outcomesTitle: "Publicly Shareable Outcomes",
     visualNoteTitle: "Visual Materials",
@@ -365,7 +365,7 @@ export const CONTENT_EN = {
     eyebrow: "ABOUT ALIREZA",
     heading: "Product Designer with a systems mindset.",
     lead:
-      "5+ years designing B2B, B2C, GovTech, fintech, gaming, and AI-enabled digital products — uniting research, systems architecture, and cross-functional collaboration.",
+      "5+ years designing B2B, B2C, GovTech, fintech, gaming, and AI-enabled digital products — uniting problem discovery, systems architecture, and cross-functional collaboration.",
     experienceHeading: "Full Professional Timeline",
     freelanceHeading: "Additional & Overlapping Freelance Work",
     skillsHeading: "Capabilities & Tooling",
@@ -408,8 +408,9 @@ export const CONTENT_EN = {
         ],
       },
       {
-        title: "Design & Research",
+        title: "Problem Discovery, Design & Research",
         items: [
+          "Problem Discovery",
           "UI Design",
           "UX Research",
           "Wireframing",

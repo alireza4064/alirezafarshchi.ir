@@ -9,14 +9,14 @@
    - Practical Contact with Subtle Mouse-Reactive Dot Field Canvas
    ========================================================================== */
 
-import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-0727";
-import { PROFILE } from "../data/content-en.js?v=20261213-0727";
-import { SITE_CONFIG } from "../config.js?v=20261213-0727";
-import { renderProjectCard } from "../components/project-card.js?v=20261213-0727";
-import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-0727";
-import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-0727";
-import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-0727";
-import { trackEvent } from "../lib/analytics.js?v=20261213-0727";
+import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-0747";
+import { PROFILE } from "../data/content-en.js?v=20261213-0747";
+import { SITE_CONFIG } from "../config.js?v=20261213-0747";
+import { renderProjectCard } from "../components/project-card.js?v=20261213-0747";
+import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-0747";
+import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-0747";
+import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-0747";
+import { trackEvent } from "../lib/analytics.js?v=20261213-0747";
 
 /* Curated Flagship Products & Companies in Strategic Impact Order */
 const MARQUEE_BRANDS = [
@@ -451,7 +451,7 @@ export function renderHomePage(content) {
               aria-selected="false"
             >
               <span class="exp-nav__company">${isFa ? "فریلنسری و موازی" : "Freelance & Remote"}</span>
-              <span class="exp-nav__meta">${isFa ? "کانون قضایی · هلو و پارمیس · بجاتو" : "Kanon Ghazaei · Accounting · Bejatoo"}</span>
+              <span class="exp-nav__meta">${isFa ? "Kanon Ghazaei · Hulo & Parmis · Bejatoo" : "Kanon Ghazaei · Accounting · Bejatoo"}</span>
             </button>
           </div>
 
@@ -482,6 +482,7 @@ export function renderHomePage(content) {
             <p class="about-bento__copy">${content.about.paragraphs[1]}</p>
 
             <div class="about-pillars">
+              <span>${isFa ? "کشف مسئله" : "Problem Discovery"}</span>
               <span>${isFa ? "دیزاین سیستم" : "Design Systems"}</span>
               <span>${isFa ? "معماری محصول" : "Product Architecture"}</span>
               <span>${isFa ? "یوزر ریسرچ" : "User Research"}</span>
@@ -551,14 +552,14 @@ export function renderHomePage(content) {
             <div class="bliss-contact__meta">
               <div class="bliss-contact__label">${isFa ? "تیم‌ها و شرکت‌هایی که با آن‌ها کار کرده‌ام" : "Companies I've worked with"}</div>
               <div class="bliss-contact__logos">
-                <a href="${prefix}/work/deltafx/">${isFa ? "دلتا اف‌ایکس" : "DeltaFX"}</a>
-                <a href="${prefix}/work/farano/">${isFa ? "فرانو" : "Farano"}</a>
-                <a href="${prefix}/work/iranserver/">${isFa ? "ایران‌سرور" : "IranServer"}</a>
-                <a href="${prefix}/work/made-in-iran/">${isFa ? "مید این ایران" : "Made In Iran"}</a>
-                <a href="${prefix}/work/part-design-system/">${isFa ? "گروه نرم‌افزاری پارت" : "Part Software Group"}</a>
-                <a href="${prefix}/work/kanon-ghazaei/">${isFa ? "کانون قضایی" : "Kanon Ghazaei"}</a>
-                <a href="${prefix}/work/bejatoo/">${isFa ? "بجاتو" : "Bejatoo"}</a>
-                <a href="${prefix}/work/accounting-software/">${isFa ? "هلو / پارمیس" : "Hulo / Parmis"}</a>
+                <a href="${prefix}/work/deltafx/">DeltaFX</a>
+                <a href="${prefix}/work/farano/">Farano</a>
+                <a href="${prefix}/work/iranserver/">IranServer</a>
+                <a href="${prefix}/work/made-in-iran/">Made In Iran</a>
+                <a href="${prefix}/work/part-design-system/">Part Software Group</a>
+                <a href="${prefix}/work/kanon-ghazaei/">Kanon Ghazaei</a>
+                <a href="${prefix}/work/bejatoo/">Bejatoo</a>
+                <a href="${prefix}/work/accounting-software/">Hulo / Parmis</a>
               </div>
             </div>
 
