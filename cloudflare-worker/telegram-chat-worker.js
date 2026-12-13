@@ -110,14 +110,104 @@ export default {
       return json(request, { ok: true });
     }
 
-    // 2. Telegram Webhook -> Captures Alireza's Reply in Telegram & stores in CHAT_KV
+    // 1B. Visitor requests access to a gated Full-View Figma file -> Store in CHAT_KV + notify Telegram
+    if (url.pathname === "/api/figma-access-request" && request.method === "POST") {
+      const { slug, projectTitle, name, email, note, lang } = await request.json();
+      if (!slug || !name || !email) return json(request, { error: "Missing fields" }, 400);
+
+      const reqId = `req_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+      if (env.CHAT_KV) {
+        await env.CHAT_KV.put(
+          `figma_req:${reqId}`,
+          JSON.stringify({ slug, projectTitle: projectTitle || slug, name, email, note: note || "", lang: lang === "fa" ? "fa" : "en", ts: Date.now() }),
+          { expirationTtl: 86400 * 30 }
+        );
+      }
+
+      const tgText =
+        `🔐 درخواست دسترسی به فایل کامل فیگما\n` +
+        `پروژه: ${projectTitle || slug}\n` +
+        `نام: ${name}\n` +
+        `ایمیل: ${email}\n` +
+        (note ? `توضیح: ${note}\n` : "") +
+        `شناسه: [#${reqId}]\n\n` +
+        `برای تأیید و ارسال ایمیل دسترسی، روی همین پیام ریپلای کنید و بنویسید: تایید (یا approve)`;
+
+      const tgRes = await sendTelegram(env, tgText);
+      if (!tgRes.ok) return json(request, { error: "Telegram delivery failed" }, 502);
+      return json(request, { ok: true, reqId });
+    }
+
+    // 2. Telegram Webhook -> Captures Alireza's Reply in Telegram (Live Chat OR Figma Access Approval)
     if (url.pathname === "/telegram-webhook" && request.method === "POST") {
       try {
         const update = await request.json();
         const msg = update?.message;
         const replyToText = msg?.reply_to_message?.text || "";
-        const match = replyToText.match(/#(af_[a-zA-Z0-9_-]+)/);
         const expectedChatId = String(env.TELEGRAM_CHAT_ID || "").trim();
+
+        // 2A. Figma Access Approval reply ("تایید" / "approve")
+        const reqMatch = replyToText.match(/#(req_[a-zA-Z0-9_-]+)/);
+        if (reqMatch && msg?.text && String(msg.chat?.id) === expectedChatId) {
+          const cmd = msg.text.trim().toLowerCase();
+          if (cmd === "approve" || cmd === "تایید" || cmd === "تأیید" || cmd === "ok") {
+            const reqData = env.CHAT_KV ? await env.CHAT_KV.get(`figma_req:${reqMatch[1]}`, "json") : null;
+            if (!reqData) {
+              await sendTelegram(env, "⚠️ درخواست پیدا نشد یا منقضی شده است.", msg.message_id);
+              return new Response("OK", { status: 200 });
+            }
+            const accessCode = String(env.FIGMA_ACCESS_CODE || "GYP-2026-FLOW").trim();
+            const unlockUrl = `https://alirezafarshchi.ir/${reqData.lang}/figma/${reqData.slug}/?key=${encodeURIComponent(accessCode)}`;
+
+            if (env.RESEND_API_KEY) {
+              const isFa = reqData.lang === "fa";
+              const fromAddr = String(env.RESEND_FROM || "Alireza Farshchi <onboarding@resend.dev>").trim();
+              const subject = isFa
+                ? `لینک دسترسی به فایل کامل فیگما — ${reqData.projectTitle}`
+                : `Full Figma Access Approved — ${reqData.projectTitle}`;
+              const html = isFa
+                ? `<div dir="rtl" style="font-family:Tahoma,sans-serif;line-height:1.8;color:#111;">
+                    <p>سلام ${reqData.name} عزیز،</p>
+                    <p>درخواست شما برای مشاهده نمای تمام‌صفحه فایل فیگما پروژه <strong>${reqData.projectTitle}</strong> تأیید شد.</p>
+                    <p><a href="${unlockUrl}" style="display:inline-block;padding:12px 22px;background:#165EF6;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;">مشاهده فایل کامل فیگما</a></p>
+                    <p style="font-size:13px;color:#555;">کد دسترسی شما: <code>${accessCode}</code></p>
+                    <p>ارادتمند،<br/>علیرضا محمدزاده فرشچی</p>
+                  </div>`
+                : `<div style="font-family:Inter,Arial,sans-serif;line-height:1.7;color:#111;">
+                    <p>Hi ${reqData.name},</p>
+                    <p>Your request to view the full interactive Figma file for <strong>${reqData.projectTitle}</strong> has been approved.</p>
+                    <p><a href="${unlockUrl}" style="display:inline-block;padding:12px 22px;background:#165EF6;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">Open Full Figma View</a></p>
+                    <p style="font-size:13px;color:#555;">Access code: <code>${accessCode}</code></p>
+                    <p>Best,<br/>Alireza Mohammadzade Farshchi</p>
+                  </div>`;
+
+              const mailRes = await fetch("https://api.resend.com/emails", {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${String(env.RESEND_API_KEY).trim()}`,
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ from: fromAddr, to: [reqData.email], subject, html }),
+              });
+
+              if (mailRes.ok) {
+                await sendTelegram(env, `✅ ایمیل لینک دسترسی برای ${reqData.email} ارسال شد.`, msg.message_id);
+              } else {
+                await sendTelegram(env, `⚠️ خطا در ارسال ایمیل. لینک دستی برای ارسال به ${reqData.email}:\n${unlockUrl}`, msg.message_id);
+              }
+            } else {
+              await sendTelegram(
+                env,
+                `✅ تأیید شد! (برای ارسال خودکار ایمیل، RESEND_API_KEY را در Worker ست کنید)\n\nلینک اختصاصی برای ارسال به ${reqData.email}:\n${unlockUrl}`,
+                msg.message_id
+              );
+            }
+            return new Response("OK", { status: 200 });
+          }
+        }
+
+        // 2B. Regular Live Chat reply
+        const match = replyToText.match(/#(af_[a-zA-Z0-9_-]+)/);
 
         if (match && msg?.text && String(msg.chat?.id) === expectedChatId) {
           if (!env.CHAT_KV) {

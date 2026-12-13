@@ -5,9 +5,9 @@
    - Includes Direct PDF Download (Google Drive) + Browser Print/Save PDF
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261213-1515";
-import { ICON_CLOSE, ICON_ARROW_UP_RIGHT } from "./icons.js?v=20261213-1515";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1515";
+import { PROFILE } from "../data/content-en.js?v=20261213-1520";
+import { ICON_CLOSE, ICON_ARROW_UP_RIGHT } from "./icons.js?v=20261213-1520";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1520";
 
 export function renderResumeModal(content) {
   const isFa = content.lang === "fa";

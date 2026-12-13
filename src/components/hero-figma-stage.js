@@ -8,9 +8,9 @@
      Comment Tool (C) with edge-aware pins, and interactive Layer selection.
    ========================================================================== */
 
-import { ICON_ARROW_UP, ICON_ARROW_UP_RIGHT, ICON_CHECK, ICON_CLOSE, ICON_RESET } from "./icons.js?v=20261213-1515";
+import { ICON_ARROW_UP, ICON_ARROW_UP_RIGHT, ICON_CHECK, ICON_CLOSE, ICON_RESET } from "./icons.js?v=20261213-1520";
 
-const ASSET_V = "20261213-0932";
+const ASSET_V = "20261213-1520";
 
 const FIGMA_TABS = [
   {
@@ -229,35 +229,30 @@ const FIGMA_TABS = [
   },
   {
     id: "gol-ya-pooch",
-    tabLabel: "Gol ya Pooch",
-    fileName: "Gol ya Pooch — 8 Game UI Screens",
-    fileSub: "Social Mobile Game · Full Flows (Unreleased)",
-    frameLabel: "❖ Gol ya Pooch / Main Screen, Matchmaking, Gameplay & Win/Lose",
+    tabLabel: "Gol ya Pooch 🔒",
+    fileName: "Gol ya Pooch — Preview (2 of 24)",
+    fileSub: "Access-Limited · Request Full Figma View",
+    frameLabel: "❖ Gol ya Pooch / Limited Preview · Full 24-Screen File Requires Approval",
     image: `/assets/figma/gol-ya-pooch/01-main-screen.jpg?v=${ASSET_V}`,
     aspect: "16 / 9",
-    defaultZoom: 0.42,
+    defaultZoom: 0.48,
     projectSlug: "gol-ya-pooch",
     interactiveTargets: false,
+    lockedFullView: {
+      totalScreens: 24,
+      lockedCount: 22,
+      slug: "gol-ya-pooch",
+    },
     rows: [
       [
-        { id: "gyp-main", label: "01 / Main Screen", src: `/assets/figma/gol-ya-pooch/01-main-screen.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Main Screen", x: 0, y: 0, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#3E6E60", fillName: "game/teal", tokenVar: "--game-teal" } },
-        { id: "gyp-login", label: "02 / Login & Avatar Select", src: `/assets/figma/gol-ya-pooch/02-login-avatar.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Login & Avatar", x: 760, y: 0, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#E9DEC8", fillName: "game/parchment", tokenVar: "--surface-warm" } },
-        { id: "gyp-mode", label: "03 / Choose Mode (1v1 / 3v3)", src: `/assets/figma/gol-ya-pooch/03-choose-mode.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Choose Mode", x: 1520, y: 0, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#9C2F2B", fillName: "game/crimson", tokenVar: "--accent-red" } },
-        { id: "gyp-match", label: "04 / Find Competitor", src: `/assets/figma/gol-ya-pooch/04-matchmaking.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Matchmaking", x: 2280, y: 0, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#3E6E60", fillName: "game/teal", tokenVar: "--game-teal" } },
-      ],
-      [
-        { id: "gyp-play", label: "05 / Gameplay — Guesser Online", src: `/assets/figma/gol-ya-pooch/05-gameplay-online.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Gameplay Online", x: 0, y: 460, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#E9DEC8", fillName: "game/board", tokenVar: "--surface-warm" } },
-        { id: "gyp-hand", label: "06 / Gameplay — Select Hand", src: `/assets/figma/gol-ya-pooch/06-select-hand.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Select Hand", x: 760, y: 460, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#E9DEC8", fillName: "game/board", tokenVar: "--surface-warm" } },
-        { id: "gyp-win", label: "07 / Win State", src: `/assets/figma/gol-ya-pooch/07-win-state.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Win State", x: 1520, y: 460, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#3E6E60", fillName: "game/win", tokenVar: "--success" } },
-        { id: "gyp-lose", label: "08 / Lose State", src: `/assets/figma/gol-ya-pooch/08-lose-state.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Lose State", x: 2280, y: 460, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#9C2F2B", fillName: "game/lose", tokenVar: "--danger" } },
+        { id: "gyp-main", label: "01 / Main Screen (Preview)", src: `/assets/figma/gol-ya-pooch/01-main-screen.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Main Screen", x: 0, y: 0, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#3E6E60", fillName: "game/teal", tokenVar: "--game-teal" } },
+        { id: "gyp-mode", label: "02 / Choose Mode (Preview)", src: `/assets/figma/gol-ya-pooch/03-choose-mode.jpg?v=${ASSET_V}`, w: 720, insp: { name: "Gol ya Pooch / Choose Mode", x: 760, y: 0, w: 1280, h: 720, r: 16, gap: 16, pad: 24, fillHex: "#9C2F2B", fillName: "game/crimson", tokenVar: "--accent-red" } },
       ],
     ],
     layers: [
-      { id: "gyp-l1", frameId: "gyp-main", label: "❖ 01 / Main Screen" },
-      { id: "gyp-l2", frameId: "gyp-mode", label: "❖ 03 / Choose Mode (1v1 / 3v3)" },
-      { id: "gyp-l3", frameId: "gyp-play", label: "❖ 05 / Gameplay — Guesser Online" },
-      { id: "gyp-l4", frameId: "gyp-hand", label: "❖ 06 / Gameplay — Select Hand" },
-      { id: "gyp-l5", frameId: "gyp-win", label: "❖ 07 / Win & Lose States" },
+      { id: "gyp-l1", frameId: "gyp-main", label: "❖ 01 / Main Screen (Preview)" },
+      { id: "gyp-l2", frameId: "gyp-mode", label: "❖ 02 / Choose Mode (Preview)" },
+      { id: "gyp-l3", frameId: "gyp-locked", label: "🔒 +22 Screens (Request Access)" },
     ],
     defaultInspector: {
       name: "Gol ya Pooch / Main Screen",
@@ -403,10 +398,11 @@ function buildCssHtml(data) {
   ].join("\n");
 }
 
-function renderBoardFramesHtml(tab) {
+function renderBoardFramesHtml(tab, lang = "en") {
   if (!tab?.rows?.length) return "";
+  const isFa = lang === "fa";
   let idx = 0;
-  return tab.rows
+  const rowsHtml = tab.rows
     .map(
       (row) => `
       <div class="fg-board-row">
@@ -436,10 +432,44 @@ function renderBoardFramesHtml(tab) {
             `;
           })
           .join("")}
+        ${
+          tab.lockedFullView
+            ? `
+          <div class="fg-frame fg-locked-frame" data-frame-id="gyp-locked" style="width:720px;" dir="${isFa ? "rtl" : "ltr"}">
+            <div class="fg-frame__label" dir="ltr">
+              <span>🔒 Full File Locked · +${tab.lockedFullView.lockedCount} More Screens</span>
+              <span>${tab.lockedFullView.totalScreens} Total Frames</span>
+            </div>
+            <div class="fg-locked-card">
+              <div class="fg-locked-card__badge">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="9" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8.5 11V8C8.5 6.067 10.067 4.5 12 4.5C13.933 4.5 15.5 6.067 15.5 8V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 class="fg-locked-card__title">
+                ${isFa ? "مشاهده کامل فایل فیگما (۲۴ صفحه)" : "Full Interactive Figma File (24 Screens)"}
+              </h3>
+              <p class="fg-locked-card__desc">
+                ${
+                  isFa
+                    ? "این بازی با تصمیم سرمایه‌گذار منتشر نشد. برای مشاهده کامل تمام اسکرین‌ها، سیستم کارت‌ها و فلوهای بازی در صفحه تمام‌صفحه، درخواست دسترسی ثبت کنید تا لینک اختصاصی برایتان ایمیل شود."
+                    : "This game was unreleased by investor decision. Request access to receive an email with your private link to explore all 24 screens, card mechanics, and flows in Full View."
+                }
+              </p>
+              <a class="fg-locked-card__cta" href="/${lang}/figma/${tab.lockedFullView.slug}/">
+                ${isFa ? "درخواست دسترسی و مشاهده کامل ←" : "Request Full Figma Access →"}
+              </a>
+            </div>
+          </div>
+        `
+            : ""
+        }
       </div>
     `
     )
     .join("");
+  return rowsHtml;
 }
 
 export function renderHeroFigmaStage(lang = "en") {
@@ -530,7 +560,7 @@ export function renderHeroFigmaStage(lang = "en") {
 
             <div class="fg-artboard" id="fg-artboard" style="aspect-ratio:${initialTab.aspect};">
               <div class="fg-board-frames" id="fg-board-frames">
-                ${renderBoardFramesHtml(initialTab)}
+                ${renderBoardFramesHtml(initialTab, lang)}
               </div>
               <img
                 class="fg-artboard-img"
@@ -1335,7 +1365,7 @@ export function initHeroFigmaStage() {
 
     const boardFramesEl = stage.querySelector("#fg-board-frames");
     if (boardFramesEl) {
-      boardFramesEl.innerHTML = renderBoardFramesHtml(tab);
+      boardFramesEl.innerHTML = renderBoardFramesHtml(tab, stage.dataset.lang || "en");
     }
 
     resetView();
