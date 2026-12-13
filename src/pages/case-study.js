@@ -10,13 +10,13 @@
      galleries with lightbox, and Full-View Figma launcher for Gol ya Pooch.
    ========================================================================== */
 
-import { getProjectBySlug } from "../data/projects.js?v=20261213-1602";
-import { SITE_CONFIG } from "../config.js?v=20261213-1602";
-import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-1602";
-import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-1602";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1602";
+import { getProjectBySlug } from "../data/projects.js?v=20261213-1622";
+import { SITE_CONFIG } from "../config.js?v=20261213-1622";
+import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-1622";
+import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-1622";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1622";
 
-const ASSET_V = "20261213-1602";
+const ASSET_V = "20261213-1622";
 
 // SHA-256 hash of the portfolio case-study access code (no plaintext secret in JS)
 const PORTAL_ACCESS_HASH = "76a5283433fad9cdbd74ca5d21302dab8916bf7f441bbaa4ca46ac17db5edf56";
@@ -284,68 +284,30 @@ function getRichCaseStudyData(slug, lang) {
 
   if (slug === "part-crm-hr") {
     return {
-      title: isFa ? "کیس‌استادی CRM و مدیریت منابع انسانی پارت" : "Part Software Group — CRM & HR Management Case Study",
+      title: isFa ? "کیس‌استادی سیستم اتوماسیون اداری و منابع انسانی پارت (نورپیما)" : "Part Employee Administration System (Noorpeyma) — UX Research & Redesign",
       subtitle: isFa
-        ? "طراحی تجربه کاربری سیستم یکپارچه CRM و مدیریت منابع انسانی با تمرکز بر کشف مسئله، ساده‌سازی فلوهای پیچیده سازمانی و خوانایی داده‌های پرتراکم."
-        : "Enterprise UX case study for Part Software Group's CRM & HR Management platform — streamlining complex operational flows, role-based views, and dense data tables.",
+        ? "پژوهش جامع ۴ هفته‌ای در تیم ۱۲ نفره برای بازطراحی ماژول‌های کلیدی سامانه اداری و HR پارت (رزرو غذا، درخواست مرخصی و داشبورد) با نظرسنجی، ارزیابی هیوریستیک، ۱۵ مصاحبه عمیق و Card Sorting."
+        : "A 4-week UX research & redesign case study with a 12-member team on Part Software Group's Employee Administration System (Food Reservation, Leave Requests & Dashboard) using Surveys, Heuristics, 15 Interviews & Card Sorting.",
       meta: isFa
         ? [
-            { label: "سازمان", value: "Part Software Group" },
-            { label: "حوزه", value: "CRM · مدیریت منابع انسانی (B2B)" },
-            { label: "نقش", value: "طراح محصول" },
-            { label: "تمرکز کلیدی", value: "کشف مسئله · معماری فلو · جداول داده" },
+            { label: "مدت زمان", value: "۴ هفته پژوهش و طراحی" },
+            { label: "پلتفرم", value: "Desktop Web App" },
+            { label: "تیم پژوهش", value: "۱۲ عضو (Part Software Group)" },
+            { label: "ابزارها", value: "Figma · Illustrator · Notion" },
           ]
         : [
-            { label: "Organization", value: "Part Software Group" },
-            { label: "Domain", value: "CRM & HR Management (B2B)" },
-            { label: "Role", value: "Product Designer" },
-            { label: "Core Focus", value: "Discovery · Workflows · Data Tables" },
+            { label: "Duration", value: "4 Weeks" },
+            { label: "Platform", value: "Desktop Web App" },
+            { label: "Research Team", value: "12 Members (Part Software Group)" },
+            { label: "Tools", value: "Figma · Illustrator · Notion" },
           ],
-      sections: isFa
-        ? [
-            {
-              heading: "۱. کشف مسئله و چالش سازمانی",
-              paragraphs: [
-                "در سیستم‌های سازمانی CRM و مدیریت منابع انسانی، کاربران روزانه با ده‌ها وضعیت پرونده، فیلترهای ترکیبی و فرم‌های چندمرحله‌ای سروکار دارند. هدف اصلی این پروژه، کاهش خطای کاربری، حذف مراحل تکراری و ایجاد شفافیت کامل در وضعیت هر درخواست و پرونده بود.",
-              ],
-            },
-            {
-              heading: "۲. ساختاردهی فلوها و معماری اطلاعات",
-              bullets: [
-                "تحلیل دقیق نیازهای نقش‌های مختلف (کارشناس منابع انسانی، مدیر واحد، ادمین سیستم) و تفکیک نماها بر اساس اولویت کاری هر نقش.",
-                "طراحی الگوهای یکپارچه برای جداول داده پرتراکم، جست‌وجو، فیلترهای چندلایه و وضعیت‌های واضح (Status Badges) برای اسکن سریع.",
-                "یکپارچه‌سازی کامپوننت‌ها با دیزاین سیستم داخلی گروه نرم‌افزاری پارت برای تحویل سریع و بدون ناهماهنگی به تیم فرانت‌اند.",
-              ],
-            },
-            {
-              heading: "۳. ارائه جزئیات کامل در جلسه معرفی",
-              paragraphs: [
-                "به دلیل محرمانگی داده‌های سازمانی، مستندات تکمیلی و فایل کامل ارائه این کیس‌استادی در جلسات معرفی خصوصی قابل بررسی است.",
-              ],
-            },
-          ]
-        : [
-            {
-              heading: "1. Problem Discovery & Operational Context",
-              paragraphs: [
-                "In enterprise CRM and HR management systems, operators handle dozens of record states, multi-criteria filters, and multi-step forms every day. The primary goal was to eliminate repetitive friction, prevent input errors, and surface clear status visibility across every record.",
-              ],
-            },
-            {
-              heading: "2. Workflow Architecture & Enterprise UI",
-              bullets: [
-                "Mapped workflows across distinct roles (HR specialists, team managers, system admins) and structured role-specific views around daily task priority.",
-                "Designed scannable high-density data tables, structured filter bars, and clear status hierarchies for rapid decision-making.",
-                "Aligned all screens and interaction patterns with Part Software Group's internal design system for smooth engineering handoff.",
-              ],
-            },
-            {
-              heading: "3. Full Deck Walkthrough",
-              paragraphs: [
-                "Due to organizational confidentiality, the full detailed PDF deck and internal screen walkthrough are shared directly during private portfolio reviews.",
-              ],
-            },
-          ],
+      partHrVisualBlocks: true,
+      galleryTitle: isFa ? "وایرفریم‌ها و طراحی نهایی رابط کاربری (برای بزرگ‌نمایی کلیک کنید)" : "Wireframes & Final Desktop UI Showcase (Click to Zoom)",
+      gallery: [
+        { label: "01 / Part Employee Administration System — Overview UI", src: `/assets/case-studies/part-crm-hr/01-hero-ui.jpg?v=${ASSET_V}` },
+        { label: "02 / Wireframes & Information Architecture Flows", src: `/assets/case-studies/part-crm-hr/02-wireframes.jpg?v=${ASSET_V}` },
+        { label: "03 / Final High-Fidelity Desktop UI (Dashboard, Food & Leave)", src: `/assets/case-studies/part-crm-hr/03-final-ui.jpg?v=${ASSET_V}` },
+      ],
     };
   }
 
@@ -478,6 +440,120 @@ function renderSignalVisualBlocks(isFa) {
   `;
 }
 
+function renderPartHrVisualBlocks(isFa) {
+  return `
+    <!-- 1. Overview & 4 Goals -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۱ · معرفی محصول و ۴ هدف اصلی بازطراحی" : "01 · Product Context & 4 Core Goals"}</h2>
+      <p style="color:var(--ink-muted);margin-bottom:18px;line-height:1.75;">
+        ${
+          isFa
+            ? "سامانه اتوماسیون اداری و منابع انسانی گروه نرم‌افزاری پارت (راه‌اندازی‌شده از سال ۱۳۹۷) برای مدیریت روزمره همکاران و مدیران شامل رزرو ناهار، ثبت ورود و خروج، درخواست مرخصی، و رزرو اتاق جلسات و اتاق بازی طراحی شده است. برای تمرکز حداکثری پژوهش، سه بخش پرکاربرد یعنی **رزرو غذا، درخواست مرخصی و داشبورد** انتخاب شدند."
+            : "Implemented in 2018 at Part Software Group, the Employee Administration System powers daily workflows for employees and managers — lunch reservations, check-in/out tracking, leave requests, and meeting/game room booking. To focus research depth, we scoped to the 3 highest-usage modules: **Food Reservation, Leave Requests, and Dashboard**."
+        }
+      </p>
+      <div class="cs-pillars">
+        <div class="cs-pillar">
+          <span class="cs-pillar__num">01</span>
+          <h3>${isFa ? "بهینه‌سازی فلو کاربری" : "Optimizing User Flow"}</h3>
+          <p>${isFa ? "بهبود فلوهای کلیدی در بخش‌های «رزرو ناهار» و «درخواست مرخصی»." : "Streamlining end-to-end flows in the Lunch Reservation and Leave Request modules."}</p>
+        </div>
+        <div class="cs-pillar">
+          <span class="cs-pillar__num">02</span>
+          <h3>${isFa ? "شناسایی نقاط درد (Pain Points)" : "Identifying Pain Points"}</h3>
+          <p>${isFa ? "کشف نقاط اصطکاک و سردرگمی کاربران برای روان‌تر کردن فرایندهای اداری." : "Uncovering user frustration points to simplify daily administrative tasks."}</p>
+        </div>
+        <div class="cs-pillar">
+          <span class="cs-pillar__num">03</span>
+          <h3>${isFa ? "بهبود معماری اطلاعات (IA)" : "Improving Information Architecture"}</h3>
+          <p>${isFa ? "بازنگری چیدمان و اولویت‌بندی اطلاعات برای ارتقای کاربردپذیری کل سیستم." : "Refining dashboard & menu hierarchy to optimize scannability and usability."}</p>
+        </div>
+        <div class="cs-pillar">
+          <span class="cs-pillar__num">04</span>
+          <h3>${isFa ? "رفع باگ‌های رفتاری" : "Fixing Behavioral Bugs"}</h3>
+          <p>${isFa ? "بررسی و برطرف کردن باگ‌های عملکردی در بخش‌های حساس رزرو غذا و تردد." : "Investigating and resolving functional edge-case bugs across reservations and check-in/out."}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 3 Core Problems & Research Methods -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۲ · مسائل کشف‌شده و فرایند ۵ هفته‌ای پژوهش" : "02 · Core Problems & 5-Week Research Process"}</h2>
+      <div class="cs-compare-grid" style="margin-bottom:20px;">
+        <div class="cs-compare-card is-before">
+          <span class="cs-compare-tag">${isFa ? "۳ چالش اصلی قبل از پژوهش" : "3 Core Problems Identified"}</span>
+          <ul>
+            <li><strong>${isFa ? "مستندسازی ناکافی:" : "Insufficient Documentation:"}</strong> ${isFa ? "نبود مستندات دقیق باعث کندی توسعه و تصمیم‌گیری محصول شده بود." : "Inadequate documentation hindered structured product iteration."}</li>
+            <li><strong>${isFa ? "کمبود دیتای پژوهشی:" : "Lack of Research Data:"}</strong> ${isFa ? "طراحی فیچرهای جدید بدون بازخورد سیستماتیک از کارمندان و مدیران انجام می‌شد." : "New features shipped without systematic feedback from employees and managers."}</li>
+            <li><strong>${isFa ? "باگ‌های عملکردی:" : "Functional Bugs:"}</strong> ${isFa ? "خطاهای رفتاری در بخش‌های حساس مانند رزرو غذا و ثبت ورود/خروج." : "Behavioral bugs in high-frequency flows like lunch reservations and attendance."}</li>
+          </ul>
+        </div>
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "۴ متد پژوهش در ۵ هفته (Empathize → Test)" : "4 Research Methods Across 5 Weeks"}</span>
+          <ul>
+            <li><strong>${isFa ? "هفته ۱ تا ۳ — نظرسنجی (Survey):" : "Weeks 1–3 — Survey:"}</strong> ${isFa ? "آماده‌سازی، اجرا و تحلیل کمی دغدغه‌های کل شرکت." : "Preparation, rollout, and quantitative analysis across employees."}</li>
+            <li><strong>${isFa ? "هفته ۲ تا ۴ — ارزیابی هیوریستیک:" : "Weeks 2–4 — Heuristic Evaluation:"}</strong> ${isFa ? "ممیزی تخصصی صفحات کلیدی بر اساس اصول کاربردپذیری." : "Expert usability audit of core administrative screens."}</li>
+            <li><strong>${isFa ? "هفته ۱ تا ۴ — ۱۵ مصاحبه عمیق:" : "Weeks 1–4 — 15 User Interviews:"}</strong> ${isFa ? "مصاحبه با ۱۵ همکار با سابقه و سطوح دسترسی متفاوت." : "In-depth interviews across varied tenures and access roles."}</li>
+            <li><strong>${isFa ? "هفته ۳ و ۴ — Card Sorting:" : "Weeks 3–4 — Card Sorting:"}</strong> ${isFa ? "اولویت‌بندی اطلاعات داشبورد بر اساس مدل ذهنی کاربران." : "Empirical prioritization of dashboard widgets by real users."}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. User Personas -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۳ · پرسوناهای اصلی (بر اساس ۱۵ مصاحبه)" : "03 · Research-Backed User Personas"}</h2>
+      <div class="cs-compare-grid">
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "پرسونای ۱ · ایمان (۳۲ ساله · لیدر تیم · ۳.۵ سال سابقه)" : "Persona 01 · Iman (Age 32 · Team Leader · 3.5 yrs)"}</span>
+          <h3>"${isFa ? "کاش قوانین و فرایندهای مربوط به مرخصی شفاف‌تر و ساده‌تر بود." : "I wish the rules and procedures related to leave were more transparent and simple."}"</h3>
+          <ul>
+            <li><strong>${isFa ? "نقاط درد:" : "Disappointments:"}</strong> ${isFa ? "نبود اطلاع‌رسانی اتمام مرخصی، پیام‌های زیاد و تکراری در RocketChat، سختی محاسبه مرخصی صبح و عصر، محدودیت تأیید مرخصی بین ساعت ۸ تا ۱۷." : "No leave-completion alerts, noisy RocketChat messages, hard to calculate combined morning/evening leave, 8–17 approval window limit."}</li>
+            <li><strong>${isFa ? "نیازها:" : "Needs:"}</strong> ${isFa ? "شفافیت وضعیت تأیید/رد مرخصی، مرجع واحد قوانین سیستم، یادآور پایان ماه برای تأیید مرخصی‌ها و افزایش سرعت فرایند تأیید." : "Transparent approval status, centralized rules reference, end-of-month approval reminders, and faster sign-off."}</li>
+          </ul>
+        </div>
+        <div class="cs-compare-card is-after">
+          <span class="cs-compare-tag">${isFa ? "پرسونای ۲ · مریم (۲۷ ساله · کارمند · ۲ سال سابقه)" : "Persona 02 · Maryam (Age 27 · Employee · 2 yrs)"}</span>
+          <h3>"${isFa ? "کاش خیالم راحت بود که هر روز در شرکت غذای باکیفیت و رزروشده دارم." : "I wish I could feel at ease that every day in the company, I have high-quality reserved food."}"</h3>
+          <ul>
+            <li><strong>${isFa ? "نقاط درد:" : "Disappointments:"}</strong> ${isFa ? "مراجعه مکرر به صفحه به خاطر عدم اطمینان از رزرو غذای امروز، شفاف نبودن فرایند رزرو خودکار، محدودیت رزرو یا انتقال غذا بعد از ساعت ۱۲." : "Repeatedly checking the page due to booking uncertainty, opaque automatic reservation rules, transfer restrictions after 12:00."}</li>
+            <li><strong>${isFa ? "نیازها:" : "Needs:"}</strong> ${isFa ? "شفافیت کامل در وضعیت رزرو خودکار، آگاهی دقیق از برنامه غذایی هفته و رزرو بدون خطا و دردسر." : "Full transparency on auto-booking status, clear weekly lunch plan visibility, and frictionless reservation."}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Quantitative Card Sorting Matrix -->
+    <section class="overview-block cs-section">
+      <h2>${isFa ? "۰۴ · نتایج کمی Card Sorting (اولویت‌بندی داشبورد)" : "04 · Quantitative Card Sorting Results (Dashboard Priority)"}</h2>
+      <div class="cs-table-wrap">
+        <table class="cs-table">
+          <thead>
+            <tr>
+              <th>${isFa ? "سطح اولویت" : "Priority Tier"}</th>
+              <th>${isFa ? "ویجت‌ها و درصد توافق کاربران" : "Dashboard Elements & User Consensus"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="cs-sev is-high">${isFa ? "اولویت اول" : "First Priority"}</span></td>
+              <td>${isFa ? "ساعت پیشنهادی ورود و خروج (۷۳٪) · غذای امروز (۶۱٪) · اضافه‌کاری (۵۳٪) · کسری کار (۵۳٪) · مانده مرخصی (۴۶٪) · تردد ثبت‌نشده (۴۰٪) · مرخصی استفاده‌شده (۴۰٪)" : "Recommended entry/exit time (73%) · Today's Lunch (61%) · Overtime (53%) · Undertime (53%) · Remaining Leave (46%) · Unrecorded entry/exit (40%) · Used Leave (40%)"}</td>
+            </tr>
+            <tr>
+              <td><span class="cs-sev is-med">${isFa ? "اولویت دوم و سوم" : "2nd & 3rd Priority"}</span></td>
+              <td>${isFa ? "میانگین ساعت ورود و خروج (۶۶٪) · تقویم (۴۰٪) · کل مرخصی (۴۰٪) · غیبت (۳۳٪)" : "Average entry/exit time (66%) · Calendar (40%) · Total Leave (40%) · Absence (33%)"}</td>
+            </tr>
+            <tr>
+              <td><strong>${isFa ? "پیشنهادهای جدید کاربران" : "Top User Suggestions"}</strong></td>
+              <td>${isFa ? "نمایش غذای فردا · جلسات امروز · نوتیفیکیشن رسیدن غذا · گزارش ماهانه · مانده بدهی فروشگاه داخلی · برنامه هفتگی ناهار · یادآور روز آخر ماه برای سرپرستان" : "Next-day lunch · Today's sessions · Lunch arrival notification · Monthly report · Store debit balance · Weekly lunch plan · Last-day-of-month supervisor reminder"}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
 function renderRichCaseStudy(data, project, content, unlockedKey = "") {
   const isFa = content.lang === "fa";
   const prefix = `/${content.lang}`;
@@ -594,7 +670,7 @@ function renderRichCaseStudy(data, project, content, unlockedKey = "") {
       }
 
       ${metaHtml ? `<div class="cs-meta-grid">${metaHtml}</div>` : ""}
-      <div class="overview-content">${data.signalVisualBlocks ? renderSignalVisualBlocks(isFa) : ""}${sectionsHtml}${tableHtml}${galleryHtml}</div>
+      <div class="overview-content">${data.signalVisualBlocks ? renderSignalVisualBlocks(isFa) : ""}${data.partHrVisualBlocks ? renderPartHrVisualBlocks(isFa) : ""}${sectionsHtml}${tableHtml}${galleryHtml}</div>
 
       <div class="ff-lightbox" id="cs-lightbox" hidden>
         <div class="ff-lightbox__backdrop" id="cs-lb-close"></div>

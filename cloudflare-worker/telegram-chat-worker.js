@@ -92,6 +92,48 @@ export default {
       return handlePostHogProxy(request, url);
     }
 
+    // 0B. Real Grounded AI Portfolio Assistant (/api/ai -> Gemini 2.5 Flash grounded in live portfolio chunks)
+    if (url.pathname === "/api/ai" && request.method === "POST") {
+      if (!env.GEMINI_API_KEY) {
+        return json(request, { fallback: true }, 503);
+      }
+      try {
+        const { question, lang, context } = await request.json();
+        if (!question) return json(request, { error: "Missing question" }, 400);
+
+        const ctxText = (Array.isArray(context) ? context : [])
+          .map((c, i) => `[${i + 1}] ${c.title} (${c.url}): ${c.content}`)
+          .join("\n");
+
+        const systemPrompt =
+          `You are the portfolio AI assistant for Alireza Mohammadzade Farshchi (Senior Product Designer).\n` +
+          `Answer the visitor's question naturally, concisely, and accurately in ${lang === "fa" ? "Persian (Farsi)" : "English"} using ONLY the grounded portfolio context below.\n` +
+          `Never invent facts or metrics not present in the context. When relevant, include clickable markdown links like [Title](/path/).\n\n` +
+          `PORTFOLIO CONTEXT:\n${ctxText || "General portfolio overview: Senior Product Designer with 5+ years of experience at DeltaFX, Farano, IranServer, Made In Iran, and Part Software Group."}`;
+
+        const geminiRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${String(env.GEMINI_API_KEY).trim()}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents: [{ role: "user", parts: [{ text: String(question).slice(0, 800) }] }],
+              generationConfig: { temperature: 0.4, maxOutputTokens: 450 },
+            }),
+          }
+        );
+
+        if (!geminiRes.ok) return json(request, { fallback: true }, 502);
+        const data = await geminiRes.json();
+        const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (!answer) return json(request, { fallback: true }, 502);
+        return json(request, { answer });
+      } catch (_) {
+        return json(request, { fallback: true }, 502);
+      }
+    }
+
     // 1. Visitor sends message -> Forward to Alireza's Telegram
     if (url.pathname === "/api/send" && request.method === "POST") {
       const { sessionId, sender, text, page } = await request.json();

@@ -4610,3 +4610,204 @@ html[dir="rtl"] .about-portrait-chip {
     max-width: 320px;
   }
 }
+
+/* ==========================================================================
+   Work Header Spacing Fix + Upgraded Silky-Smooth Promo Banner Strip
+   ========================================================================== */
+
+.work-archive-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px !important;
+}
+
+.work-archive-header .eyebrow {
+  margin-bottom: 2px !important;
+}
+
+.work-archive-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  margin-bottom: 4px;
+}
+
+.work-archive-title {
+  margin: 0 !important;
+  line-height: 1.16 !important;
+}
+
+.work-archive-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.work-archive-desc {
+  margin: 4px 0 0 !important;
+  max-width: 680px;
+  line-height: 1.75 !important;
+}
+
+/* Home Case Studies Minimal Strip */
+.home-cs-strip {
+  padding-block: 24px 32px;
+}
+
+.home-cs-strip .work-promo {
+  margin-bottom: 0;
+}
+
+/* Upgraded Promo Banner with Smooth Crossfade/Glide & Progress Bar */
+.work-promo {
+  position: relative;
+  margin-bottom: 32px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+}
+
+.work-promo__progress {
+  height: 2.5px;
+  width: 100%;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+
+.work-promo__progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #165ef6, #00c4a7);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+[dir="rtl"] .work-promo__progress-fill {
+  transform-origin: right center;
+}
+
+.work-promo__stage {
+  display: grid;
+  grid-template-areas: "slot";
+  position: relative;
+  overflow: hidden;
+}
+
+.work-promo-slide {
+  grid-area: slot;
+  display: block !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(20px, 0, 0);
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.52s;
+  animation: none !important;
+}
+
+[dir="rtl"] .work-promo-slide {
+  transform: translate3d(-20px, 0, 0);
+}
+
+.work-promo-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  z-index: 2;
+}
+
+/* Brand-tinted ambient glow per slide */
+.work-promo-slide--teal { background: radial-gradient(circle at 12% 50%, rgba(0, 196, 167, 0.12), transparent 58%); }
+.work-promo-slide--blue { background: radial-gradient(circle at 12% 50%, rgba(22, 94, 246, 0.12), transparent 58%); }
+.work-promo-slide--cyan { background: radial-gradient(circle at 12% 50%, rgba(6, 182, 212, 0.12), transparent 58%); }
+.work-promo-slide--indigo { background: radial-gradient(circle at 12% 50%, rgba(99, 102, 241, 0.12), transparent 58%); }
+.work-promo-slide--warm { background: radial-gradient(circle at 12% 50%, rgba(217, 119, 6, 0.12), transparent 58%); }
+
+.work-promo-card {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 20px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.work-promo-card__media {
+  width: 164px;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0d111a;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+.work-promo-card__title {
+  font-size: 1.04rem;
+  font-weight: 800;
+}
+
+.work-promo-card__desc {
+  font-size: 0.84rem;
+  -webkit-line-clamp: 1;
+}
+
+.work-promo-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(22, 94, 246, 0.28);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.work-promo-card:hover .work-promo-cta-pill {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.work-promo__bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.work-promo__counter {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 820px) {
+  .work-promo-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .work-promo-card__media {
+    width: 100%;
+    max-width: 240px;
+  }
+  .work-promo-card__desc {
+    -webkit-line-clamp: 2;
+  }
+}

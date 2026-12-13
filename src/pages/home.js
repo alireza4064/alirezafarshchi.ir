@@ -9,14 +9,18 @@
    - Practical Contact with Subtle Mouse-Reactive Dot Field Canvas
    ========================================================================== */
 
-import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-1602";
-import { PROFILE } from "../data/content-en.js?v=20261213-1602";
-import { SITE_CONFIG } from "../config.js?v=20261213-1602";
-import { renderProjectCard } from "../components/project-card.js?v=20261213-1602";
-import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-1602";
-import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-1602";
-import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-1602";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1602";
+import { getFeaturedProjects, getProjectBySlug } from "../data/projects.js?v=20261213-1622";
+import { PROFILE } from "../data/content-en.js?v=20261213-1622";
+import { SITE_CONFIG } from "../config.js?v=20261213-1622";
+import { renderProjectCard } from "../components/project-card.js?v=20261213-1622";
+import { PRINCIPLE_GLYPHS } from "../components/glyphs.js?v=20261213-1622";
+import { renderHeroFigmaStage, initHeroFigmaStage } from "../components/hero-figma-stage.js?v=20261213-1622";
+import {
+  renderCaseStudiesPromoBanner,
+  initCaseStudiesPromoBanners,
+} from "../components/case-studies-banner.js?v=20261213-1622";
+import { ICON_ARROW_DOWN, ICON_ARROW_UP_RIGHT, dirArrow } from "../components/icons.js?v=20261213-1622";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1622";
 
 /* Curated Flagship Products & Companies in Strategic Impact Order */
 const MARQUEE_BRANDS = [
@@ -382,6 +386,13 @@ export function renderHomePage(content) {
             <span class="btn__arrow" aria-hidden="true">${dirArrow(content.lang)}</span>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- Section 04B — Compact Auto-Rotating Case Studies & Research Promo Strip -->
+    <section class="home-cs-strip" aria-label="${isFa ? "کیس‌استادی‌ها و گزارش‌های پژوهش" : "Case Studies & UX Research"}">
+      <div class="container reveal">
+        ${renderCaseStudiesPromoBanner(content, "home-case-studies")}
       </div>
     </section>
 
@@ -1166,6 +1177,7 @@ function initContactStarfieldCanvas() {
 }
 
 export function initHomePage(content) {
+  initCaseStudiesPromoBanners();
   // 1. True Progressive Orchid Stacked Card Deck (01 = 1 card, 02 = 1 behind, 03 = 2 behind, 04 = 3 behind!)
   const audienceTabs = document.querySelectorAll("[data-audience-id]");
   const orchidDeck = document.getElementById("orchid-deck");

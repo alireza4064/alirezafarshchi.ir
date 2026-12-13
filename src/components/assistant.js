@@ -6,10 +6,13 @@
             with graceful email/Telegram fallback before Worker setup)
    ========================================================================== */
 
-import { PROFILE } from "../data/content-en.js?v=20261213-1602";
-import { SITE_CONFIG } from "../config.js?v=20261213-1602";
-import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261213-1602";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1602";
+import { PROFILE, CONTENT_EN } from "../data/content-en.js?v=20261213-1622";
+import { CONTENT_FA } from "../data/content-fa.js?v=20261213-1622";
+import { PROJECTS } from "../data/projects.js?v=20261213-1622";
+import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261213-1622";
+import { SITE_CONFIG } from "../config.js?v=20261213-1622";
+import { ICON_SPARKLE, ICON_ARROW_UP, ICON_CLOSE, ICON_SEND } from "./icons.js?v=20261213-1622";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1622";
 
 const SESSION_KEY = "af-live-chat-session-v1";
 const HISTORY_KEY = "af-live-chat-history-v1";
@@ -52,85 +55,235 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-/* --- Grounded Bilingual Resume & Portfolio Knowledge Engine --- */
+/* --- Dynamic Live Portfolio Knowledge Indexer (RAG over live JS data) --- */
+let cachedIndex = null;
+
+function normalizeText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[\u064A\u0649]/g, "ی")
+    .replace(/\u0643/g, "ک")
+    .replace(/\u200C/g, " ")
+    .replace(/[^\p{L}\p{N}\s+.-]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const BILINGUAL_SYNONYMS = {
+  "دلتا": ["deltafx", "delta", "club", "trading", "forex"],
+  "کلاب": ["club", "deltafx", "loyalty"],
+  "ایران سرور": ["iranserver", "hosting", "domain", "vps", "cloud", "checkout"],
+  "ایرانسرور": ["iranserver"],
+  "دامنه": ["domain", "domain-benchmark", "iranserver"],
+  "ابری": ["cloud", "cloud-services", "iranserver"],
+  "سبد خرید": ["cart", "checkout", "cart-checkout", "funnel"],
+  "فرانو": ["farano", "govtech", "console", "prd"],
+  "سیگنال": ["signal", "wcag", "contrast", "engagement", "ux writing"],
+  "مرآت": ["merat", "ara", "heuristic", "nielsen", "resalat"],
+  "مرات": ["merat", "ara", "heuristic"],
+  "گل یا پوچ": ["gol ya pooch", "gol-ya-pooch", "gyp", "game", "بازی"],
+  "پارت": ["part", "part software", "part-crm-hr", "part-design-system", "youi", "کالج"],
+  "حاجی آبادی": ["hajiabadi", "eco", "erp", "freelance"],
+  "اکو": ["eco", "hajiabadi", "erp"],
+  "کالج": ["part college", "youi", "teach", "تدریس", "mentor"],
+  "تدریس": ["teach", "instructor", "youi", "part college", "mentor"],
+  "وردپلاس": ["word+", "word-plus", "word plus"],
+  "پالس": ["pulse", "fitness"],
+  "نویسه نگار": ["nevise", "nevise-negar", "ocr"],
+  "آوانگار": ["avanegar", "avasho", "speech", "voice"],
+  "آواشو": ["avasho", "avanegar", "tts"],
+  "دیزاین سیستم": ["design system", "token", "component", "material", "tailwind"],
+  "فریلنس": ["freelance", "hajiabadi", "kanon", "bejatoo", "accounting"],
+  "کنتراست": ["contrast", "wcag", "accessibility", "signal"],
+  "رزومه": ["resume", "cv", "contact", "email", "education"],
+  "تحصیلات": ["education", "university", "ferdowsi", "ibm", "cert"],
+};
+
+function expandQueryTokens(rawQuery) {
+  const norm = normalizeText(rawQuery);
+  const tokens = new Set(norm.split(" ").filter((t) => t.length >= 2));
+  for (const [key, syns] of Object.entries(BILINGUAL_SYNONYMS)) {
+    const nk = normalizeText(key);
+    if (norm.includes(nk)) {
+      syns.forEach((s) => normalizeText(s).split(" ").forEach((w) => w.length >= 2 && tokens.add(w)));
+    }
+    for (const s of syns) {
+      if (norm.includes(normalizeText(s))) {
+        nk.split(" ").forEach((w) => w.length >= 2 && tokens.add(w));
+      }
+    }
+  }
+  return Array.from(tokens);
+}
+
+function buildLiveKnowledgeIndex() {
+  if (cachedIndex) return cachedIndex;
+  const docs = [];
+
+  // 1. All live PROJECTS (both EN & FA)
+  for (const p of PROJECTS) {
+    const en = p.en || {};
+    const fa = p.fa || {};
+    docs.push({
+      id: `proj:${p.slug}`,
+      type: "project",
+      slug: p.slug,
+      titleEn: en.title,
+      titleFa: fa.title,
+      urlEn: `/en/work/${p.slug}/`,
+      urlFa: `/fa/work/${p.slug}/`,
+      caseStudyEn: p.protectedCaseStudy ? `/en/case-study/${p.slug}/` : null,
+      caseStudyFa: p.protectedCaseStudy ? `/fa/case-study/${p.slug}/` : null,
+      searchText: normalizeText([
+        p.slug, en.title, fa.title, en.domain, fa.domain, en.role, fa.role,
+        en.scope, fa.scope, en.shortDesc, fa.shortDesc, en.problem, fa.problem,
+        ...(en.contributions || []), ...(fa.contributions || []),
+        ...(en.outcomes || []), ...(fa.outcomes || []),
+        ...(p.categories || []), ...(p.tags || []),
+      ].join(" ")),
+      summaryEn: `${en.title} (${en.domain} · ${en.role}, ${en.timeline}): ${en.shortDesc} Key work: ${(en.contributions || []).slice(0, 2).join(" ")} Outcome: ${(en.outcomes || [])[0] || ""}`,
+      summaryFa: `**${fa.title}** (${fa.domain} · ${fa.role}، ${fa.timeline}): ${fa.shortDesc} اقدامات کلیدی: ${(fa.contributions || []).slice(0, 2).join(" ")} نتیجه: ${(fa.outcomes || [])[0] || ""}`,
+    });
+  }
+
+  // 2. All 4 IranServer UX Research Reports
+  for (const r of IRANSERVER_REPORTS) {
+    const metricsTxt = (r.kpis || r.metrics || []).map((m) => `${m.label || m.title}: ${m.value}`).join(" | ");
+    docs.push({
+      id: `research:${r.slug}`,
+      type: "research",
+      slug: r.slug,
+      titleEn: `IranServer Research — ${r.titleEn || r.title}`,
+      titleFa: `گزارش پژوهش ایران‌سرور — ${r.title}`,
+      urlEn: `/en/work/iranserver/research/${r.slug}/`,
+      urlFa: `/fa/work/iranserver/research/${r.slug}/`,
+      searchText: normalizeText([
+        "iranserver", "ایران سرور", "research", "پژوهش", r.slug, r.title, r.subtitle, r.summary, r.date, metricsTxt,
+        ...(r.tags || []),
+      ].join(" ")),
+      summaryEn: `**${r.title}** (IranServer UX Research · ${r.date || ""}): ${r.summary || r.subtitle || ""} ${metricsTxt}`,
+      summaryFa: `**${r.title}** (پژوهش UX ایران‌سرور · ${r.date || ""}): ${r.summary || r.subtitle || ""} ${metricsTxt}`,
+    });
+  }
+
+  // 3. Experience & Freelance Entries (EN & FA)
+  const expEn = CONTENT_EN.experience?.entries || [];
+  const expFa = CONTENT_FA.experience?.entries || [];
+  expEn.forEach((e, i) => {
+    const f = expFa[i] || {};
+    docs.push({
+      id: `exp:${e.company}`,
+      type: "experience",
+      titleEn: `${e.company} — ${e.role}`,
+      titleFa: `${f.company || e.company} — ${f.role || e.role}`,
+      urlEn: e.slug ? `/en/work/${e.slug}/` : "/en/about/",
+      urlFa: f.slug ? `/fa/work/${f.slug}/` : "/fa/about/",
+      searchText: normalizeText([e.company, f.company, e.role, f.role, e.domain, f.domain, ...(e.highlights || []), ...(f.highlights || [])].join(" ")),
+      summaryEn: `**${e.company}** (${e.role}, ${e.period}): ${(e.highlights || []).join(" ")}`,
+      summaryFa: `**${f.company || e.company}** (${f.role || e.role}، ${f.period || e.period}): ${(f.highlights || []).join(" ")}`,
+    });
+  });
+
+  const frEn = CONTENT_EN.experience?.freelanceEntries || [];
+  const frFa = CONTENT_FA.experience?.freelanceEntries || [];
+  frEn.forEach((e, i) => {
+    const f = frFa[i] || {};
+    docs.push({
+      id: `freelance:${i}`,
+      type: "freelance",
+      titleEn: e.company,
+      titleFa: f.company || e.company,
+      urlEn: "/en/about/",
+      urlFa: "/fa/about/",
+      searchText: normalizeText(["freelance", "فریلنس", e.company, f.company, e.domain, f.domain, e.summary, f.summary].join(" ")),
+      summaryEn: `**${e.company}** (${e.role}, ${e.period}): ${e.summary}`,
+      summaryFa: `**${f.company || e.company}** (${f.role || e.role}، ${f.period || e.period}): ${f.summary || e.summary}`,
+    });
+  });
+
+  // 4. Special Case Study Highlights (Signal metrics & WCAG, Merat Nielsen Audit, Education & Contact)
+  docs.push({
+    id: "cs:signal-metrics",
+    type: "case-study",
+    titleEn: "Signal Case Study — Engagement & WCAG",
+    titleFa: "کیس‌استادی Signal — رشد تعامل و دسترس‌پذیری",
+    urlEn: "/en/case-study/signal/",
+    urlFa: "/fa/case-study/signal/",
+    searchText: normalizeText("signal سیگنال 2m 08s 18m 07s engagement wcag contrast 2.12 7.94 ux writing بیشتر سایر ارزها clarity firebase analytics redesign homepage"),
+    summaryEn: "**Signal Case Study** (Farvardin 1401–1402): Average engagement time grew from **2m 08s to 18m 07s (~8.5×)**. Key work: homepage redesign (12-tile grid → structured Markets/Invest/Services), UX Writing fix via content testing ('More' → 'Other currencies: National Exchange, Sana, Nima'), and WCAG contrast fix from **2.12 (Fail) to 7.94 (WCAG AAA)**.",
+    summaryFa: "**کیس‌استادی Signal** (فروردین ۱۴۰۱ تا ۱۴۰۲): میانگین زمان تعامل کاربران از **۲:۰۸ به ۱۸:۰۷ (~۸.۵ برابر)** رسید. اقدامات کلیدی: بازطراحی صفحه اصلی (تفکیک بازارها، سرمایه‌گذاری و خدمات)، بهبود UX Writing بر اساس تست محتوا («بیشتر» ← «سایر ارزها: صرافی ملی، سنا، نیما...») و اصلاح کنتراست WCAG از **2.12 به 7.94 (سطح AAA)**.",
+  });
+
+  docs.push({
+    id: "meta:education",
+    type: "about",
+    titleEn: "Education, Teaching & Certifications",
+    titleFa: "تحصیلات، تدریس و گواهینامه‌ها",
+    urlEn: "/en/about/",
+    urlFa: "/fa/about/",
+    searchText: normalizeText("education university ferdowsi ibm certification part college youi teach mentor تحصیلات دانشگاه فردوسی مدرک گواهینامه کالج پارت تدریس دوره دوم منتور"),
+    summaryEn: "Alireza holds a **B.S. in Computer Engineering from Ferdowsi University of Mashhad** (2017–2023), **IBM Enterprise Design Thinking (Co-Creator & Practitioner)** certifications, graduated from **Part College you.I** (1 of 17 from 300 applicants), and **taught in the 2nd cohort of YoUI at Part College** alongside mentoring 2 junior designers.",
+    summaryFa: "علیرضا فارغ‌التحصیل **کارشناسی مهندسی کامپیوتر دانشگاه فردوسی مشهد** است، گواهینامه‌های **IBM Enterprise Design Thinking** را دارد، برگزیده دوره **you.I کالج پارت** (۱ نفر از ۱۷ نفر میان ۳۰۰ متقاضی) بوده و در **دوره دوم YoUI در کالج پارت** تدریس داشته است.",
+  });
+
+  docs.push({
+    id: "meta:contact",
+    type: "contact",
+    titleEn: "Contact & Resume",
+    titleFa: "تماس و رزومه",
+    urlEn: "/en/#contact",
+    urlFa: "/fa/#contact",
+    searchText: normalizeText("contact email hire resume cv telegram linkedin تماس ایمیل رزومه همکاری تلگرام لینکدین"),
+    summaryEn: `You can reach Alireza directly via the **Live Chat** tab (connected to Telegram), email **${PROFILE.email}**, or view his PDF resume from the top navigation.`,
+    summaryFa: `می‌توانید همین الان از تب **«چت مستقیم (تلگرام)»** پیام بفرستید، به **${PROFILE.email}** ایمیل بزنید یا رزومه PDF را از منوی بالا مشاهده کنید.`,
+  });
+
+  cachedIndex = docs;
+  return docs;
+}
+
+function retrieveTopChunks(query, limit = 4) {
+  const docs = buildLiveKnowledgeIndex();
+  const tokens = expandQueryTokens(query);
+  if (!tokens.length) return [];
+
+  const scored = docs
+    .map((doc) => {
+      let score = 0;
+      const titleNorm = normalizeText(`${doc.titleEn} ${doc.titleFa} ${doc.slug || ""}`);
+      for (const t of tokens) {
+        if (titleNorm.includes(t)) score += 6;
+        if (doc.searchText.includes(t)) score += 2;
+      }
+      return { doc, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  return scored.slice(0, limit).map((x) => x.doc);
+}
+
 function answerFromKnowledgeBase(query, lang) {
-  const q = query.toLowerCase();
   const isFa = lang === "fa" || /[\u0600-\u06FF]/.test(query);
+  const top = retrieveTopChunks(query, 3);
 
-  // DeltaFX
-  if (/(deltafx|delta|trading|forex|دلتا|معاملاتی)/.test(q)) {
-    return isFa
-      ? "علیرضا الان به‌عنوان **طراح ارشد محصول در DeltaFX** (حوزه فینتک و پلتفرم معاملاتی) روی طراحی پنل مشتریان، فلوهای پیچیده مالی و توسعه دیزاین سیستم کار می‌کند."
-      : "Alireza currently works as a **Senior Product Designer at DeltaFX** (Fintech & Trading Platforms), focusing on client-portal experiences, complex financial workflows, and scalable design systems.";
+  if (top.length > 0) {
+    const primary = top[0];
+    const parts = [isFa ? primary.summaryFa : primary.summaryEn];
+    if (top.length > 1 && top[1].id !== primary.id) {
+      parts.push(isFa ? top[1].summaryFa : top[1].summaryEn);
+    }
+    const linkUrl = isFa ? primary.urlFa : primary.urlEn;
+    const linkTitle = isFa ? primary.titleFa : primary.titleEn;
+    if (linkUrl) {
+      parts.push(isFa ? `مشاهده صفحه مرتبط: [${linkTitle}](${linkUrl})` : `Explore more: [${linkTitle}](${linkUrl})`);
+    }
+    return parts.join("\n\n");
   }
 
-  // IranServer
-  if (/(iranserver|hosting|vps|bounce|clarity|ga4|ایران\s?سرور|هاست|پرش)/.test(q)) {
-    return isFa
-      ? "در **IranServer** (اردیبهشت تا اسفند ۱۴۰۴ — طراح ارشد محصول)، علیرضا مالکیت کامل دیزاین سیستم (کامپوننت‌ها، توکن‌ها و استایل‌ها) و بازطراحی پنل کاربری و وب‌سایت را در کل محصولات (هاستینگ، دامنه، VPS و سرور اختصاصی) بر عهده داشت. در بازبینی فصلی صفحه اصلی با GA4 و Clarity: **۲۲٪ رشد کاربر، ۱۸.۵ واحد درصد کاهش نرخ پرش و ۶.۷ واحد کاهش کلیک‌های بی‌نتیجه** ثبت شد."
-      : "At **IranServer** (May 2025 – Mar 2026, Senior Product Designer), Alireza owned the design system end-to-end and redesigned core portal & website flows across hosting, domains, VPS, and dedicated servers. His quarterly UX review (GA4 + Microsoft Clarity) reported **+22% users, an 18.5pt reduction in bounce rate, and -6.7pts dead clicks**.";
-  }
-
-  // Farano / AI workflow / GovTech
-  if (/(farano|govtech|digital console|prd|ai|هوش مصنوعی|فرانو|دولتی)/.test(q)) {
-    return isFa
-      ? "در **Farano** (اسفند ۱۴۰۴ تا اکنون — طراح ارشد محصول روی Iran Digital Console)، علیرضا با کشف دقیق مسئله، نیازمندی‌های مبهم ذی‌نفعان را شفاف می‌کند و معماری اطلاعات را بر پایه امنیت، حریم خصوصی و سطح دسترسی می‌چیند. او از **هوش مصنوعی** مستقیماً برای تست A/B فلوها، شبیه‌سازی پرسونا، پالایش PRD و نوشتن تست‌کیس استفاده می‌کند."
-      : "At **Farano** (Mar 2026 – Present, Senior Product Designer on the Iran Digital Console), Alireza resolves conflicting stakeholder requirements through research and designs IA around security, privacy, and access control from day one. He embeds **AI** directly into his workflow for A/B flow testing, persona simulations, PRD refinement, and test-case writing.";
-  }
-
-  // Made In Iran / Design Systems
-  if (/(made in iran|design system|token|tailwind|material|26|مید این ایران|سیستم طراحی|دیزاین سیستم|توکن)/.test(q)) {
-    return isFa
-      ? "تجربه دیزاین سیستم علیرضا شامل ۳ محور اصلی است: ۱) ساخت اولین دیزاین سیستم **Made In Iran** از صفر با **۲۶ کامپوننت** در ۴ بستر (خریدار، تأمین‌کننده، ادمین و وب‌سایت) بر پایه Material و Tailwind؛ ۲) مالکیت کامل دیزاین سیستم **IranServer**؛ ۳) همکاری در ساخت **Part Design System** با تیم ۱۱ نفره و راه‌اندازی پایپ‌لاین توکن با پلاگین Figma قبل از پشتیبانی بومی."
-      : "Alireza's design systems experience spans: (1) independently building **Made In Iran's** first design system from scratch (**26 components** across 4 surfaces with Material & Tailwind tokens), (2) owning the **IranServer** design system end-to-end, and (3) co-building **Part Design System** with an 11-person team plus a Figma plugin token workflow ahead of native support.";
-  }
-
-  // Word+ / Research / PM
-  if (/(word\+|word plus|interview|research|pm|product manager|وردپلاس|مصاحبه|تحقیق|مدیر محصول)/.test(q)) {
-    return isFa
-      ? "در اپلیکیشن **Word+**، علیرضا هم‌زمان نقش طراح محصول و مدیر محصول را داشت: دیزاین سیستم Material 3 را ساخت، ۴۰ مصاحبه تلفنی برای شخصی‌سازی و ۸ مصاحبه عمیق تبدیل انجام داد، مطالعه را به دو حالت روزانه تفکیک کرد، گیمیفیکیشن و ASMR اضافه کرد و مانع اصلی خرید اشتراک (ابهام پیام نسخه ویژه) را کشف کرد."
-      : "On **Word+**, Alireza worked dual-hatted as Product Designer and Product Manager: he owned the Material 3 design system, ran 40 structured phone interviews plus 8 in-depth conversion interviews, split study into two daily modes, added gamification/ASMR mechanics, and uncovered the core premium conversion blocker.";
-  }
-
-  // Merat / Fintech / Signal
-  if (/(merat|ara|signal|fintech|bank|heuristic|nielsen|مرآت|سیگنال|فینتک|نیلسن|بانک)/.test(q)) {
-    return isFa
-      ? "در حوزه **فینتک**، علیرضا روی **Signal** (بیش از ۵ میلیون کاربر — بخش سهام، دیده‌بان، انتخاب بانک و لندینگ‌پیج) و **Merat (Ara)** (محصول بانکی Resalat Bank — ارزیابی کامل ۱۰ اصل نیلسن، بازطراحی دوگانه متقاضی و کارشناس اعتبارسنجی و ساخت دیزاین سیستم اختصاصی) کار کرده است."
-      : "In **Fintech**, Alireza designed for **Signal** (5M+ users: stock viewing, Watchlist, bank selection, and responsive landing page) and led a full **Nielsen 10-heuristic evaluation** & dual-user redesign for **Merat (Ara)** alongside a custom product design system.";
-  }
-
-  // Games
-  if (/(game|khiaar|freedom park|shah gol|unity|بازی|خیار|پارک آزادی|شاه گل)/.test(q)) {
-    return isFa
-      ? "علیرضا ۳ بازی موبایل منتشرشده در Cafe Bazaar و Myket دارد: **Shah Gol** (بازی آنلاین چندنفره با چت زنده و همکاری با Unity)، **Freedom Park** (لید طراحی محصول، چیدمان نقشه و منتورینگ ۲ طراح جونیور) و **Khiaar** (بازی معمایی کلمات با چرخه‌های پلی‌تست)."
-      : "Alireza shipped 3 mobile games live on Café Bazaar and Myket: **Shah Gol** (real-time multiplayer card game with live chat & Unity handoff), **Freedom Park** (Product Design Lead, map layout, MVP scoping & mentoring 2 juniors), and **Khiaar** (word puzzle game refined through playtesting).";
-  }
-
-  // Skills / Tools / Leadership / Mentoring
-  if (/(skill|tool|figma|mentor|teach|leader|مهارت|ابزار|فیگما|منتور|تدریس)/.test(q)) {
-    return isFa
-      ? "مهارت‌های اصلی علیرضا در ۴ حوزه است: **کشف مسئله، طراحی و یوزر ریسرچ** (تست کاربردپذیری، معماری اطلاعات، دیزاین سیستم)، **گردش‌کار با AI** (تست A/B فلوها، شبیه‌سازی پرسونا، پالایش PRD)، **ابزارها** (Figma، Design Tokens، Material، Tailwind، UIKit) و **رهبری** (منتورینگ ۲ طراح جونیور و تدریس معماری اطلاعات و دیزاین سیستم در Part College)."
-      : "Alireza's core capabilities span 4 pillars: **Design & Research** (UX research, usability testing, IA, design systems), **AI-Augmented Workflow** (A/B flow testing, persona simulation, PRD refinement), **Technical** (Figma, Design Tokens, Material/Tailwind, UIKit libraries), and **Leadership** (mentoring 2 juniors & teaching IA and Design Systems at Part College).";
-  }
-
-  // Education / Certifications
-  if (/(education|university|degree|ibm|cert|تحصیل|دانشگاه|فردوسی|مدرک|گواهینامه)/.test(q)) {
-    return isFa
-      ? "علیرضا فارغ‌التحصیل **کارشناسی مهندسی کامپیوتر از دانشگاه فردوسی مشهد** (۱۳۹۶–۱۴۰۲) است و گواهینامه‌های **IBM Enterprise Design Thinking (Co-Creator & Practitioner)**، دوره تخصصی **you.I در Part College** (۱ نفر از ۱۷ نفر میان ۳۰۰ متقاضی) و لوح تقدیر مدرس UI/UX از Part College را دارد."
-      : "Alireza holds a **B.S. in Computer Engineering from Ferdowsi University of Mashhad** (2017–2023), **IBM Enterprise Design Thinking Co-Creator & Practitioner** certifications, and graduated from Part Software Group's **you.I** program (1 of 17 selected from 300 applicants), later earning a Certificate of Appreciation as a UI/UX instructor.";
-  }
-
-  // Contact / Resume / Availability / Hire
-  if (/(contact|email|hire|resume|cv|telegram|تماس|ایمیل|رزومه|همکاری|تلگرام)/.test(q)) {
-    return isFa
-      ? `می‌توانید همین الان از تب **«چت مستقیم (تلگرام)»** پیام بفرستید تا مستقیم به تلگرام علیرضا برسد، یا به **${PROFILE.email}** ایمیل بزنید. رزومه PDF هم از دکمه «رزومه» در منوی بالا در دسترس است.`
-      : `You can message Alireza directly via the **Live Chat** tab here (connected to Telegram), or email **${PROFILE.email}**. His full PDF resume is also available from the Resume link in the header.`;
-  }
-
-  // Default balanced overview
   return isFa
-    ? "علیرضا محمدزاده فرشچی طراح ارشد محصول با **بیش از ۵ سال تجربه** و تمرکز ویژه بر کشف مسئله و تفکر سیستمی در حوزه‌های B2B، B2C، GovTech، فینتک، بازی و هوش مصنوعی است (DeltaFX، Farano، IranServer، Made In Iran، Part Software Group). درباره هر پروژه (مثل IranServer، Farano، Made In Iran، Word+، Merat)، دیزاین سیستم، مهارت‌ها یا تحصیلاتش می‌توانید بپرسید."
-    : "Alireza Mohammadzade Farshchi is a **Product Designer with 5+ years of experience** and strong problem discovery & systems thinking across B2B, B2C, GovTech, fintech, gaming, and AI (DeltaFX, Farano, IranServer, Made In Iran, Part Software Group). Ask me about any specific project, his design systems work, AI workflow, research process, or credentials!";
+    ? "علیرضا محمدزاده فرشچی طراح ارشد محصول با **بیش از ۵ سال تجربه** در کشف مسئله، دیزاین سیستم و طراحی محصول (DeltaFX، Farano، IranServer، Made In Iran، Part Software Group، Signal، گل یا پوچ و...) است. نام هر پروژه، گزارش پژوهش یا موضوعی که برایتان مهم است بنویسید تا مستقیم از اطلاعات سایت برایتان توضیح دهم."
+    : "Alireza Mohammadzade Farshchi is a **Senior Product Designer with 5+ years of experience** across DeltaFX, Farano, IranServer, Made In Iran, Part Software Group, Signal, Gol ya Pooch, and more. Ask about any specific project, UX research report, case study, or skill and I'll pull the exact details from his portfolio!";
 }
 
 export function renderAssistantAndChat(content) {
@@ -459,7 +612,11 @@ export function initAssistantAndChat(content) {
   const appendAiMsg = (text, who) => {
     const div = document.createElement("div");
     div.className = `chat-msg chat-msg--${who}`;
-    div.innerHTML = escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    div.innerHTML = escapeHtml(text)
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[([^\]]+)\]\((\/[^\s)]+)\)/g, '<a href="$2" style="color:var(--primary);font-weight:600;text-decoration:underline;">$1</a>')
+      .replace(/\n\n/g, "<br/><br/>")
+      .replace(/\n/g, "<br/>");
     aiFeed.appendChild(div);
     aiFeed.scrollTop = aiFeed.scrollHeight;
   };
@@ -469,13 +626,21 @@ export function initAssistantAndChat(content) {
     trackEvent("ai_question_asked", { source, question_length: question.trim().length });
     appendAiMsg(question, "user");
 
-    // If Worker AI endpoint is configured, try live LLM first
+    // Retrieve top matching live portfolio context chunks for real grounded AI answering
+    const isFa = content.lang === "fa" || /[\u0600-\u06FF]/.test(question);
+    const contextChunks = retrieveTopChunks(question, 6).map((c) => ({
+      title: isFa ? c.titleFa : c.titleEn,
+      url: isFa ? c.urlFa : c.urlEn,
+      content: isFa ? c.summaryFa : c.summaryEn,
+    }));
+
+    // If Worker AI endpoint is configured with GEMINI_API_KEY, answer via real LLM grounded in live portfolio data
     if (SITE_CONFIG.WORKER_URL) {
       try {
         const res = await fetch(`${SITE_CONFIG.WORKER_URL.replace(/\/$/, "")}/api/ai`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question, lang: content.lang }),
+          body: JSON.stringify({ question, lang: isFa ? "fa" : "en", context: contextChunks }),
         });
         if (res.ok) {
           const data = await res.json();

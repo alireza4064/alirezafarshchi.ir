@@ -1,0 +1,373 @@
+/* ==========================================================================
+   Reusable Compact Auto-Rotating Case Studies Promo Banner
+   Used on:
+   - Homepage (right after #selected-work)
+   - Work Archive Page (/fa/work/ and /en/work/)
+   Features silky crossfade/slide transitions, brand-tinted ambient glow,
+   animated progress bar, individual links for all 4 IranServer reports +
+   all flagship case studies, pause-on-hover, click dots, arrows & swipe.
+   ========================================================================== */
+
+import { dirArrow } from "./icons.js?v=20261213-1622";
+
+const ASSET_V = "20261213-1622";
+
+export const CASE_STUDY_SLIDES = [
+  {
+    slug: "signal",
+    accent: "teal",
+    cover: `/assets/project-signal.svg?v=${ASSET_V}`,
+    protected: true,
+    en: {
+      tag: "CASE STUDY · FINTECH",
+      title: "Signal — Usability, UX Writing & WCAG AAA",
+      desc: "Homepage redesign, content testing & contrast overhaul for 5M+ users.",
+      metric: "2m 08s → 18m 07s · 7.94 WCAG",
+      cta: "Read Case Study",
+      href: "/en/case-study/signal/",
+    },
+    fa: {
+      tag: "کیس‌استادی · فینتک",
+      title: "Signal — بازطراحی، UX Writing و دسترس‌پذیری",
+      desc: "بازطراحی صفحه اصلی، تست میکروکپی و اصلاح کنتراست در اپلیکیشن +۵ میلیون کاربر.",
+      metric: "تعامل ۲:۰۸ ← ۱۸:۰۷ · کنتراست 7.94",
+      cta: "مشاهده کیس‌استادی",
+      href: "/fa/case-study/signal/",
+    },
+  },
+  {
+    slug: "iranserver-homepage",
+    accent: "blue",
+    cover: `/assets/project-iranserver.svg?v=${ASSET_V}`,
+    protected: false,
+    en: {
+      tag: "IRANSERVER · UX RESEARCH",
+      title: "Homepage Quarterly UX Performance Review",
+      desc: "Quantitative GA4, Microsoft Clarity & heatmap audit of the redesigned homepage.",
+      metric: "+22% Users · -18.5pt Bounce",
+      cta: "Open Report",
+      href: "/en/work/iranserver/research/homepage-quarterly/",
+    },
+    fa: {
+      tag: "ایران‌سرور · گزارش پژوهش UX",
+      title: "تحلیل فصلی UX صفحه اصلی IranServer",
+      desc: "بررسی کمی GA4، Clarity و هیت‌مپ پس از بازطراحی صفحه اصلی.",
+      metric: "۲۲٪+ کاربر · ۱۸.۵٪- نرخ پرش",
+      cta: "مشاهده گزارش",
+      href: "/fa/work/iranserver/research/homepage-quarterly/",
+    },
+  },
+  {
+    slug: "iranserver-cart",
+    accent: "blue",
+    cover: `/assets/project-iranserver.svg?v=${ASSET_V}`,
+    protected: false,
+    en: {
+      tag: "IRANSERVER · CHECKOUT AUDIT",
+      title: "Cart & Checkout Funnel UX Evaluation",
+      desc: "Nielsen 10-heuristic evaluation & GA4 funnel drop-off analysis on purchase flows.",
+      metric: "Nielsen Audit · Funnel Optimization",
+      cta: "Open Report",
+      href: "/en/work/iranserver/research/cart-checkout/",
+    },
+    fa: {
+      tag: "ایران‌سرور · ممیزی سبد خرید",
+      title: "ارزیابی قیف خرید و سبد خرید IranServer",
+      desc: "ممیزی ۱۰ اصل نیلسن و تحلیل ریزش کاربران در فلوهای خرید و تسویه.",
+      metric: "ارزیابی نیلسن · تحلیل قیف GA4",
+      cta: "مشاهده گزارش",
+      href: "/fa/work/iranserver/research/cart-checkout/",
+    },
+  },
+  {
+    slug: "iranserver-domain",
+    accent: "blue",
+    cover: `/assets/project-iranserver.svg?v=${ASSET_V}`,
+    protected: false,
+    en: {
+      tag: "IRANSERVER · BENCHMARK",
+      title: "Domain Registration & Search Benchmark",
+      desc: "Competitive UX benchmark across 16 global & local brands (GoDaddy, Hostinger, ParsPack).",
+      metric: "16 Brands Benchmarked",
+      cta: "Open Report",
+      href: "/en/work/iranserver/research/domain-benchmark/",
+    },
+    fa: {
+      tag: "ایران‌سرور · بنچمارک رقبا",
+      title: "بنچمارک جست‌وجو و ثبت دامنه IranServer",
+      desc: "مقایسه تجربه کاربری ۱۶ برند جهانی و داخلی در فلو جست‌وجو و خرید دامنه.",
+      metric: "بنچمارک ۱۶ برند جهانی و داخلی",
+      cta: "مشاهده گزارش",
+      href: "/fa/work/iranserver/research/domain-benchmark/",
+    },
+  },
+  {
+    slug: "iranserver-cloud",
+    accent: "blue",
+    cover: `/assets/project-iranserver.svg?v=${ASSET_V}`,
+    protected: false,
+    en: {
+      tag: "IRANSERVER · DISCOVERY",
+      title: "Cloud Services UX Discovery & IA Study",
+      desc: "Information architecture and configuration-flow study for cloud server customers.",
+      metric: "Cloud IA · Purchase Flow",
+      cta: "Open Report",
+      href: "/en/work/iranserver/research/cloud-services/",
+    },
+    fa: {
+      tag: "ایران‌سرور · دیسکاوری ابری",
+      title: "پژوهش تجربه کاربری سرویس‌های ابری IranServer",
+      desc: "تحلیل معماری اطلاعات و فلو پیکربندی و خرید سرورهای ابری.",
+      metric: "دیسکاوری فلو ابری · معماری اطلاعات",
+      cta: "مشاهده گزارش",
+      href: "/fa/work/iranserver/research/cloud-services/",
+    },
+  },
+  {
+    slug: "merat-ara",
+    accent: "cyan",
+    cover: `/assets/project-merat-ara.svg?v=${ASSET_V}`,
+    protected: true,
+    en: {
+      tag: "CASE STUDY · BANKING",
+      title: "Merat (Ara) — Nielsen 10-Heuristic Audit",
+      desc: "Full severity-ranked usability audit of the Resalat Bank credit assessment portal.",
+      metric: "10 Nielsen Principles · Actionable Fixes",
+      cta: "Read Case Study",
+      href: "/en/case-study/merat-ara/",
+    },
+    fa: {
+      tag: "کیس‌استادی · بانکداری",
+      title: "Merat (Ara) — ارزیابی هیوریستیک ۱۰ اصل نیلسن",
+      desc: "ممیزی کاربردپذیری سامانه کارشناسان مرآت (بانک رسالت) با درجه‌بندی شدت خطاها.",
+      metric: "۱۰ اصل نیلسن · راهکارهای اجرایی",
+      cta: "مشاهده کیس‌استادی",
+      href: "/fa/case-study/merat-ara/",
+    },
+  },
+  {
+    slug: "part-crm-hr",
+    accent: "indigo",
+    cover: `/assets/project-part-crm.svg?v=${ASSET_V}`,
+    protected: true,
+    en: {
+      tag: "CASE STUDY · ENTERPRISE B2B",
+      title: "Part CRM & HR Management — Enterprise UX",
+      desc: "Role-based workflows, dense data tables, and HR/CRM operations at Part Software Group.",
+      metric: "CRM & HR Flows · B2B System",
+      cta: "Read Case Study",
+      href: "/en/case-study/part-crm-hr/",
+    },
+    fa: {
+      tag: "کیس‌استادی · سازمانی B2B",
+      title: "CRM و مدیریت منابع انسانی پارت (Part CRM & HR)",
+      desc: "بازطراحی فلوهای سازمانی، نماهای نقش‌محور و جداول داده پرتراکم در گروه پارت.",
+      metric: "فلوهای CRM و HR · سیستم سازمانی",
+      cta: "مشاهده کیس‌استادی",
+      href: "/fa/case-study/part-crm-hr/",
+    },
+  },
+  {
+    slug: "gol-ya-pooch",
+    accent: "warm",
+    cover: `/assets/project-gol-ya-pooch.svg?v=${ASSET_V}`,
+    protected: true,
+    en: {
+      tag: "CASE STUDY · MOBILE GAME",
+      title: "Gol ya Pooch — Game UX Flows & 24-Screen Figma",
+      desc: "Multiplayer flows, 6-card ability system & gated full-view interactive Figma board.",
+      metric: "24 Game Screens · Full Figma View",
+      cta: "Read Case Study",
+      href: "/en/case-study/gol-ya-pooch/",
+    },
+    fa: {
+      tag: "کیس‌استادی · بازی موبایل",
+      title: "گل یا پوچ — دیزاین فلو بازی و فایل کامل فیگما",
+      desc: "فلوهای آنلاین، سیستم ۶ کارت قابلیت و بوم تمام‌صفحه ۲۴ اسکرین (لانچ‌نشده).",
+      metric: "۲۴ اسکرین کامل · نمای تمام‌صفحه فیگما",
+      cta: "مشاهده کیس‌استادی",
+      href: "/fa/case-study/gol-ya-pooch/",
+    },
+  },
+];
+
+export function renderCaseStudiesPromoBanner(content, idPrefix = "cs-promo") {
+  const isFa = content.lang === "fa";
+  const total = CASE_STUDY_SLIDES.length;
+
+  const slidesHtml = CASE_STUDY_SLIDES.map((item, idx) => {
+    const d = item[content.lang];
+    return `
+      <div
+        class="work-promo-slide work-promo-slide--${item.accent} ${idx === 0 ? "is-active" : ""}"
+        data-promo-slide="${idx}"
+        aria-hidden="${idx === 0 ? "false" : "true"}"
+      >
+        <a class="work-promo-card" href="${d.href}" tabindex="${idx === 0 ? "0" : "-1"}">
+          <div class="work-promo-card__media">
+            <img src="${item.cover}" alt="${d.title}" loading="${idx < 2 ? "eager" : "lazy"}" decoding="async" />
+          </div>
+          <div class="work-promo-card__body">
+            <div class="work-promo-card__meta">
+              <span class="work-promo-card__badge">${d.tag}</span>
+              <span class="work-promo-card__lock ${item.protected ? "is-locked" : "is-open"}">
+                ${item.protected ? (isFa ? "🔒 تأیید دسترسی" : "🔒 Protected") : (isFa ? "✦ دسترسی آزاد" : "✦ Open")}
+              </span>
+              <span class="work-promo-card__metric">${d.metric}</span>
+            </div>
+            <h3 class="work-promo-card__title">${d.title}</h3>
+            <p class="work-promo-card__desc">${d.desc}</p>
+          </div>
+          <div class="work-promo-card__action">
+            <span class="work-promo-cta-pill">
+              <span>${d.cta}</span>
+              <span aria-hidden="true">${dirArrow(content.lang)}</span>
+            </span>
+          </div>
+        </a>
+      </div>
+    `;
+  }).join("");
+
+  const dotsHtml = CASE_STUDY_SLIDES.map(
+    (item, idx) => `
+      <button
+        type="button"
+        class="work-promo-dot ${idx === 0 ? "is-active" : ""}"
+        data-promo-dot="${idx}"
+        aria-label="${item[content.lang].title}"
+      ></button>
+    `
+  ).join("");
+
+  return `
+    <div class="work-promo" id="${idPrefix}" data-promo-root aria-label="${isFa ? "کیس‌استادی‌ها و گزارش‌های UX" : "Featured Case Studies & UX Reports"}">
+      <div class="work-promo__progress"><span class="work-promo__progress-fill" data-promo-progress></span></div>
+      <div class="work-promo__stage">
+        ${slidesHtml}
+      </div>
+      <div class="work-promo__bar">
+        <div class="work-promo__bar-left">
+          <span class="work-promo__counter" data-promo-counter>01 / 0${total}</span>
+          <div class="work-promo__dots" role="tablist">${dotsHtml}</div>
+        </div>
+        <div class="work-promo__nav" dir="ltr">
+          <button type="button" class="work-promo__btn" data-promo-prev aria-label="Previous">‹</button>
+          <button type="button" class="work-promo__btn" data-promo-next aria-label="Next">›</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function initCaseStudiesPromoBanners() {
+  document.querySelectorAll("[data-promo-root]").forEach((promo) => {
+    if (promo.dataset.promoInit === "1") return;
+    promo.dataset.promoInit = "1";
+
+    const slides = Array.from(promo.querySelectorAll("[data-promo-slide]"));
+    const dots = Array.from(promo.querySelectorAll("[data-promo-dot]"));
+    const counter = promo.querySelector("[data-promo-counter]");
+    const progress = promo.querySelector("[data-promo-progress]");
+    const prevBtn = promo.querySelector("[data-promo-prev]");
+    const nextBtn = promo.querySelector("[data-promo-next]");
+    if (!slides.length) return;
+
+    const DURATION = 5000;
+    let active = 0;
+    let timer = null;
+
+    const restartProgress = () => {
+      if (!progress) return;
+      progress.style.transition = "none";
+      progress.style.transform = "scaleX(0)";
+      void progress.offsetWidth;
+      progress.style.transition = `transform ${DURATION}ms linear`;
+      progress.style.transform = "scaleX(1)";
+    };
+
+    const pauseProgress = () => {
+      if (!progress) return;
+      const cs = getComputedStyle(progress);
+      progress.style.transition = "none";
+      progress.style.transform = cs.transform;
+    };
+
+    const show = (nextIdx) => {
+      const prev = active;
+      active = (nextIdx + slides.length) % slides.length;
+      if (prev === active) return;
+
+      slides.forEach((s, i) => {
+        const isOn = i === active;
+        s.classList.toggle("is-active", isOn);
+        s.setAttribute("aria-hidden", String(!isOn));
+        const link = s.querySelector("a");
+        if (link) link.tabIndex = isOn ? 0 : -1;
+      });
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === active));
+      if (counter) {
+        counter.textContent = `${String(active + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      }
+    };
+
+    const stop = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      pauseProgress();
+    };
+
+    const start = () => {
+      stop();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      restartProgress();
+      timer = setInterval(() => {
+        show(active + 1);
+        restartProgress();
+      }, DURATION);
+    };
+
+    prevBtn?.addEventListener("click", () => {
+      show(active - 1);
+      start();
+    });
+    nextBtn?.addEventListener("click", () => {
+      show(active + 1);
+      start();
+    });
+    dots.forEach((d, i) =>
+      d.addEventListener("click", () => {
+        show(i);
+        start();
+      })
+    );
+
+    promo.addEventListener("mouseenter", stop);
+    promo.addEventListener("mouseleave", start);
+    promo.addEventListener("focusin", stop);
+    promo.addEventListener("focusout", start);
+
+    let touchX = 0;
+    promo.addEventListener(
+      "touchstart",
+      (e) => {
+        touchX = e.touches[0]?.clientX || 0;
+        stop();
+      },
+      { passive: true }
+    );
+    promo.addEventListener(
+      "touchend",
+      (e) => {
+        const dx = (e.changedTouches[0]?.clientX || 0) - touchX;
+        if (Math.abs(dx) > 40) show(active + (dx < 0 ? 1 : -1));
+        start();
+      },
+      { passive: true }
+    );
+
+    start();
+  });
+}
