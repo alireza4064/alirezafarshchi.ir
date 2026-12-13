@@ -10,13 +10,13 @@
      galleries with lightbox, and Full-View Figma launcher for Gol ya Pooch.
    ========================================================================== */
 
-import { getProjectBySlug } from "../data/projects.js?v=20261213-1535";
-import { SITE_CONFIG } from "../config.js?v=20261213-1535";
-import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-1535";
-import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-1535";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1535";
+import { getProjectBySlug } from "../data/projects.js?v=20261213-1540";
+import { SITE_CONFIG } from "../config.js?v=20261213-1540";
+import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-1540";
+import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-1540";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1540";
 
-const ASSET_V = "20261213-1535";
+const ASSET_V = "20261213-1540";
 
 // SHA-256 hash of the portfolio case-study access code (no plaintext secret in JS)
 const PORTAL_ACCESS_HASH = "76a5283433fad9cdbd74ca5d21302dab8916bf7f441bbaa4ca46ac17db5edf56";

@@ -2,22 +2,22 @@
    Application Entry Point — Bootstraps Nav, Page View, Assistant & Footer
    ========================================================================== */
 
-import { CONTENT_EN } from "./data/content-en.js?v=20261213-1535";
-import { CONTENT_FA } from "./data/content-fa.js?v=20261213-1535";
-import { renderNavigation, initNavigation } from "./components/nav.js?v=20261213-1535";
-import { renderFooter } from "./components/footer.js?v=20261213-1535";
-import { renderAssistantAndChat, initAssistantAndChat } from "./components/assistant.js?v=20261213-1535";
-import { renderResumeModal, initResumeModal } from "./components/resume-modal.js?v=20261213-1535";
-import { renderContactPopup, initContactPopup } from "./components/contact-popup.js?v=20261213-1535";
-import { renderHomePage, initHomePage, initAboutDotPortrait } from "./pages/home.js?v=20261213-1535";
-import { renderWorkPage, initWorkPage } from "./pages/work.js?v=20261213-1535";
-import { renderProjectOverviewPage, initProjectOverviewPage } from "./pages/project-overview.js?v=20261213-1535";
-import { renderCaseStudyPage, initCaseStudyPage } from "./pages/case-study.js?v=20261213-1535";
-import { renderAboutPage } from "./pages/about.js?v=20261213-1535";
-import { renderResearchHubPage, initResearchHubPage } from "./pages/research-hub.js?v=20261213-1535";
-import { renderResearchReportPage, initResearchReportPage } from "./pages/research-report.js?v=20261213-1535";
-import { renderFullFigmaPage, initFullFigmaPage } from "./pages/figma-full.js?v=20261213-1535";
-import { initAnalytics } from "./lib/analytics.js?v=20261213-1535";
+import { CONTENT_EN } from "./data/content-en.js?v=20261213-1540";
+import { CONTENT_FA } from "./data/content-fa.js?v=20261213-1540";
+import { renderNavigation, initNavigation } from "./components/nav.js?v=20261213-1540";
+import { renderFooter } from "./components/footer.js?v=20261213-1540";
+import { renderAssistantAndChat, initAssistantAndChat } from "./components/assistant.js?v=20261213-1540";
+import { renderResumeModal, initResumeModal } from "./components/resume-modal.js?v=20261213-1540";
+import { renderContactPopup, initContactPopup } from "./components/contact-popup.js?v=20261213-1540";
+import { renderHomePage, initHomePage, initAboutDotPortrait } from "./pages/home.js?v=20261213-1540";
+import { renderWorkPage, initWorkPage } from "./pages/work.js?v=20261213-1540";
+import { renderProjectOverviewPage, initProjectOverviewPage } from "./pages/project-overview.js?v=20261213-1540";
+import { renderCaseStudyPage, initCaseStudyPage } from "./pages/case-study.js?v=20261213-1540";
+import { renderAboutPage } from "./pages/about.js?v=20261213-1540";
+import { renderResearchHubPage, initResearchHubPage } from "./pages/research-hub.js?v=20261213-1540";
+import { renderResearchReportPage, initResearchReportPage } from "./pages/research-report.js?v=20261213-1540";
+import { renderFullFigmaPage, initFullFigmaPage } from "./pages/figma-full.js?v=20261213-1540";
+import { initAnalytics } from "./lib/analytics.js?v=20261213-1540";
 
 function initRevealObserver() {
   const els = document.querySelectorAll(".reveal");

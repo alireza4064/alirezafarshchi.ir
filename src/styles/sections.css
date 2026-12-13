@@ -3927,6 +3927,7 @@ html[dir="rtl"] .about-portrait-chip {
 
 /* Shared Dual-Gate Tabs, Form Fields & Lightbox (loaded on all Case Study & Figma pages) */
 .ff-gate-card { max-width: 560px; margin: 48px auto 72px; }
+.gate-form[hidden] { display: none !important; }
 .ff-gate-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 5px; border-radius: 12px; background: var(--surface-alt, rgba(128, 128, 128, 0.08)); margin-bottom: 18px; }
 .ff-gate-tab { border: 0; background: transparent; color: var(--ink-muted); font-weight: 600; font-size: 0.9rem; padding: 9px 12px; border-radius: 9px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
 .ff-gate-tab.is-active { background: var(--surface, #fff); color: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
