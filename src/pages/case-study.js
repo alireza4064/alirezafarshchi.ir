@@ -10,13 +10,13 @@
      galleries with lightbox, and Full-View Figma launcher for Gol ya Pooch.
    ========================================================================== */
 
-import { getProjectBySlug } from "../data/projects.js?v=20261213-1552";
-import { SITE_CONFIG } from "../config.js?v=20261213-1552";
-import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-1552";
-import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-1552";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1552";
+import { getProjectBySlug } from "../data/projects.js?v=20261213-1558";
+import { SITE_CONFIG } from "../config.js?v=20261213-1558";
+import { decryptCaseStudyPayload } from "../lib/crypto-gate.js?v=20261213-1558";
+import { ICON_UNLOCK, backDirArrow } from "../components/icons.js?v=20261213-1558";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1558";
 
-const ASSET_V = "20261213-1552";
+const ASSET_V = "20261213-1558";
 
 // SHA-256 hash of the portfolio case-study access code (no plaintext secret in JS)
 const PORTAL_ACCESS_HASH = "76a5283433fad9cdbd74ca5d21302dab8916bf7f441bbaa4ca46ac17db5edf56";
@@ -279,6 +279,73 @@ function getRichCaseStudyData(slug, lang) {
         { label: "06 / Validation & Error States", src: `/assets/case-studies/merat/06-audit.jpg?v=${ASSET_V}` },
         { label: "07 / Full Heuristic Board (10 Principles)", src: `/assets/case-studies/merat/00-heuristic-board.jpg?v=${ASSET_V}` },
       ],
+    };
+  }
+
+  if (slug === "part-crm-hr") {
+    return {
+      title: isFa ? "کیس‌استادی CRM و مدیریت منابع انسانی پارت" : "Part Software Group — CRM & HR Management Case Study",
+      subtitle: isFa
+        ? "طراحی تجربه کاربری سیستم یکپارچه CRM و مدیریت منابع انسانی با تمرکز بر کشف مسئله، ساده‌سازی فلوهای پیچیده سازمانی و خوانایی داده‌های پرتراکم."
+        : "Enterprise UX case study for Part Software Group's CRM & HR Management platform — streamlining complex operational flows, role-based views, and dense data tables.",
+      meta: isFa
+        ? [
+            { label: "سازمان", value: "Part Software Group" },
+            { label: "حوزه", value: "CRM · مدیریت منابع انسانی (B2B)" },
+            { label: "نقش", value: "طراح محصول" },
+            { label: "تمرکز کلیدی", value: "کشف مسئله · معماری فلو · جداول داده" },
+          ]
+        : [
+            { label: "Organization", value: "Part Software Group" },
+            { label: "Domain", value: "CRM & HR Management (B2B)" },
+            { label: "Role", value: "Product Designer" },
+            { label: "Core Focus", value: "Discovery · Workflows · Data Tables" },
+          ],
+      sections: isFa
+        ? [
+            {
+              heading: "۱. کشف مسئله و چالش سازمانی",
+              paragraphs: [
+                "در سیستم‌های سازمانی CRM و مدیریت منابع انسانی، کاربران روزانه با ده‌ها وضعیت پرونده، فیلترهای ترکیبی و فرم‌های چندمرحله‌ای سروکار دارند. هدف اصلی این پروژه، کاهش خطای کاربری، حذف مراحل تکراری و ایجاد شفافیت کامل در وضعیت هر درخواست و پرونده بود.",
+              ],
+            },
+            {
+              heading: "۲. ساختاردهی فلوها و معماری اطلاعات",
+              bullets: [
+                "تحلیل دقیق نیازهای نقش‌های مختلف (کارشناس منابع انسانی، مدیر واحد، ادمین سیستم) و تفکیک نماها بر اساس اولویت کاری هر نقش.",
+                "طراحی الگوهای یکپارچه برای جداول داده پرتراکم، جست‌وجو، فیلترهای چندلایه و وضعیت‌های واضح (Status Badges) برای اسکن سریع.",
+                "یکپارچه‌سازی کامپوننت‌ها با دیزاین سیستم داخلی گروه نرم‌افزاری پارت برای تحویل سریع و بدون ناهماهنگی به تیم فرانت‌اند.",
+              ],
+            },
+            {
+              heading: "۳. ارائه جزئیات کامل در جلسه معرفی",
+              paragraphs: [
+                "به دلیل محرمانگی داده‌های سازمانی، مستندات تکمیلی و فایل کامل ارائه این کیس‌استادی در جلسات معرفی خصوصی قابل بررسی است.",
+              ],
+            },
+          ]
+        : [
+            {
+              heading: "1. Problem Discovery & Operational Context",
+              paragraphs: [
+                "In enterprise CRM and HR management systems, operators handle dozens of record states, multi-criteria filters, and multi-step forms every day. The primary goal was to eliminate repetitive friction, prevent input errors, and surface clear status visibility across every record.",
+              ],
+            },
+            {
+              heading: "2. Workflow Architecture & Enterprise UI",
+              bullets: [
+                "Mapped workflows across distinct roles (HR specialists, team managers, system admins) and structured role-specific views around daily task priority.",
+                "Designed scannable high-density data tables, structured filter bars, and clear status hierarchies for rapid decision-making.",
+                "Aligned all screens and interaction patterns with Part Software Group's internal design system for smooth engineering handoff.",
+              ],
+            },
+            {
+              heading: "3. Full Deck Walkthrough",
+              paragraphs: [
+                "Due to organizational confidentiality, the full detailed PDF deck and internal screen walkthrough are shared directly during private portfolio reviews.",
+              ],
+            },
+          ],
     };
   }
 

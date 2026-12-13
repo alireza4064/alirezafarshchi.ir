@@ -4,10 +4,10 @@
    Active Section Scroll-Spy, Metadata Strip, and Prev/Next Project Navigation.
    ========================================================================== */
 
-import { PROJECTS, getProjectBySlug } from "../data/projects.js?v=20261213-1552";
-import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261213-1552";
-import { PROFILE } from "../data/content-en.js?v=20261213-1552";
-import { renderAbstractVisualSvg } from "../components/project-card.js?v=20261213-1552";
+import { PROJECTS, getProjectBySlug } from "../data/projects.js?v=20261213-1558";
+import { IRANSERVER_REPORTS } from "../data/iranserver-research/index.js?v=20261213-1558";
+import { PROFILE } from "../data/content-en.js?v=20261213-1558";
+import { renderAbstractVisualSvg } from "../components/project-card.js?v=20261213-1558";
 import {
   ICON_LOCK,
   ICON_ARROW_LEFT,
@@ -15,7 +15,7 @@ import {
   ICON_ARROW_UP_RIGHT,
   dirArrow,
   backDirArrow,
-} from "../components/icons.js?v=20261213-1552";
+} from "../components/icons.js?v=20261213-1558";
 
 export function renderProjectOverviewPage(content, slug) {
   const project = getProjectBySlug(slug);

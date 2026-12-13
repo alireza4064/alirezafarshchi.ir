@@ -4220,15 +4220,73 @@ html[dir="rtl"] .about-portrait-chip {
   line-height: 1.65;
 }
 
-.work-cs-grid {
+.work-cs-head-right {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.work-cs-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.work-cs-nav__btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.3rem;
+  line-height: 1;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.work-cs-nav__btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.work-cs-carousel {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+  cursor: grab;
+}
+
+.work-cs-carousel:active {
+  cursor: grabbing;
+}
+
+.work-cs-carousel::-webkit-scrollbar {
+  height: 6px;
+}
+
+.work-cs-carousel::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+
+.work-cs-track {
+  display: flex;
   gap: 18px;
+  width: max-content;
 }
 
 .work-cs-banner {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
+  width: 390px;
+  flex-shrink: 0;
   border-radius: 16px;
   overflow: hidden;
   background: var(--surface);
@@ -4246,7 +4304,8 @@ html[dir="rtl"] .about-portrait-chip {
 
 .work-cs-banner__media {
   position: relative;
-  min-height: 185px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   background: #0d111a;
   overflow: hidden;
 }
@@ -4260,13 +4319,13 @@ html[dir="rtl"] .about-portrait-chip {
 }
 
 .work-cs-banner:hover .work-cs-banner__media img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .work-cs-banner__lock {
   position: absolute;
-  top: 10px;
-  inset-inline-start: 10px;
+  top: 12px;
+  inset-inline-start: 12px;
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 0.72rem;
@@ -4286,9 +4345,10 @@ html[dir="rtl"] .about-portrait-chip {
 }
 
 .work-cs-banner__body {
-  padding: 18px 20px;
+  padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
+  flex: 1;
   gap: 8px;
 }
 
@@ -4304,19 +4364,19 @@ html[dir="rtl"] .about-portrait-chip {
   font-size: 1.04rem;
   font-weight: 750;
   color: var(--ink);
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
 .work-cs-banner__desc {
   margin: 0;
   font-size: 0.84rem;
   color: var(--ink-muted);
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .work-cs-banner__foot {
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4326,7 +4386,7 @@ html[dir="rtl"] .about-portrait-chip {
 }
 
 .work-cs-banner__metric {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--ink);
   padding: 4px 10px;
@@ -4343,21 +4403,11 @@ html[dir="rtl"] .about-portrait-chip {
   color: var(--primary);
 }
 
-@media (max-width: 1024px) {
-  .work-cs-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 600px) {
   .work-cs-section {
     padding: 18px;
   }
   .work-cs-banner {
-    grid-template-columns: 1fr;
-  }
-  .work-cs-banner__media {
-    height: 165px;
-    min-height: 165px;
+    width: 310px;
   }
 }

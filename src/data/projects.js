@@ -7,7 +7,7 @@ export const PROJECTS = [
   {
     slug: "iranserver",
     featured: true,
-    cover: "/assets/project-iranserver.svg?v=20261213-1552",
+    cover: "/assets/project-iranserver.svg?v=20261213-1558",
     categories: ["Product Design", "Design Systems", "B2B"],
     protectedCaseStudy: true,
     en: {
@@ -56,7 +56,7 @@ export const PROJECTS = [
   {
     slug: "made-in-iran",
     featured: true,
-    cover: "/assets/project-madeiniran.svg?v=20261213-1552",
+    cover: "/assets/project-madeiniran.svg?v=20261213-1558",
     categories: ["Design Systems", "B2B", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -103,7 +103,7 @@ export const PROJECTS = [
   {
     slug: "farano",
     featured: true,
-    cover: "/assets/project-farano.svg?v=20261213-1552",
+    cover: "/assets/project-farano.svg?v=20261213-1558",
     categories: ["GovTech", "Product Design", "AI"],
     protectedCaseStudy: true,
     en: {
@@ -152,7 +152,7 @@ export const PROJECTS = [
   {
     slug: "word-plus",
     featured: true,
-    cover: "/assets/project-wordplus.svg?v=20261213-1552",
+    cover: "/assets/project-wordplus.svg?v=20261213-1558",
     categories: ["Product Design", "Design Systems"],
     protectedCaseStudy: true,
     liveLinks: [
@@ -207,7 +207,7 @@ export const PROJECTS = [
   {
     slug: "merat-ara",
     featured: false,
-    cover: "/assets/project-merat-ara.svg?v=20261213-1552",
+    cover: "/assets/project-merat-ara.svg?v=20261213-1558",
     categories: ["Fintech", "Design Systems", "B2B"],
     protectedCaseStudy: true,
     en: {
@@ -252,7 +252,7 @@ export const PROJECTS = [
   {
     slug: "part-design-system",
     featured: false,
-    cover: "/assets/project-part-design-system.svg?v=20261213-1552",
+    cover: "/assets/project-part-design-system.svg?v=20261213-1558",
     categories: ["Design Systems", "B2B"],
     protectedCaseStudy: true,
     en: {
@@ -297,9 +297,55 @@ export const PROJECTS = [
     },
   },
   {
+    slug: "part-crm-hr",
+    featured: false,
+    cover: "/assets/project-part-crm.svg?v=20261213-1558",
+    categories: ["B2B", "Product Design", "Design Systems"],
+    tags: ["CRM", "HR Management", "Enterprise UX"],
+    protectedCaseStudy: true,
+    en: {
+      title: "Part CRM & HR Management",
+      domain: "Enterprise B2B · CRM & HR Operations",
+      role: "Product Designer",
+      timeline: "Part Software Group (2021 — 2025)",
+      scope: "Problem Discovery, Complex Workflows, Role-Based Dashboards & Data Tables",
+      shortDesc:
+        "Designing structured HR and CRM management workflows at Part Software Group to simplify employee operations, pipeline tracking, and high-density enterprise dashboards.",
+      problem:
+        "Internal HR and CRM operations relied on fragmented processes and dense administrative screens that slowed down HR specialists and managers during daily tracking and reporting.",
+      contributions: [
+        "Mapped end-to-end HR and CRM operational flows across recruitment, onboarding, employee records, and management reporting.",
+        "Redesigned dense data tables, filtering patterns, and role-based views to reduce friction and cognitive load.",
+        "Aligned interface patterns with Part Software Group's component library and design system standards.",
+      ],
+      outcomes: [
+        "Delivered a unified, scannable enterprise UX foundation for Part Software Group's HR & CRM workflows.",
+      ],
+    },
+    fa: {
+      title: "CRM و مدیریت منابع انسانی پارت (Part CRM & HR)",
+      domain: "سازمانی B2B · CRM و مدیریت منابع انسانی",
+      role: "طراح محصول",
+      timeline: "Part Software Group (۱۴۰۰ — ۱۴۰۳)",
+      scope: "کشف مسئله، فلوهای سازمانی، داشبوردهای نقش‌محور و جداول داده",
+      shortDesc:
+        "طراحی فلوهای ساختارمند CRM و مدیریت منابع انسانی در Part Software Group برای ساده‌سازی فرایندهای پرسنلی، پیگیری وضعیت‌ها و داشبوردهای پرتراکم سازمانی.",
+      problem:
+        "فرایندهای داخلی منابع انسانی و CRM به خاطر تعدد فرم‌ها، صفحات شلوغ و پراکندگی داده‌ها، سرعت کارشناسان و مدیران را در پیگیری و گزارش‌گیری روزمره کاهش می‌داد.",
+      contributions: [
+        "ترسیم و بازطراحی فلوهای سرتاسری HR و CRM شامل مدیریت پرونده‌ها، فرایندهای جذب و پیگیری، و گزارش‌های مدیریتی.",
+        "ساده‌سازی جدول‌های پرتراکم داده، فیلترهای پیشرفته و نماهای نقش‌محور برای کاهش بار شناختی کاربران.",
+        "هم‌راستاسازی الگوهای رابط کاربری با کتابخانه کامپوننت و استانداردهای دیزاین سیستم گروه نرم‌افزاری پارت.",
+      ],
+      outcomes: [
+        "ایجاد تجربه کاربری یکپارچه، خوانا و مقیاس‌پذیر برای عملیات روزمره تیم‌های منابع انسانی و CRM.",
+      ],
+    },
+  },
+  {
     slug: "kanon-ghazaei",
     featured: false,
-    cover: "/assets/project-kanon-ghazaei.svg?v=20261213-1552",
+    cover: "/assets/project-kanon-ghazaei.svg?v=20261213-1558",
     categories: ["GovTech", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -342,7 +388,7 @@ export const PROJECTS = [
   {
     slug: "signal",
     featured: true,
-    cover: "/assets/project-signal.svg?v=20261213-1552",
+    cover: "/assets/project-signal.svg?v=20261213-1558",
     categories: ["Fintech", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -385,7 +431,7 @@ export const PROJECTS = [
   {
     slug: "avanegar-avasho",
     featured: false,
-    cover: "/assets/project-avanegar-avasho.svg?v=20261213-1552",
+    cover: "/assets/project-avanegar-avasho.svg?v=20261213-1558",
     categories: ["AI", "B2B", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -428,7 +474,7 @@ export const PROJECTS = [
   {
     slug: "dade-negar",
     featured: false,
-    cover: "/assets/project-dade-negar.svg?v=20261213-1552",
+    cover: "/assets/project-dade-negar.svg?v=20261213-1558",
     categories: ["B2B", "Product Design", "Design Systems"],
     protectedCaseStudy: true,
     liveLinks: [{ label: "Web App", url: "https://app.dnegar.ir/" }],
@@ -472,7 +518,7 @@ export const PROJECTS = [
   {
     slug: "val-e-asr",
     featured: false,
-    cover: "/assets/project-val-e-asr.svg?v=20261213-1552",
+    cover: "/assets/project-val-e-asr.svg?v=20261213-1558",
     categories: ["Product Design", "Design Systems"],
     protectedCaseStudy: true,
     liveLinks: [
@@ -521,7 +567,7 @@ export const PROJECTS = [
   {
     slug: "freedom-park",
     featured: false,
-    cover: "/assets/project-freedom-park.svg?v=20261213-1552",
+    cover: "/assets/project-freedom-park.svg?v=20261213-1558",
     categories: ["Product Design"],
     protectedCaseStudy: true,
     liveLinks: [
@@ -570,7 +616,7 @@ export const PROJECTS = [
   {
     slug: "gol-ya-pooch",
     featured: false,
-    cover: "/assets/project-gol-ya-pooch.svg?v=20261213-1552",
+    cover: "/assets/project-gol-ya-pooch.svg?v=20261213-1558",
     categories: ["Product Design"],
     tags: ["Game UX", "Flow Design", "Mobile Game"],
     protectedCaseStudy: true,
@@ -619,7 +665,7 @@ export const PROJECTS = [
   {
     slug: "khiaar",
     featured: false,
-    cover: "/assets/project-khiaar.svg?v=20261213-1552",
+    cover: "/assets/project-khiaar.svg?v=20261213-1558",
     categories: ["Product Design"],
     protectedCaseStudy: true,
     liveLinks: [
@@ -666,7 +712,7 @@ export const PROJECTS = [
   {
     slug: "pulse",
     featured: false,
-    cover: "/assets/project-pulse.svg?v=20261213-1552",
+    cover: "/assets/project-pulse.svg?v=20261213-1558",
     categories: ["Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -709,7 +755,7 @@ export const PROJECTS = [
   {
     slug: "nevise-negar",
     featured: false,
-    cover: "/assets/project-nevise-negar.svg?v=20261213-1552",
+    cover: "/assets/project-nevise-negar.svg?v=20261213-1558",
     categories: ["AI", "B2B", "Product Design"],
     protectedCaseStudy: true,
     en: {
@@ -752,7 +798,7 @@ export const PROJECTS = [
   {
     slug: "deltafx",
     featured: false,
-    cover: "/assets/project-deltafx.svg?v=20261213-1552",
+    cover: "/assets/project-deltafx.svg?v=20261213-1558",
     categories: ["Fintech", "Product Design", "Design Systems"],
     tags: ["Trading Platforms", "Design Systems", "Fintech UX"],
     protectedCaseStudy: true,
@@ -798,7 +844,7 @@ export const PROJECTS = [
   {
     slug: "bejatoo",
     featured: false,
-    cover: "/assets/project-bejatoo.svg?v=20261213-1552",
+    cover: "/assets/project-bejatoo.svg?v=20261213-1558",
     categories: ["Product Design", "Consumer"],
     tags: ["Marketplace", "Freelance", "UX/UI"],
     protectedCaseStudy: true,
@@ -844,7 +890,7 @@ export const PROJECTS = [
   {
     slug: "accounting-software",
     featured: false,
-    cover: "/assets/project-accounting.svg?v=20261213-1552",
+    cover: "/assets/project-accounting.svg?v=20261213-1558",
     categories: ["B2B", "Product Design", "Fintech"],
     tags: ["Accounting UX", "Enterprise", "Freelance"],
     protectedCaseStudy: true,

@@ -8,11 +8,11 @@
      zoom (25%-250%), free drag-panning, section jump sidebar, and lightbox.
    ========================================================================== */
 
-import { SITE_CONFIG } from "../config.js?v=20261213-1552";
-import { backDirArrow } from "../components/icons.js?v=20261213-1552";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1552";
+import { SITE_CONFIG } from "../config.js?v=20261213-1558";
+import { backDirArrow } from "../components/icons.js?v=20261213-1558";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1558";
 
-const ASSET_V = "20261213-1552";
+const ASSET_V = "20261213-1558";
 
 // SHA-256 hash of the private access code (no plaintext code in public source)
 const ACCESS_HASH_MAP = {

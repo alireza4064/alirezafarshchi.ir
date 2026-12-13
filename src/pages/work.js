@@ -2,16 +2,16 @@
    Work Archive Page (/en/work and /fa/work) with Category Filtering
    ========================================================================== */
 
-import { PROJECTS } from "../data/projects.js?v=20261213-1552";
-import { renderProjectCard } from "../components/project-card.js?v=20261213-1552";
-import { dirArrow } from "../components/icons.js?v=20261213-1552";
-import { trackEvent } from "../lib/analytics.js?v=20261213-1552";
+import { PROJECTS } from "../data/projects.js?v=20261213-1558";
+import { renderProjectCard } from "../components/project-card.js?v=20261213-1558";
+import { dirArrow } from "../components/icons.js?v=20261213-1558";
+import { trackEvent } from "../lib/analytics.js?v=20261213-1558";
 
 const CASE_STUDY_BANNERS = [
   {
     slug: "signal",
     accent: "teal",
-    cover: "/assets/project-signal.svg?v=20261213-1552",
+    cover: "/assets/project-signal.svg?v=20261213-1558",
     protected: true,
     en: {
       eyebrow: "FINTECH · 5M+ USERS",
@@ -33,7 +33,7 @@ const CASE_STUDY_BANNERS = [
   {
     slug: "iranserver",
     accent: "blue",
-    cover: "/assets/project-iranserver.svg?v=20261213-1552",
+    cover: "/assets/project-iranserver.svg?v=20261213-1558",
     protected: false,
     en: {
       eyebrow: "INFRASTRUCTURE · UX RESEARCH HUB",
@@ -55,7 +55,7 @@ const CASE_STUDY_BANNERS = [
   {
     slug: "merat-ara",
     accent: "cyan",
-    cover: "/assets/project-merat-ara.svg?v=20261213-1552",
+    cover: "/assets/project-merat-ara.svg?v=20261213-1558",
     protected: true,
     en: {
       eyebrow: "BANKING · HEURISTIC AUDIT",
@@ -75,9 +75,31 @@ const CASE_STUDY_BANNERS = [
     },
   },
   {
+    slug: "part-crm-hr",
+    accent: "indigo",
+    cover: "/assets/project-part-crm.svg?v=20261213-1558",
+    protected: true,
+    en: {
+      eyebrow: "ENTERPRISE B2B · PART SOFTWARE",
+      title: "Part CRM & HR Management — Enterprise UX",
+      desc: "Streamlining internal HR & CRM workflows, role-based dashboards, and high-density data tables at Part Software Group.",
+      metric: "CRM & HR Flows · Role-Based Enterprise UI",
+      cta: "Open Case Study",
+      href: "/en/case-study/part-crm-hr/",
+    },
+    fa: {
+      eyebrow: "سازمانی B2B · گروه نرم‌افزاری پارت",
+      title: "CRM و مدیریت منابع انسانی پارت — تجربه سازمانی",
+      desc: "طراحی فلوهای یکپارچه CRM و منابع انسانی، داشبوردهای نقش‌محور و جداول داده پرتراکم در Part Software Group.",
+      metric: "فلوهای CRM و HR · طراحی سیستم سازمانی",
+      cta: "مشاهده کیس‌استادی",
+      href: "/fa/case-study/part-crm-hr/",
+    },
+  },
+  {
     slug: "gol-ya-pooch",
     accent: "warm",
-    cover: "/assets/project-gol-ya-pooch.svg?v=20261213-1552",
+    cover: "/assets/project-gol-ya-pooch.svg?v=20261213-1558",
     protected: true,
     en: {
       eyebrow: "MOBILE GAME · FULL FIGMA ACCESS",
@@ -138,16 +160,24 @@ function renderCaseStudiesBannerSection(content) {
             ${isFa ? "مطالعات موردی و گزارش‌های عمیق UX" : "Deep-Dive Case Studies & UX Audits"}
           </h2>
         </div>
-        <p class="work-cs-sub">
-          ${
-            isFa
-              ? "بررسی جزئیات کشف مسئله، داده‌های واقعی، ارزیابی‌های هیوریستیک و تصمیم‌های طراحی در پروژه‌های منتخب."
-              : "Explore problem discovery, behavioral data, heuristic evaluations, and key product design decisions."
-          }
-        </p>
+        <div class="work-cs-head-right">
+          <p class="work-cs-sub">
+            ${
+              isFa
+                ? "بررسی جزئیات کشف مسئله، داده‌های واقعی، ارزیابی‌های هیوریستیک و تصمیم‌های طراحی در پروژه‌های منتخب."
+                : "Explore problem discovery, behavioral data, heuristic evaluations, and key product design decisions."
+            }
+          </p>
+          <div class="work-cs-nav" dir="ltr">
+            <button type="button" class="work-cs-nav__btn" id="work-cs-prev" aria-label="Previous case study">‹</button>
+            <button type="button" class="work-cs-nav__btn" id="work-cs-next" aria-label="Next case study">›</button>
+          </div>
+        </div>
       </div>
-      <div class="work-cs-grid">
-        ${cardsHtml}
+      <div class="work-cs-carousel" id="work-cs-carousel">
+        <div class="work-cs-track" id="work-cs-track">
+          ${cardsHtml}
+        </div>
       </div>
     </section>
   `;
@@ -205,6 +235,74 @@ export function renderWorkPage(content) {
 }
 
 export function initWorkPage(content) {
+  // Smooth auto-scrolling + user-scrollable Case Studies banner carousel
+  const carousel = document.getElementById("work-cs-carousel");
+  const prevBtn = document.getElementById("work-cs-prev");
+  const nextBtn = document.getElementById("work-cs-next");
+  if (carousel) {
+    let paused = false;
+    let rafId = 0;
+    let lastTs = 0;
+    const isRtl = document.documentElement.dir === "rtl";
+    const speedPxPerSec = 28; // gentle, readable drift
+
+    const step = (ts) => {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (!paused) {
+        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+        if (maxScroll > 4) {
+          const delta = speedPxPerSec * dt * (isRtl ? -1 : 1);
+          carousel.scrollLeft += delta;
+          if (!isRtl && carousel.scrollLeft >= maxScroll - 2) {
+            carousel.scrollLeft = 0;
+          } else if (isRtl && Math.abs(carousel.scrollLeft) >= maxScroll - 2) {
+            carousel.scrollLeft = 0;
+          }
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    };
+
+    const pause = () => { paused = true; };
+    const resume = () => { paused = false; lastTs = 0; };
+    carousel.addEventListener("mouseenter", pause);
+    carousel.addEventListener("mouseleave", resume);
+    carousel.addEventListener("pointerdown", pause);
+    carousel.addEventListener("touchstart", pause, { passive: true });
+    carousel.addEventListener("focusin", pause);
+    carousel.addEventListener("focusout", resume);
+
+    // Click-and-drag scrolling on desktop
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    carousel.addEventListener("mousedown", (e) => {
+      isDown = true;
+      startX = e.pageX;
+      startScroll = carousel.scrollLeft;
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 5) carousel.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener("mouseup", () => { isDown = false; });
+
+    const scrollByCard = (dir) => {
+      pause();
+      const card = carousel.querySelector(".work-cs-banner");
+      const dist = (card ? card.offsetWidth + 18 : 380) * dir;
+      carousel.scrollBy({ left: dist, behavior: "smooth" });
+    };
+    prevBtn?.addEventListener("click", () => scrollByCard(-1));
+    nextBtn?.addEventListener("click", () => scrollByCard(1));
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced) rafId = requestAnimationFrame(step);
+  }
+
   const buttons = document.querySelectorAll("[data-category]");
   const grid = document.getElementById("work-projects-grid");
   const countEl = document.getElementById("work-archive-count");
